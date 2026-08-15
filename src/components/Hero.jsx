@@ -1,0 +1,379 @@
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X, Phone } from 'lucide-react';
+import { IMG, waLink, CONTACT, NAV } from '../data';
+import { AnimatedHeading, FadeIn, Magnetic, useReducedMotion } from './ui';
+
+function Blueprint({ mx, my, animating }) {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      style={{
+        opacity: animating ? 1 : 0,
+        transition: animating ? 'none' : 'opacity 1s ease-out',
+        transitionDelay: animating ? '0s' : '0.5s',
+      }}
+    >
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden
+        style={{
+          transform: animating 
+            ? `translate3d(${mx * -8}px, ${my * -6}px, 0) scale(1.08)` 
+            : `translate3d(${mx * -14}px, ${my * -10}px, 0) scale(1)`,
+          transition: 'transform 4.5s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+      >
+        <defs>
+          <style>{`
+            @keyframes revealSilhouette {
+              0% { clip-path: inset(50% 50% 50% 50%); opacity: 0; }
+              30% { opacity: 0.4; }
+              100% { clip-path: inset(0% 0% 0% 0%); opacity: 1; }
+            }
+            @keyframes revealStructure {
+              0% { opacity: 0; transform: translateY(20px); }
+              100% { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes revealFacade {
+              0% { opacity: 0; }
+              50% { opacity: 0; }
+              100% { opacity: 0.85; }
+            }
+            @keyframes revealDetails {
+              0% { opacity: 0; transform: scale(0.95); }
+              100% { opacity: 0.7; transform: scale(1); }
+            }
+            @keyframes revealGrid {
+              0% { stroke-dashoffset: 2000; opacity: 0; }
+              50% { opacity: 0.3; }
+              100% { stroke-dashoffset: 0; opacity: 0.5; }
+            }
+            
+            .layer-silhouette {
+              animation: revealSilhouette 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+            .layer-structure {
+              animation: revealStructure 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+              animation-delay: 0.8s;
+              opacity: 0;
+            }
+            .layer-facade {
+              animation: revealFacade 2s ease-out forwards;
+              animation-delay: 1.5s;
+              opacity: 0;
+            }
+            .layer-details {
+              animation: revealDetails 1.2s ease-out forwards;
+              animation-delay: 2.5s;
+              opacity: 0;
+            }
+            .layer-grid {
+              animation: revealGrid 2.5s ease-in-out forwards;
+              stroke-dasharray: 2000;
+              stroke-dashoffset: 2000;
+            }
+          `}</style>
+          
+          {/* Gradient for depth */}
+          <linearGradient id="buildingGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#FF5A1F" stopOpacity="0.5" />
+          </linearGradient>
+          
+          <linearGradient id="detailGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#FF5A1F" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#FF5A1F" stopOpacity="0.4" />
+          </linearGradient>
+        </defs>
+
+        {/* Layer 1: Background Grid - Subtle Construction Reference */}
+        <g className="layer-grid" stroke="#FF5A1F" strokeWidth="0.5" fill="none" opacity="0.3">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <line key={`hgrid${i}`} x1="100" y1={150 + i * 60} x2="1340" y2={150 + i * 60} />
+          ))}
+          {Array.from({ length: 18 }).map((_, i) => (
+            <line key={`vgrid${i}`} x1={180 + i * 70} y1="100" x2={180 + i * 70} y2="850" />
+          ))}
+        </g>
+
+        {/* Layer 2: Primary Building Silhouette */}
+        <g className="layer-silhouette">
+          {/* Main tower mass */}
+          <rect x="520" y="180" width="400" height="620" 
+            stroke="url(#buildingGradient)" strokeWidth="2.5" fill="none" />
+          {/* Roof structure */}
+          <rect x="560" y="120" width="320" height="60" 
+            stroke="url(#buildingGradient)" strokeWidth="2" fill="none" />
+          {/* Side wings silhouettes */}
+          <rect x="300" y="380" width="220" height="420" 
+            stroke="url(#buildingGradient)" strokeWidth="2" fill="none" />
+          <rect x="920" y="330" width="230" height="470" 
+            stroke="url(#buildingGradient)" strokeWidth="2" fill="none" />
+        </g>
+
+        {/* Layer 3: Structural Grid - Floor Plates */}
+        <g className="layer-structure" stroke="#FF5A1F" strokeWidth="1.2" fill="none">
+          {/* Main tower floors */}
+          {Array.from({ length: 11 }).map((_, i) => (
+            <line key={`floor${i}`} x1="520" y1={230 + i * 52} x2="920" y2={230 + i * 52} />
+          ))}
+          {/* Left wing floors */}
+          {Array.from({ length: 7 }).map((_, i) => (
+            <line key={`lfloor${i}`} x1="300" y1={430 + i * 52} x2="520" y2={430 + i * 52} />
+          ))}
+          {/* Right wing floors */}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <line key={`rfloor${i}`} x1="920" y1={382 + i * 52} x2="1150" y2={382 + i * 52} />
+          ))}
+        </g>
+
+        {/* Layer 4: Façade Details - Vertical Elements */}
+        <g className="layer-facade" stroke="#FF5A1F" strokeWidth="1" fill="none">
+          {/* Main tower columns */}
+          {Array.from({ length: 5 }).map((_, i) => (
+            <line key={`col${i}`} x1={586 + i * 67} y1="180" x2={586 + i * 67} y2="800" />
+          ))}
+          {/* Window mullions - left wing */}
+          {Array.from({ length: 3 }).map((_, i) => (
+            <line key={`lmul${i}`} x1={350 + i * 70} y1="380" x2={350 + i * 70} y2="800" 
+              strokeOpacity="0.6" />
+          ))}
+          {/* Window mullions - right wing */}
+          {Array.from({ length: 3 }).map((_, i) => (
+            <line key={`rmul${i}`} x1={980 + i * 70} y1="330" x2={980 + i * 70} y2="800" 
+              strokeOpacity="0.6" />
+          ))}
+        </g>
+
+        {/* Layer 5: Technical Details & Annotations */}
+        <g className="layer-details" stroke="#FF5A1F" fill="none">
+          {/* Ground line */}
+          <line x1="120" y1="800" x2="1340" y2="800" strokeWidth="2.5" />
+          {/* Dimension reference line */}
+          <line x1="180" y1="840" x2="1280" y2="840" strokeWidth="1" strokeDasharray="8 6" opacity="0.6" />
+          {/* Dimension markers */}
+          <line x1="180" y1="826" x2="180" y2="854" strokeWidth="1.5" />
+          <line x1="1280" y1="826" x2="1280" y2="854" strokeWidth="1.5" />
+          
+          {/* Section markers */}
+          {Array.from({ length: 5 }).map((_, i) => (
+            <g key={`section${i}`}>
+              <line x1={450 + i * 140} y1="850" x2={450 + i * 140} y2="875" strokeWidth="1" />
+              <circle cx={450 + i * 140} cy="862" r="3" fill="#FF5A1F" opacity="0.8" />
+            </g>
+          ))}
+          
+          {/* Roof detail circle */}
+          <circle cx="720" cy="90" r="20" strokeWidth="1.5" opacity="0.7" />
+          <line x1="720" y1="70" x2="720" y2="110" strokeWidth="1" opacity="0.7" />
+          <line x1="700" y1="90" x2="740" y2="90" strokeWidth="1" opacity="0.7" />
+          
+          {/* Elevation markers */}
+          <text x="450" y="825" fontSize="11" fill="#FF5A1F" fontFamily="monospace" opacity="0.8">A</text>
+          <text x="1020" y="825" fontSize="11" fill="#FF5A1F" fontFamily="monospace" opacity="0.8">B</text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+export default function Hero() {
+  const rm = useReducedMotion();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [m, setM] = useState({ x: 0, y: 0 });
+  const [animating, setAnimating] = useState(!rm);
+  const secRef = useRef(null);
+
+  useEffect(() => {
+    if (rm) return;
+    const timer = setTimeout(() => setAnimating(false), 2200);
+    return () => clearTimeout(timer);
+  }, [rm]);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+
+  const onMove = (e) => {
+    if (rm) return;
+    const r = secRef.current.getBoundingClientRect();
+    setM({ x: (e.clientX - r.width / 2) / r.width, y: (e.clientY - r.height / 2) / r.height });
+  };
+
+  return (
+    <div
+      ref={secRef}
+      onMouseMove={onMove}
+      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden"
+      id="top"
+    >
+      {/* raw video background */}
+      {rm ? (
+        <img
+          src={IMG.heroPoster}
+          alt="Aerial night view of a completed high-rise development"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ opacity: animating ? 0 : 1, transition: 'opacity 1s ease-out 2.5s' }}
+        />
+      ) : (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src={IMG.heroVideo}
+          poster={IMG.heroPoster}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          style={{ opacity: animating ? 0 : 1, transition: 'opacity 1s ease-out 2.5s' }}
+        />
+      )}
+
+      {/* drifting blueprint grid + line-draw elevation */}
+      <div
+        className="blueprint-grid pointer-events-none absolute inset-0 opacity-40"
+        style={{ transform: `translate3d(${m.x * -18}px, ${m.y * -12}px, 0)` }}
+        aria-hidden
+      />
+      <Blueprint mx={m.x} my={m.y} animating={animating} />
+
+      {/* content column */}
+      <div className="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16">
+        {/* navbar */}
+        <header
+          className={`liquid-glass flex items-center justify-between rounded-xl px-4 py-2 transition-all duration-500 ${
+            scrolled ? 'shadow-2xl shadow-black/40' : ''
+          }`}
+        >
+          <a
+            href="#top"
+            className="text-2xl font-semibold tracking-tight text-white"
+            data-cursor="hover"
+          >
+            ALKA
+            <span className="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">
+              EST. 1994
+            </span>
+          </a>
+          <nav className="hidden gap-8 md:flex">
+            {NAV.map(([l, h]) => (
+              <a
+                key={l}
+                href={h}
+                data-cursor="hover"
+                className="text-sm text-white/90 transition-colors hover:text-gray-300"
+              >
+                {l}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <a
+              href="#contact"
+              data-cursor="hover"
+              className="hidden rounded-lg bg-white px-6 py-2 text-sm font-medium text-black transition-colors hover:bg-gray-100 sm:block"
+            >
+              Get a Quote
+            </a>
+            <button
+              onClick={() => setOpen((o) => !o)}
+              aria-label="Toggle menu"
+              className="rounded-lg p-2 text-white md:hidden"
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </header>
+
+        {open && (
+          <div className="liquid-glass mt-2 rounded-xl p-4 md:hidden">
+            <nav className="flex flex-col gap-3">
+              {NAV.map(([l, h]) => (
+                <a
+                  key={l}
+                  href={h}
+                  onClick={() => setOpen(false)}
+                  className="text-base text-white/90"
+                >
+                  {l}
+                </a>
+              ))}
+              <a
+                href={`tel:+${CONTACT.phonesRaw[0]}`}
+                className="mono flex items-center gap-2 text-sm text-[#FF5A1F]"
+              >
+                <Phone size={14} /> {CONTACT.phones[0]}
+              </a>
+            </nav>
+          </div>
+        )}
+
+        {/* hero content */}
+        <div className="flex flex-1 flex-col justify-end pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-16">
+          <div className="lg:col-span-7 xl:col-span-8">
+            <FadeIn delay={100} duration={900}>
+              <div className="mono mb-5 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/70 uppercase">
+                <span className="breathe inline-block h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
+                Design &amp; Civil Construction · Mumbai
+              </div>
+            </FadeIn>
+            <AnimatedHeading
+              text={"Building Mumbai's\nskyline for 32 years."}
+              className="mb-4 text-3xl font-normal text-white sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl"
+              style={{ letterSpacing: '-0.04em' }}
+            />
+            <FadeIn delay={800} duration={1000}>
+              <p className="mb-5 max-w-xl text-base text-gray-300 md:text-lg">
+                We design, build, and restore landmark structures across Mumbai, Pune,
+                Bangalore, and Chennai.
+              </p>
+            </FadeIn>
+            <FadeIn delay={1200} duration={1000}>
+              <div className="flex flex-wrap gap-4">
+                <div className="relative">
+                  <span className="breathe absolute -inset-3 -z-10 rounded-2xl bg-[#FF5A1F] opacity-40 blur-2xl" />
+                  <Magnetic
+                    href="#contact"
+                    className="inline-block rounded-lg bg-[#FF5A1F] px-8 py-3 font-medium text-white"
+                  >
+                    Discuss a Project
+                  </Magnetic>
+                </div>
+                <Magnetic
+                  href="#gallery"
+                  className="liquid-glass inline-block rounded-lg border border-white/20 px-8 py-3 font-medium text-white transition-colors hover:bg-white hover:text-black"
+                >
+                  View Our Work
+                </Magnetic>
+                <Magnetic
+                  href={waLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="liquid-glass inline-flex items-center gap-2 rounded-lg border border-white/20 px-6 py-3 font-medium text-white"
+                >
+                  WhatsApp
+                </Magnetic>
+              </div>
+            </FadeIn>
+          </div>
+
+          <div className="mt-10 flex items-end justify-start lg:col-span-5 lg:mt-0 lg:justify-end xl:col-span-4">
+            <FadeIn delay={1400} duration={1000}>
+              <div className="liquid-glass rounded-xl border border-white/20 px-6 py-3">
+                <p className="whitespace-nowrap text-lg font-light text-white md:text-xl lg:text-2xl">
+                  Civil. Structural. Restoration.
+                </p>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

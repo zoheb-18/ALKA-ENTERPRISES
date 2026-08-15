@@ -1,0 +1,54 @@
+# Memory — Alka Enterprises Website
+
+## Current Project Status
+- **Phase**: Phase 9 — Security & Code Quality Hardening Completed
+- **Status**: Production build verified
+- **Latest Milestone**: Full codebase cleanup — removed dead code, unused CSS, and unnecessary dependencies; upgraded `vite` to 7.3.6 and fixed all npm audit vulnerabilities (0 remaining).
+
+## Completed Work
+1. **Initial Documentation Protocol**: Created `PRD.md`, `Architecture.md`, `Rules.md`, `Phases.md`, `Design.md`.
+2. **Visual Architecture Transformation**: Color palette, alternating dark/light section rhythm, editorial headings, 4-stage pipeline, search index, tech badges.
+3. **Section 10 Padding Fix**: Added missing top padding (`py-24 md:py-32`) to the `Scope` component in `src/components/SectionsC.jsx`.
+4. **Contact Form Toast**:
+   - Replaced the full-panel success state (`sent ? … : form`) with a fixed toast notification rendered on top of the always-visible form.
+   - Toast auto-dismisses after 4s, includes a dismiss button, and slides in via a `toast-in` keyframe added to `src/index.css`.
+   - Form fields are reset after a successful send.
+5. **Codebase Cleanup**:
+   - Removed dead utility `src/utils/cn.js` (never imported) and the empty `utils/` directory.
+   - Removed unused imports: `MoltenMesh` in `SectionsA.jsx`, `React` named import in `ui.jsx`.
+   - Removed unused CSS: `.stat-pulse`/`statPulse`, `.marquee-track.rev`, `.draw`/`draw`, `.text-balance`.
+   - Removed unnecessary dependencies from `package.json`: `clsx`, `tailwind-merge`, `typescript`, `@types/node`, `@types/react`, `@types/react-dom`.
+   - Upgraded `vite` 7.3.2 → 7.3.6 (patch) to clear a high-severity Windows dev-server advisory; `npm audit` now reports 0 vulnerabilities.
+4. **Security Hardening**:
+   - **WhatsApp deep link injection**: `Contact` form values (name, phone, message) were interpolated raw into the `wa.me` URL — user input could break the URL or inject extra query parameters. All fields are now URL-encoded via `encodeURIComponent`, and `window.open` uses `noopener,noreferrer`.
+   - **Unvalidated selector**: the Lenis anchor handler in `App.jsx` called `document.querySelector` on an unvalidated `href` value, which could throw on a malformed selector. Wrapped in a `try/catch` that safely ignores invalid anchors.
+   - **Lightbox keyboard dismiss**: `Lightbox` now closes on `Escape` via a `useEffect` keydown listener (pairs with the existing body scroll lock).
+5. **Code Duplication Cleanup**:
+   - Removed duplicate `vite.config.ts` (identical to `vite.config.js`, which Vite resolves first).
+   - Extracted the shared `NAV` links constant into `src/data.js`, used by `Hero` and `Footer`.
+   - Added a `Container` component in `src/components/ui.jsx` to replace the repeated `mx-auto max-w-7xl px-6 md:px-12 lg:px-16` wrapper (12 call sites).
+   - Extracted a `Field` component for the contact form (label + control + error) and moved the `Chip` filter button out of the `ProjectIndex` render body.
+
+## Files Modified
+- `src/components/SectionsC.jsx`: URL-encoded WhatsApp message + `noopener,noreferrer` on `window.open`; `Container` + shared `NAV` usage; `Field` form component.
+- `src/App.jsx`: hardened anchor handler with `try/catch`.
+- `src/components/SectionsB.jsx`: `Escape`-to-close on `Lightbox`; `Chip` extracted; `Container` usage.
+- `src/components/SectionsA.jsx`: `Container` usage.
+- `src/components/Hero.jsx`: `NAV` imported from `src/data.js`.
+- `src/components/ui.jsx`: added `Container` primitive.
+- `src/data.js`: added shared `NAV` constant.
+- `vite.config.ts`: deleted (duplicate of `vite.config.js`).
+- `PRD.md`, `Architecture.md`, `Rules.md`, `Phases.md`: documentation updated to match.
+- `src/components/SectionsC.jsx`: Contact form shows a toast instead of replacing the form (auto-dismiss, dismissible); `useEffect` import added.
+- `src/index.css`: added `toastIn` keyframe / `.toast-in` class.
+- `src/utils/cn.js`: **deleted** (dead utility, never imported).
+- `src/utils/`: **deleted** (empty after removal).
+- `src/components/SectionsA.jsx`: removed unused `MoltenMesh` import.
+- `src/components/ui.jsx`: removed unused `React` named import.
+- `src/index.css`: removed dead CSS rules (see Completed Work).
+- `package.json`: removed unused deps, bumped `vite` → 7.3.6.
+- `package-lock.json`: reconciled after dependency cleanup.
+- `Architecture.md`, `Rules.md`: updated to remove references to removed utilities/deps.
+
+## Next Recommended Action
+- Review site live in browser.

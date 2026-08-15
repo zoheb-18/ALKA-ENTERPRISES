@@ -187,6 +187,20 @@ export default function Hero() {
   const [m, setM] = useState({ x: 0, y: 0 });
   const [animating, setAnimating] = useState(!rm);
   const secRef = useRef(null);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('touchstart', onDown);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('touchstart', onDown);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (rm) return;
@@ -246,73 +260,77 @@ export default function Hero() {
       {/* content column */}
       <div className="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16">
         {/* navbar */}
-        <header
-          className={`liquid-glass flex items-center justify-between rounded-xl px-4 py-2 transition-all duration-500 ${
-            scrolled ? 'shadow-2xl shadow-black/40' : ''
-          }`}
-        >
-          <a
-            href="#top"
-            className="text-2xl font-semibold tracking-tight text-white"
-            data-cursor="hover"
+        <div ref={menuRef} className="relative">
+          <header
+            className={`liquid-glass flex items-center justify-between rounded-xl px-4 py-2 transition-all duration-500 ${
+              scrolled ? 'shadow-2xl shadow-black/40' : ''
+            }`}
           >
-            ALKA
-            <span className="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">
-              EST. 1994
-            </span>
-          </a>
-          <nav className="hidden gap-8 md:flex">
-            {NAV.map(([l, h]) => (
-              <a
-                key={l}
-                href={h}
-                data-cursor="hover"
-                className="text-sm text-white/90 transition-colors hover:text-gray-300"
-              >
-                {l}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
             <a
-              href="#contact"
+              href="#top"
+              className="text-2xl font-semibold tracking-tight text-white"
               data-cursor="hover"
-              className="hidden rounded-lg bg-white px-6 py-2 text-sm font-medium text-black transition-colors hover:bg-gray-100 sm:block"
             >
-              Get a Quote
+              ALKA
+              <span className="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">
+                EST. 1994
+              </span>
             </a>
-            <button
-              onClick={() => setOpen((o) => !o)}
-              aria-label="Toggle menu"
-              className="rounded-lg p-2 text-white md:hidden"
-            >
-              {open ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </header>
-
-        {open && (
-          <div className="liquid-glass mt-2 rounded-xl p-4 md:hidden">
-            <nav className="flex flex-col gap-3">
+            <nav className="hidden gap-8 md:flex">
               {NAV.map(([l, h]) => (
                 <a
                   key={l}
                   href={h}
-                  onClick={() => setOpen(false)}
-                  className="text-base text-white/90"
+                  data-cursor="hover"
+                  className="text-sm text-white/90 transition-colors hover:text-gray-300"
                 >
                   {l}
                 </a>
               ))}
-              <a
-                href={`tel:+${CONTACT.phonesRaw[0]}`}
-                className="mono flex items-center gap-2 text-sm text-[#FF5A1F]"
-              >
-                <Phone size={14} /> {CONTACT.phones[0]}
-              </a>
             </nav>
-          </div>
-        )}
+            <div className="flex items-center gap-2">
+              <a
+                href="#contact"
+                data-cursor="hover"
+                className="hidden rounded-lg bg-white px-6 py-2 text-sm font-medium text-black transition-colors hover:bg-gray-100 sm:block"
+              >
+                Get a Quote
+              </a>
+              <button
+                onClick={() => setOpen((o) => !o)}
+                aria-label="Toggle menu"
+                aria-expanded={open}
+                className="rounded-lg p-2 text-white md:hidden"
+              >
+                {open ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </header>
+
+          {open && (
+            <div className="mobile-menu absolute left-0 right-0 top-[calc(100%+8px)] z-30 rounded-xl md:hidden">
+              <nav className="flex flex-col p-2">
+                {NAV.map(([l, h]) => (
+                  <a
+                    key={l}
+                    href={h}
+                    onClick={() => setOpen(false)}
+                    className="rounded-lg px-4 py-3 text-base text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    {l}
+                  </a>
+                ))}
+                <a
+                  href={`tel:+${CONTACT.phonesRaw[0]}`}
+                  onClick={() => setOpen(false)}
+                  className="mono mt-1 flex items-center gap-2 rounded-lg px-4 py-3 text-sm text-[#FF5A1F]"
+                >
+                  <Phone size={14} /> {CONTACT.phones[0]}
+                </a>
+              </nav>
+            </div>
+          )}
+        </div>
 
         {/* hero content */}
         <div className="flex flex-1 flex-col justify-end pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-16">

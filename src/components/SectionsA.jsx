@@ -11,7 +11,7 @@ export function Ticker() {
   const names = projects.slice(0, 18).map((p) => p.name);
   const row = [...names, ...names];
   return (
-    <div className="marquee-pause relative border-y border-white/10 bg-[#0B0D0E] py-4">
+    <div className="marquee-pause relative overflow-hidden border-y border-white/10 bg-[#0B0D0E] py-4">
       <div className="flex w-max marquee-track">
         {row.map((n, i) => (
           <span

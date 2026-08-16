@@ -15,6 +15,8 @@
 html {
   scroll-behavior: auto;
   background: #0B0D0E;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -24,6 +26,12 @@ body {
   background: #0B0D0E;
   color: #F1EEE7;
   overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
 }
 
 ::selection { background: #FF5A1F; color: #0B0D0E; }

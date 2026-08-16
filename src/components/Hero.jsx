@@ -189,6 +189,7 @@ export default function Hero() {
   const secRef = useRef(null);
   const menuRef = useRef(null);
   const videoRef = useRef(null);
+  const videoPlayedRef = useRef(false);
 
   useEffect(() => {
     if (!open) return;
@@ -205,7 +206,24 @@ export default function Hero() {
 
   useEffect(() => {
     if (rm) return;
-    const timer = setTimeout(() => setAnimating(false), 2200);
+    const timer = setTimeout(() => {
+      setAnimating(false);
+      if (videoPlayedRef.current) return;
+      videoPlayedRef.current = true;
+      const v = videoRef.current;
+      if (!v) return;
+      v.muted = true;
+      const p = v.play();
+      if (p && typeof p.then === 'function') {
+        p.catch((err) => {
+          console.error(
+            '[hero] muted video autoplay rejected:',
+            err && err.name,
+            err && err.message
+          );
+        });
+      }
+    }, 2200);
     return () => clearTimeout(timer);
   }, [rm]);
 
@@ -228,29 +246,32 @@ export default function Hero() {
       className="relative h-[100svh] min-h-[640px] w-full overflow-hidden"
       id="top"
     >
-      {/* raw video background */}
-      {rm ? (
-        <img
-          src={IMG.heroPoster}
-          alt="Aerial night view of a completed high-rise development"
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ opacity: animating ? 0 : 1, transition: 'opacity 1s ease-out 2.5s' }}
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
-          src={IMG.heroVideo}
-          poster={IMG.heroPoster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          controls={false}
-          style={{ opacity: animating ? 0 : 1, transition: 'opacity 1s ease-out 2.5s' }}
-        />
-      )}
+      {/* raw video background — video stays mounted, only visibility changes */}
+      <img
+        src={IMG.heroPoster}
+        alt="Aerial night view of a completed high-rise development"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{
+          opacity: rm && !animating ? 1 : 0,
+          transition: 'opacity 1s ease-out 2.5s',
+        }}
+      />
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        src={IMG.heroVideo}
+        poster={IMG.heroPoster}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        controls={false}
+        style={{
+          opacity: !rm && !animating ? 1 : 0,
+          transition: 'opacity 1s ease-out 2.5s',
+        }}
+      />
 
       {/* drifting blueprint grid + line-draw elevation */}
       <div

@@ -4,7 +4,7 @@ export const P = (id, w = 1200) =>
   )}&w=${w}`;
 
 export const IMG = {
-  heroVideo: 'https://videos.pexels.com/video-files/33637800/14294714_3840_2160_24fps.mp4',
+  heroVideo: '/videos/alka-mumbai-hero-31sec.mp4',
   heroPoster: 'https://images.pexels.com/videos/33637800/aerial-africa-drone-timelapse-33637800.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=630&w=1200',
   officeNight: P(12522753),
   office2: P(33719777),

@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle, Check, X } from 'lucide-react';
 import { CONTACT, IMG, cities, clients, waLink, NAV } from '../data';
 import aboutAlka from '../assets/about-alka.avif';
 import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container } from './ui';
+import BackToTop from './BackToTop';
 
 /* ============ Cities ============ */
 export function Cities() {
@@ -553,10 +554,13 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <p className="mono mt-10 border-t border-white/10 pt-6 text-[11px] text-[#7A7F88]">
-          © {new Date().getFullYear()} Alka Enterprises. Civil &amp; structural contractors,
-          Mumbai. All rights reserved.
-        </p>
+        <div className="mono mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[11px] text-[#7A7F88]">
+          <p>
+            © {new Date().getFullYear()} Alka Enterprises. Civil &amp; structural contractors,
+            Mumbai. All rights reserved.
+          </p>
+          <BackToTop />
+        </div>
       </Container>
     </footer>
   );

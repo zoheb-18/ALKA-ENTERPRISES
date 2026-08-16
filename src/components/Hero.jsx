@@ -188,6 +188,7 @@ export default function Hero() {
   const [animating, setAnimating] = useState(!rm);
   const secRef = useRef(null);
   const menuRef = useRef(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
@@ -237,6 +238,7 @@ export default function Hero() {
         />
       ) : (
         <video
+          ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
           src={IMG.heroVideo}
           poster={IMG.heroPoster}
@@ -245,6 +247,7 @@ export default function Hero() {
           muted
           playsInline
           preload="auto"
+          controls={false}
           style={{ opacity: animating ? 0 : 1, transition: 'opacity 1s ease-out 2.5s' }}
         />
       )}

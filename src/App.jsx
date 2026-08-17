@@ -92,7 +92,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <div className="h-16 md:hidden" />
+      <div className="h-12 md:hidden" />
       <MobileBar />
       <Lightbox p={active} onClose={() => setActive(null)} />
     </div>

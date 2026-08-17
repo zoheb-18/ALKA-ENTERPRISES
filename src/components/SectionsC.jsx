@@ -569,10 +569,10 @@ export function Footer() {
 /* ============ Sticky mobile CTA ============ */
 export function MobileBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-white/10 bg-[#0B0D0E]/95 p-3 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-50 flex gap-1.5 border-t border-white/10 bg-[#0B0D0E]/95 p-1 backdrop-blur md:hidden">
       <a
         href={`tel:+${CONTACT.phonesRaw[0]}`}
-        className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/20 py-3 text-sm text-white"
+        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/20 py-1.5 text-[13px] text-white"
       >
         <Phone size={15} /> Call
       </a>
@@ -580,7 +580,7 @@ export function MobileBar() {
         href={waLink()}
         target="_blank"
         rel="noreferrer"
-        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#FF5A1F] py-3 text-sm font-medium text-white"
+        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FF5A1F] py-1.5 text-[13px] font-medium text-white"
       >
         <MessageCircle size={15} /> WhatsApp
       </a>

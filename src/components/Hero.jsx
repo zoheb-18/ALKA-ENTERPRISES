@@ -258,7 +258,7 @@ export default function Hero() {
       />
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover max-md:object-[50%_35%]"
         src={IMG.heroVideo}
         poster={IMG.heroPoster}
         autoPlay
@@ -357,39 +357,39 @@ export default function Hero() {
         </div>
 
         {/* hero content */}
-        <div className="flex flex-1 flex-col justify-end pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-16">
+        <div className="flex flex-1 flex-col justify-end pb-14 md:pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-16">
           <div className="lg:col-span-7 xl:col-span-8">
             <FadeIn delay={100} duration={900}>
-              <div className="mono mb-5 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/70 uppercase">
+              <div className="mono mb-4 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/70 uppercase sm:mb-5">
                 <span className="breathe inline-block h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
                 Design &amp; Civil Construction · Mumbai
               </div>
             </FadeIn>
             <AnimatedHeading
               text={"Building Mumbai's\nskyline for 32 years."}
-              className="mb-4 text-3xl font-normal text-white sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl"
+              className="mb-3 text-[22px] leading-[1.15] font-normal text-white sm:text-3xl sm:leading-[1.2] md:leading-none md:text-5xl lg:text-5xl xl:text-6xl"
               style={{ letterSpacing: '-0.04em' }}
             />
             <FadeIn delay={800} duration={1000}>
-              <p className="mb-5 max-w-xl text-base text-gray-300 md:text-lg">
+              <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-300 md:text-lg">
                 We design, build, and restore landmark structures across Mumbai, Pune,
                 Bangalore, and Chennai.
               </p>
             </FadeIn>
             <FadeIn delay={1200} duration={1000}>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-2.5 md:gap-4">
                 <div className="relative">
                   <span className="breathe absolute -inset-3 -z-10 rounded-2xl bg-[#FF5A1F] opacity-40 blur-2xl" />
                   <Magnetic
                     href="#contact"
-                    className="inline-block rounded-lg bg-[#FF5A1F] px-8 py-3 font-medium text-white"
+                    className="inline-block rounded-lg bg-[#FF5A1F] px-5 py-2.5 font-medium text-white md:px-8 md:py-3"
                   >
                     Discuss a Project
                   </Magnetic>
                 </div>
                 <Magnetic
                   href="#gallery"
-                  className="liquid-glass inline-block rounded-lg border border-white/20 px-8 py-3 font-medium text-white transition-colors hover:bg-white hover:text-black"
+                  className="liquid-glass inline-block rounded-lg border border-white/20 px-5 py-2.5 font-medium text-white transition-colors hover:bg-white hover:text-black md:px-8 md:py-3"
                 >
                   View Our Work
                 </Magnetic>
@@ -397,7 +397,7 @@ export default function Hero() {
                   href={waLink()}
                   target="_blank"
                   rel="noreferrer"
-                  className="liquid-glass inline-flex items-center gap-2 rounded-lg border border-white/20 px-6 py-3 font-medium text-white"
+                  className="liquid-glass inline-flex items-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 font-medium text-white md:px-6 md:py-3"
                 >
                   WhatsApp
                 </Magnetic>
@@ -405,7 +405,7 @@ export default function Hero() {
             </FadeIn>
           </div>
 
-          <div className="mt-10 flex items-end justify-start lg:col-span-5 lg:mt-0 lg:justify-end xl:col-span-4">
+          <div className="mt-6 flex items-end justify-start md:mt-10 lg:col-span-5 lg:mt-0 lg:justify-end xl:col-span-4">
             <FadeIn delay={1400} duration={1000}>
               <div className="liquid-glass rounded-xl border border-white/20 px-6 py-3">
                 <p className="whitespace-nowrap text-lg font-light text-white md:text-xl lg:text-2xl">

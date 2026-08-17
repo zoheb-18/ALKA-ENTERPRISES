@@ -164,6 +164,24 @@ iframe {
 .hide-scroll::-webkit-scrollbar { display: none; }
 .hide-scroll { scrollbar-width: none; }
 
+/* ---------- Hero video (mobile) ---------- */
+/* Keep the hero video a clean cinematic background: hide the
+   native big play-button / media-control overlay some mobile
+   browsers paint over an idle <video>. Desktop behavior is
+   unchanged (controls are already off). */
+.hero-video::-webkit-media-controls {
+  display: none !important;
+}
+.hero-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+}
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+.hero-video::-webkit-media-controls-panel {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

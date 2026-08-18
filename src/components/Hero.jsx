@@ -253,11 +253,21 @@ export default function Hero() {
         await v.play();
         if (disposed) return;
         attempts = 0;
-        console.log('Alka hero video autoplay started');
+        console.log('Mumbai hero video is playing', {
+          paused: v.paused,
+          muted: v.muted,
+          readyState: v.readyState,
+          error: v.error,
+        });
       } catch (err) {
         if (disposed) return;
         attempts += 1;
-        console.error('Alka hero autoplay failed:', err && err.name, err && err.message);
+        console.error('Mumbai hero autoplay failed:', err && err.name, err && err.message, {
+          paused: v.paused,
+          muted: v.muted,
+          readyState: v.readyState,
+          error: v.error,
+        });
         if (attempts > MAX_ATTEMPTS) return;
 
         // iOS Safari keeps a rejected element flagged "user gesture
@@ -342,7 +352,21 @@ export default function Hero() {
         }}
       />
       <video
-        ref={videoRef}
+        ref={(el) => {
+          videoRef.current = el;
+          // Apply mute/playsinline synchronously at element creation —
+          // before the resource starts loading. iOS Safari decides autoplay
+          // eligibility when the media begins loading; if muted/playsinline
+          // are applied later (e.g. in an effect), iOS flags the video as
+          // audio-bearing and blocks autoplay until it is reloaded.
+          if (el) {
+            el.muted = true;
+            el.defaultMuted = true;
+            el.playsInline = true;
+            el.setAttribute('muted', '');
+            el.setAttribute('playsinline', '');
+          }
+        }}
         className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover max-md:object-[50%_35%]"
         src={IMG.heroVideo}
         type="video/mp4"

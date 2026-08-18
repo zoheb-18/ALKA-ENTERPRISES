@@ -189,7 +189,6 @@ export default function Hero() {
   const secRef = useRef(null);
   const menuRef = useRef(null);
   const videoRef = useRef(null);
-  const videoPlayedRef = useRef(false);
 
   useEffect(() => {
     if (!open) return;
@@ -204,27 +203,113 @@ export default function Hero() {
     };
   }, [open]);
 
+  /* fade out the intro blueprint, revealing the video */
   useEffect(() => {
     if (rm) return;
-    const timer = setTimeout(() => {
-      setAnimating(false);
-      if (videoPlayedRef.current) return;
-      videoPlayedRef.current = true;
-      const v = videoRef.current;
-      if (!v) return;
-      v.muted = true;
-      const p = v.play();
-      if (p && typeof p.then === 'function') {
-        p.catch((err) => {
-          console.error(
-            '[hero] muted video autoplay rejected:',
-            err && err.name,
-            err && err.message
-          );
-        });
-      }
-    }, 2200);
+    const timer = setTimeout(() => setAnimating(false), 2200);
     return () => clearTimeout(timer);
+  }, [rm]);
+
+  /* Muted autoplay without any user interaction.
+     iOS Safari rejects play() with NotAllowedError and permanently flags the
+     element as "user gesture required" if play() is called before the media
+     has loaded — the old code did exactly that (play() on readyState 0), so
+     only a tap ever started the video. Here play() is only ever attempted
+     once the media is ready (loadedmetadata/canplay/...), and on rejection
+     the video is reloaded to re-arm the muted autoplay policy. */
+  useEffect(() => {
+    if (rm) return;
+    const v = videoRef.current;
+    if (!v) return;
+
+    // Every engine needs this exact state for silent autoplay.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.autoplay = true;
+    v.loop = true;
+    v.preload = 'auto';
+
+    let disposed = false;
+    let retryTimer = null;
+    let attempts = 0;
+    const MAX_ATTEMPTS = 15;
+
+    const attemptPlay = async () => {
+      if (disposed) return;
+      // Already playing — nothing to do (avoids duplicate play() calls).
+      if (!v.paused && v.readyState >= 3) return;
+      if (document.visibilityState !== 'visible') return;
+
+      // Re-assert mute/playsinline right before every attempt.
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+
+      try {
+        await v.play();
+        if (disposed) return;
+        attempts = 0;
+        console.log('Alka hero video autoplay started');
+      } catch (err) {
+        if (disposed) return;
+        attempts += 1;
+        console.error('Alka hero autoplay failed:', err && err.name, err && err.message);
+        if (attempts > MAX_ATTEMPTS) return;
+
+        // iOS Safari keeps a rejected element flagged "user gesture
+        // required" until its media is reloaded. Reload + retry re-arms
+        // the muted autoplay policy so the next canplay/loadedmetadata wins.
+        if (v.readyState < 2 || err?.name === 'NotAllowedError' || err?.name === 'AbortError') {
+          try {
+            v.load();
+          } catch (e) {
+            /* ignore */
+          }
+        }
+
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(attemptPlay, Math.min(1500, 200 * attempts));
+      }
+    };
+
+    const onReady = () => {
+      if (!disposed) attemptPlay();
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') attemptPlay();
+    };
+    const onPause = () => {
+      if (disposed) return;
+      if (document.visibilityState !== 'visible') return;
+      if (v.ended) v.currentTime = 0;
+      if (v.readyState >= 2) attemptPlay();
+    };
+
+    v.addEventListener('loadedmetadata', onReady);
+    v.addEventListener('loadeddata', onReady);
+    v.addEventListener('canplay', onReady);
+    v.addEventListener('canplaythrough', onReady);
+    v.addEventListener('pause', onPause);
+    document.addEventListener('visibilitychange', onVisible);
+
+    // Only start playback from a media-lifecycle event — never synchronously
+    // before the source is ready, and never from a touch/click/pointer event.
+    if (v.readyState >= 2) attemptPlay();
+
+    return () => {
+      disposed = true;
+      clearTimeout(retryTimer);
+      v.removeEventListener('loadedmetadata', onReady);
+      v.removeEventListener('loadeddata', onReady);
+      v.removeEventListener('canplay', onReady);
+      v.removeEventListener('canplaythrough', onReady);
+      v.removeEventListener('pause', onPause);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, [rm]);
 
   useEffect(() => {
@@ -260,6 +345,7 @@ export default function Hero() {
         ref={videoRef}
         className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover max-md:object-[50%_35%]"
         src={IMG.heroVideo}
+        type="video/mp4"
         poster={IMG.heroPoster}
         autoPlay
         loop
@@ -267,6 +353,10 @@ export default function Hero() {
         playsInline
         preload="auto"
         controls={false}
+        onError={(e) => {
+          const err = e.currentTarget?.error;
+          console.error('[hero] video error:', err && err.code, err && err.message);
+        }}
         style={{
           opacity: !rm && !animating ? 1 : 0,
           transition: 'opacity 1s ease-out 2.5s',

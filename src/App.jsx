@@ -83,16 +83,16 @@ export default function App() {
         <PinnedGallery />
         <Services />
         <Featured onOpen={setActive} />
-        <Spotlight />
         <ProjectIndex onOpen={setActive} />
         <Cities />
         <Clients />
         <DesignBuild />
         <Scope />
+        <Spotlight />
         <Contact />
       </main>
       <Footer />
-      <div className="h-12 md:hidden" />
+      <div className="h-16 md:hidden" />
       <MobileBar />
       <Lightbox p={active} onClose={() => setActive(null)} />
     </div>

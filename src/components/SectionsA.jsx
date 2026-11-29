@@ -29,9 +29,9 @@ export function Ticker() {
 
 /* ============ Trust / Stats strip (Light Section) ============ */
 const STATS = [
-  { n: 32, s: '', label: 'Years in operation', sub: 'Since 1994' },
-  { n: 28, s: '+', label: 'Completed projects', sub: 'Across 5 cities' },
-  { n: 6, s: '+', label: 'Ongoing projects', sub: 'Live sites today' },
+  { n: 34, s: '', label: 'Years in operation', sub: 'Since 1992' },
+  { n: 29, s: '', label: 'Completed projects', sub: 'Across 7 cities' },
+  { n: 6, s: '', label: 'Ongoing projects', sub: 'Incl. Marine Drive & Nariman Point' },
   { n: 250, s: 'K', label: 'Sq.ft largest build', sub: 'ITC Grand Chola' },
 ];
 
@@ -43,7 +43,7 @@ export function Stats() {
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Label n="01" light>Trust &amp; Scale</Label>
-            <TechBadge code="DOC-REF: ALKA-32YRS" label="VERIFIED RECORD" light />
+            <TechBadge code="EST. 1992" label="Grant Road, Mumbai" light />
           </div>
         </Reveal>
 
@@ -51,15 +51,15 @@ export function Stats() {
           <div className="lg:col-span-7">
             <Reveal delay={0.05}>
               <h2 className="text-4xl font-light tracking-tight text-[#0B0D0E] md:text-6xl lg:text-7xl leading-[1.08]" style={{ letterSpacing: '-0.04em' }}>
-                Trust is built<br />
-                <span className="font-medium text-[#FF5A1F]">one project at a time.</span>
+                Thirty-four years<br />
+                <span className="font-medium text-[#FF5A1F]">on Mumbai sites.</span>
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-5 lg:pt-4">
             <Reveal delay={0.1}>
               <p className="text-base leading-relaxed text-[#4A4F58] md:text-lg">
-                Over 32 years of self-performed civil execution, structural rehabilitation, and turnkey site governance. Alka Enterprises combines engineering rigor with hands-on site leadership.
+                Since 1992, Alka Enterprises has done structural repair, civil works and turnkey fit-outs with its own workers and its own site supervisors.
               </p>
             </Reveal>
           </div>
@@ -89,21 +89,21 @@ export function Stats() {
 const TRIPLE = [
   {
     word: 'Design.',
-    body: 'Drawings, detailing and BOQs produced in-house — so the team pricing the job is the team building it.',
-    img: IMG.atrium,
-    tag: 'Interior fit-outs',
+    body: 'We prepare drawings, detailing and BOQs in-house, so the people who price the job are the people who build it.',
+    img: IMG.itcLobby,
+    tag: 'ITC Grand Chola, Chennai',
   },
   {
     word: 'Build.',
-    body: 'RCC framing, structural strengthening and turnkey civil execution with self-performed labour and own supervision.',
-    img: IMG.con1,
-    tag: 'Structural / RCC',
+    body: 'RCC framing, structural strengthening and turnkey civil work, done by our own labour under our own supervisors.',
+    img: IMG.hasniVillaSite,
+    tag: 'Hasni Villa, Sikar',
   },
   {
     word: 'Restore.',
     body: 'Waterproofing, façade repair and heritage restoration on occupied buildings, phased around the people living in them.',
-    img: IMG.con7,
-    tag: 'Waterproofing & repair',
+    img: IMG.gangaVihar,
+    tag: 'Ganga Vihar, Marine Drive',
   },
 ];
 
@@ -112,7 +112,7 @@ export function Triple() {
     <section className="relative bg-[#0B0D0E] py-16 md:py-32" id="services-intro">
       <Container>
         <Reveal>
-          <Label n="02">What we actually do</Label>
+          <Label n="02">What we do</Label>
         </Reveal>
 
         <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
@@ -127,7 +127,7 @@ export function Triple() {
                 </h3>
                 <p className="col-span-5 max-w-md text-base text-[#7A7F88] leading-relaxed">{t.body}</p>
                 <div className="col-span-3">
-                  <Tilt className="overflow-hidden rounded-xl border border-white/10">
+                  <Tilt className="relative overflow-hidden rounded-xl border border-white/10">
                     <img
                       src={t.img}
                       alt={t.tag}
@@ -187,12 +187,12 @@ export function PinnedGallery() {
       <div ref={wrap} className="relative overflow-hidden">
         <div className="flex h-[100svh] min-h-[600px] flex-col justify-center">
           <Container className="mb-8">
-            <Label n="03">Selected Work · 2013 — 2026</Label>
+            <Label n="03">Selected work · 2013 to 2026</Label>
             <h2
               className="mt-4 max-w-2xl text-3xl font-light text-[#F1EEE7] md:text-5xl"
               style={{ letterSpacing: '-0.04em' }}
             >
-              Twelve sites. <span className="font-semibold text-[#FF5A1F]">One standard.</span>
+              Twelve sites <span className="font-semibold text-[#FF5A1F]">from our project list.</span>
             </h2>
           </Container>
            <div className="hide-scroll overflow-x-auto md:overflow-visible">

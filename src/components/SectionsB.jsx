@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { featured, projects, services } from '../data';
+import { IMG, featured, projects, services } from '../data';
 import { Label, Reveal, Tilt, Container } from './ui';
 
 /* ============ Services ============ */
@@ -17,8 +17,8 @@ export function Services() {
             className="mt-4 max-w-3xl text-3xl font-light text-[#F1EEE7] md:text-5xl lg:text-6xl leading-tight"
             style={{ letterSpacing: '-0.04em' }}
           >
-            Six disciplines, one contract,<br />
-            <span className="font-semibold text-[#FF5A1F]">one point of accountability.</span>
+            Six kinds of work,<br />
+            <span className="font-semibold text-[#FF5A1F]">one contractor answerable for all of it.</span>
           </h2>
         </Reveal>
 
@@ -69,7 +69,7 @@ export function Featured({ onOpen }) {
         <Reveal delay={0.05}>
           <div className="mt-4 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <h2 className="text-3xl font-light text-[#0B0D0E] md:text-5xl lg:text-6xl tracking-tight" style={{ letterSpacing: '-0.04em' }}>
-              
+              Six projects <span className="font-semibold text-[#FF5A1F]">from the full list.</span>
             </h2>
            
           </div>
@@ -117,12 +117,15 @@ export function Featured({ onOpen }) {
                         <h3 className="mt-2 text-2xl font-medium text-white md:text-4xl">
                           {p.name}
                         </h3>
+                        {p.headline && (
+                          <p className="mt-1 max-w-md text-sm leading-snug text-white/80">{p.headline}</p>
+                        )}
                         <div className="relative mt-2 h-12 overflow-hidden">
                           <p className="mono absolute text-xs text-[#7A7F88] transition-transform duration-500 group-hover:-translate-y-12">
-                            {p.location} — {p.scale}
+                            {p.location} · {p.scale}
                           </p>
                           <p className="mono absolute translate-y-12 text-xs text-[#FF5A1F] font-medium transition-transform duration-500 group-hover:translate-y-0 leading-relaxed">
-                            VALUATION: {p.value} · {p.work}
+                            VALUE: {p.value} · {p.work}
                           </p>
                         </div>
                       </div>
@@ -136,6 +139,31 @@ export function Featured({ onOpen }) {
             </motion.div>
           ))}
         </div>
+
+        <Reveal>
+          <div className="mt-20 border-t border-[#0B0D0E]/15 pt-10">
+            <p className="mono text-[11px] tracking-[0.28em] text-[#5A5F68] uppercase">
+              Then &amp; now · Hasni Villa, Sikar · ₹6.60 Cr
+            </p>
+            <h3 className="mt-3 text-2xl font-light text-[#0B0D0E] md:text-4xl" style={{ letterSpacing: '-0.03em' }}>
+              From bare structure <span className="font-semibold text-[#FF5A1F]">to finished villa.</span>
+            </h3>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {[
+                [IMG.hasniVilla, 'Then', 'During construction, 2019 (company brochure)'],
+                [IMG.hasniVillaNow, 'Now', 'Completed: civil, structural, waterproofing, MEP and furniture by Alka'],
+              ].map(([src, tag, cap]) => (
+                <figure key={tag} className="overflow-hidden rounded-2xl border border-[#0B0D0E]/15 bg-[#0B0D0E]">
+                  <img src={src} alt={`Hasni Villa, ${cap}`} loading="lazy" className="h-[52vh] min-h-[320px] w-full object-cover" />
+                  <figcaption className="flex items-baseline gap-3 px-5 py-4">
+                    <span className="mono text-[11px] font-semibold tracking-[0.25em] text-[#FF5A1F] uppercase">{tag}</span>
+                    <span className="text-sm text-[#A9ADB4]">{cap}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
@@ -196,10 +224,10 @@ export function ProjectIndex({ onOpen }) {
               className="max-w-xl text-3xl font-light text-[#F1EEE7] md:text-5xl"
               style={{ letterSpacing: '-0.04em' }}
             >
-              28 completed. <span className="font-semibold text-[#FF5A1F]">6 live on site.</span>
+              29 completed, <span className="font-semibold text-[#FF5A1F]">6 in progress.</span>
             </h2>
             <p className="mono text-[11px] tracking-[0.2em] text-[#7A7F88] uppercase">
-              RECORD INDEX: {String(list.length).padStart(2, '0')} / {projects.length}
+              SHOWING {list.length} OF {projects.length}
             </p>
           </div>
         </Reveal>
@@ -249,7 +277,7 @@ export function ProjectIndex({ onOpen }) {
         <ul className="divide-y divide-white/10 border-b border-white/10">
           {list.length === 0 ? (
             <li className="py-12 text-center text-sm text-[#7A7F88]">
-              No projects matching query "{q}".
+              No projects match "{q}".
             </li>
           ) : (
             list.map((p) => (
@@ -290,14 +318,22 @@ export function ProjectIndex({ onOpen }) {
 
 /* ============ Lightbox ============ */
 export function Lightbox({ p, onClose }) {
+  const [shot, setShot] = useState(0);
+  const pics = p ? p.imgs || (p.img ? [p.img] : []) : [];
+  const step = (d) => setShot((s) => (s + d + pics.length) % pics.length);
+
+  useEffect(() => setShot(0), [p]);
+
   useEffect(() => {
     if (!p) return;
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
+      if (pics.length > 1 && e.key === 'ArrowRight') step(1);
+      if (pics.length > 1 && e.key === 'ArrowLeft') step(-1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [p, onClose]);
+  }, [p, onClose, pics.length]);
 
   if (!p) return null;
   return (
@@ -319,39 +355,67 @@ export function Lightbox({ p, onClose }) {
         >
           <X size={18} />
         </button>
-        <img
-          src={p.img}
-          alt={`${p.name}, ${p.location}`}
-          className="h-64 w-full object-cover md:h-80"
-        />
+        {pics.length > 0 && (
+          <div className="relative">
+            <img
+              src={pics[shot] ?? pics[0]}
+              alt={`${p.name}, ${p.location}, photo ${shot + 1} of ${pics.length}`}
+              className="h-64 w-full object-cover md:h-[26rem]"
+            />
+            {pics.length > 1 && (
+              <>
+                <button onClick={() => step(-1)} aria-label="Previous photo" className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#FF5A1F]">
+                  <ChevronLeft size={20} />
+                </button>
+                <button onClick={() => step(1)} aria-label="Next photo" className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#FF5A1F]">
+                  <ChevronRight size={20} />
+                </button>
+                <span className="mono absolute bottom-3 right-3 rounded bg-black/60 px-2 py-1 text-[10px] tracking-widest text-white">
+                  {shot + 1} / {pics.length}
+                </span>
+              </>
+            )}
+          </div>
+        )}
         <div className="p-6 md:p-8">
           <div className="mono flex items-center justify-between text-[11px] tracking-[0.3em] text-[#FF5A1F] font-semibold">
             <span>{p.no} · {p.status.toUpperCase()} · {p.type.toUpperCase()}</span>
-            <span>SPEC-REF: ALKA-{p.no}</span>
           </div>
           <h3 className="mt-3 text-2xl font-medium text-[#F1EEE7] md:text-3xl">{p.name}</h3>
+          {p.headline && <p className="mt-2 text-[#C9CCD2]">{p.headline}</p>}
           <p className="mono mt-1 text-sm text-[#7A7F88]">{p.location}</p>
-          
-          <dl className="mono mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-6 text-sm md:grid-cols-3">
-            <div>
-              <dt className="text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">Scale</dt>
-              <dd className="mt-1 text-[#F1EEE7]">{p.scale}</dd>
-            </div>
-            <div>
-              <dt className="text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">Value</dt>
-              <dd className="mt-1 text-[#E8A000] font-medium">{p.value}</dd>
-            </div>
-            <div className="col-span-2 md:col-span-1">
+
+          <div className="mt-6 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
+            {[
+              ['Contract value', p.value, 'text-[#FF5A1F]'],
+              ['Scale', p.scale, 'text-[#F1EEE7]'],
+              [p.year ? 'Year' : 'Status', p.year || p.status, 'text-[#F1EEE7]'],
+            ].map(([l, v, c]) => (
+              <div key={l}>
+                <p className="mono text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">{l}</p>
+                <p className={`mt-1 text-xl font-medium md:text-2xl ${c}`}>{v}</p>
+              </div>
+            ))}
+          </div>
+
+          <dl className="mono mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div className="col-span-2">
               <dt className="text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">Scope</dt>
               <dd className="mt-1 text-[#F1EEE7]">{p.work}</dd>
             </div>
+            {p.client && (
+              <div>
+                <dt className="text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">Client</dt>
+                <dd className="mt-1 text-[#F1EEE7]">{p.client}</dd>
+              </div>
+            )}
           </dl>
 
           {/* Technical Compliance Notes */}
           <div className="mono mt-6 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-xs text-[#7A7F88]">
-            <span className="text-[#FF5A1F] font-semibold uppercase block mb-1">CONTRACTOR SPECIFICATIONS & COMPLIANCE</span>
-            <p>• Executed under direct Alka Enterprises site management & in-house technical supervision.</p>
-            <p>• Materials and RCC work tested via third-party certified testing laboratories to IS Code standard.</p>
+            <span className="text-[#FF5A1F] font-semibold uppercase block mb-1">How we run our sites</span>
+            <p>• Our own site managers and supervisors run the work.</p>
+            <p>• Where the job involves RCC, materials are tested by third-party labs to IS code.</p>
           </div>
 
           <a

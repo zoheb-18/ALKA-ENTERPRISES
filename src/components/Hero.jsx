@@ -253,21 +253,9 @@ export default function Hero() {
         await v.play();
         if (disposed) return;
         attempts = 0;
-        console.log('Mumbai hero video is playing', {
-          paused: v.paused,
-          muted: v.muted,
-          readyState: v.readyState,
-          error: v.error,
-        });
       } catch (err) {
         if (disposed) return;
         attempts += 1;
-        console.error('Mumbai hero autoplay failed:', err && err.name, err && err.message, {
-          paused: v.paused,
-          muted: v.muted,
-          readyState: v.readyState,
-          error: v.error,
-        });
         if (attempts > MAX_ATTEMPTS) return;
 
         // iOS Safari keeps a rejected element flagged "user gesture
@@ -344,7 +332,7 @@ export default function Hero() {
       {/* raw video background — video stays mounted, only visibility changes */}
       <img
         src={IMG.heroPoster}
-        alt="Aerial night view of a completed high-rise development"
+        alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
           opacity: rm && !animating ? 1 : 0,
@@ -411,7 +399,7 @@ export default function Hero() {
             >
               ALKA
               <span className="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">
-                EST. 1994
+                EST. 1992
               </span>
             </a>
             <nav className="hidden gap-8 md:flex">
@@ -480,14 +468,14 @@ export default function Hero() {
               </div>
             </FadeIn>
             <AnimatedHeading
-              text={"Building Mumbai's\nskyline for 32 years."}
+              text={"Building Mumbai's\nskyline for 34 years."}
               className="mb-3 text-[22px] leading-[1.15] font-normal text-white sm:text-3xl sm:leading-[1.2] md:leading-none md:text-5xl lg:text-5xl xl:text-6xl"
               style={{ letterSpacing: '-0.04em' }}
             />
             <FadeIn delay={800} duration={1000}>
               <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-300 md:text-lg">
-                We design, build, and restore landmark structures across Mumbai, Pune,
-                Bangalore, and Chennai.
+                We design, build and restore buildings in Mumbai, Thane, Pune,
+                Bangalore and Chennai.
               </p>
             </FadeIn>
             <FadeIn delay={1200} duration={1000}>
@@ -523,7 +511,7 @@ export default function Hero() {
             <FadeIn delay={1400} duration={1000}>
               <div className="liquid-glass rounded-xl border border-white/20 px-6 py-3">
                 <p className="whitespace-nowrap text-lg font-light text-white md:text-xl lg:text-2xl">
-                  Civil. Structural. Restoration.
+                  Civil · Structural · Restoration
                 </p>
               </div>
             </FadeIn>

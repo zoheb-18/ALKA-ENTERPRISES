@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Check, X } from 'lucide-react';
-import { CONTACT, IMG, cities, clients, waLink, NAV } from '../data';
-import aboutAlka from '../assets/about-alka.avif';
+import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV } from '../data';
 import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container } from './ui';
 import BackToTop from './BackToTop';
 
@@ -21,13 +20,13 @@ export function Cities() {
                 className="text-3xl font-light text-[#F1EEE7] md:text-5xl lg:text-6xl"
                 style={{ letterSpacing: '-0.04em' }}
               >
-                City by city.
+                Where we have worked.
               </h2>
             </Reveal>
             <Reveal delay={0.06}>
               <p className="mt-5 max-w-md text-base text-[#7A7F88] leading-relaxed">
-                Headquartered at Grant Road, Mumbai — mobilising skilled labour, plant and
-                supervision to major landmark sites across western and southern India.
+                Our office is at Grant Road, Mumbai. From there we send skilled labour,
+                equipment and supervisors to sites in western and southern India.
               </p>
             </Reveal>
             <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
@@ -113,7 +112,7 @@ export function Clients() {
   return (
     <section className="relative border-y border-white/10 bg-[#0B0D0E] py-16">
       <Container className="mb-8">
-        <Label n="08">Trusted by Industry Leaders</Label>
+        <Label n="08">Clients we have worked for</Label>
       </Container>
       <div className="marquee-pause overflow-hidden">
         <div className="marquee-track slow flex w-max items-center">
@@ -128,6 +127,25 @@ export function Clients() {
           ))}
         </div>
       </div>
+      {testimonials.length > 0 && (
+        <Container className="mt-14">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <figure key={t.name + t.org} className="flex flex-col rounded-2xl border border-white/10 bg-[#12141A] p-7">
+                <span aria-hidden className="text-5xl leading-none text-[#FF5A1F]">“</span>
+                <blockquote className="mt-2 flex-1 text-base leading-relaxed text-[#F1EEE7]">{t.quote}</blockquote>
+                <figcaption className="mt-6 border-t border-white/10 pt-4">
+                  <p className="text-sm font-medium text-[#F1EEE7]">{t.name}</p>
+                  <p className="mono mt-1 text-[11px] tracking-wider text-[#7A7F88]">
+                    {t.role}, {t.org}
+                    {t.project ? ` · ${t.project}` : ''}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Container>
+      )}
     </section>
   );
 }
@@ -144,8 +162,8 @@ export function DesignBuild() {
             <Reveal>
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#0B0D0E]/15 shadow-2xl">
                 <img
-                  src={aboutAlka}
-                  alt="Alka Enterprises site engineers and workers on structural project"
+                  src={IMG.hasniVillaSite}
+                  alt="Hasni Villa in Sikar, Rajasthan, under construction by Alka Enterprises"
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
@@ -154,10 +172,10 @@ export function DesignBuild() {
                 {/* Overlay floating badge */}
                 <div className="absolute bottom-6 left-6 right-6 rounded-xl border border-white/15 bg-[#0B0D0E]/90 p-5 text-white backdrop-blur-md shadow-2xl">
                   <div className="mono text-[10px] tracking-widest text-[#FF5A1F] uppercase mb-1">
-                    SELF-PERFORMED LABOR &amp; SUPERVISION
+                    OWN LABOUR &amp; SUPERVISION
                   </div>
                   <p className="text-sm font-light text-white/90">
-                    Direct on-site engineering leadership since 1994.
+                    Our engineers have run our sites since 1992.
                   </p>
                 </div>
               </div>
@@ -174,16 +192,16 @@ export function DesignBuild() {
                 className="mt-6 text-4xl font-light text-[#0B0D0E] md:text-6xl lg:text-7xl leading-[1.05]"
                 style={{ letterSpacing: '-0.04em' }}
               >
-                Built on site.<br />
-                <span className="font-semibold text-[#FF5A1F]">Trusted off it.</span>
+                On site<br />
+                <span className="font-semibold text-[#FF5A1F]">since 1992.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 text-base leading-relaxed text-[#4A4F58] md:text-lg">
-                At Alka Enterprises, reputation isn't built on promises — it is poured into concrete, forged in steel, and proven on active job sites across India.
+                Alka Enterprises is a civil contractor based at Grant Road, Mumbai.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#5A5F68]">
-                Founded in 1994, we operate with a dedicated in-house supervisory team, self-performed skilled workforce, and strict IS code compliance. Whether constructing high-rise RCC frames or restoring occupied heritage structures, we take full single-point accountability from foundation to finish.
+                We use our own supervisors and our own skilled workers, and we build to IS code. On a high-rise RCC frame or an occupied heritage building, one team is responsible from foundation to finish.
               </p>
             </Reveal>
 
@@ -191,11 +209,11 @@ export function DesignBuild() {
               <div className="mono mt-8 grid grid-cols-2 gap-4 border-t border-[#0B0D0E]/15 pt-6 text-xs text-[#5A5F68]">
                 <div>
                   <span className="block font-semibold text-[#0B0D0E] uppercase">EXECUTION</span>
-                  <span className="mt-1 block">In-House Supervision &amp; BOQ</span>
+                  <span className="mt-1 block">In-house supervision and BOQ</span>
                 </div>
                 <div>
                   <span className="block font-semibold text-[#0B0D0E] uppercase">QUALITY CONTROL</span>
-                  <span className="mt-1 block">Third-Party Lab Testing</span>
+                  <span className="mt-1 block">Third-party lab testing</span>
                 </div>
               </div>
             </Reveal>
@@ -206,13 +224,13 @@ export function DesignBuild() {
                   href="#contact"
                   className="inline-flex items-center gap-2 rounded-lg bg-[#FF5A1F] px-7 py-3 text-sm font-medium text-white transition-all hover:bg-[#e04c15]"
                 >
-                  Start a Conversation →
+                  Talk to us →
                 </Magnetic>
                 <a
                   href="#services"
                   className="mono text-xs tracking-wider text-[#5A5F68] underline underline-offset-4 hover:text-[#FF5A1F] transition-colors"
                 >
-                  Explore Capabilities →
+                  See our services →
                 </a>
               </div>
             </Reveal>
@@ -227,18 +245,18 @@ export function DesignBuild() {
 export function Scope() {
   const cards = [
     {
-      t: 'Consultation & Survey',
+      t: 'Consultation and survey',
       d: 'Site visit, structural condition survey and a written scope with indicative rates. Common first step for housing societies.',
       pts: ['Structural condition survey', 'Scope & method note', 'Indicative budget range'],
     },
     {
-      t: 'Structural & Civil Package',
-      d: 'RCC, strengthening, waterproofing, plaster and paint executed as a defined civil package.',
+      t: 'Structural and civil package',
+      d: 'RCC, strengthening, waterproofing, plaster and paint, done as one civil package with a fixed scope.',
       pts: ['RCC & structural repair', 'Waterproofing systems', 'External finishing'],
     },
     {
-      t: 'Full Turnkey Fit-Out',
-      d: 'Civil + electrical + plumbing + furniture + fire alarm systems, delivered as one single programme.',
+      t: 'Full turnkey fit-out',
+      d: 'Civil, electrical, plumbing, furniture and fire alarm work, run as one programme.',
       pts: ['Single contract', 'Coordinated MEP + FAS', 'Handover with as-builts'],
     },
   ];
@@ -246,10 +264,10 @@ export function Scope() {
     <section className="relative bg-[#0B0D0E] py-24 md:py-32">
       <Container>
         <Reveal>
-          <Label n="10">Scope of engagement</Label>
+          <Label n="10">Ways to hire us</Label>
         </Reveal>
         <p className="mono mt-4 max-w-xl text-xs tracking-wider text-[#7A7F88]">
-          We don't publish fixed prices — every project is surveyed and estimated on site. Three standard engagement structures available.
+          We don't publish fixed prices. We survey each site and give an estimate after the visit. You can hire us in one of three ways.
         </p>
       </Container>
       <div className="mt-10 overflow-x-auto hide-scroll">
@@ -266,7 +284,7 @@ export function Scope() {
               <p className="mt-3 text-sm text-[#7A7F88] leading-relaxed">{c.d}</p>
               <ul className="mono mt-6 space-y-2 border-t border-white/10 pt-5 text-[10px] md:text-[11px] tracking-wider text-[#7A7F88]">
                 {c.pts.map((p) => (
-                  <li key={p}>— {p}</li>
+                  <li key={p}>· {p}</li>
                 ))}
               </ul>
             </div>
@@ -282,15 +300,15 @@ export function Spotlight() {
   return (
     <section className="relative h-[85svh] min-h-[520px] overflow-hidden">
       <img
-        src={IMG.hotel1}
-        alt="ITC Hotel Grand Chola, Chennai — interior and exterior finishing package"
+        src={IMG.itcNight}
+        alt="ITC Hotel Grand Chola, Chennai: interior and exterior finishing package"
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0E] via-[#0B0D0E]/60 to-[#0B0D0E]/30" />
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 md:px-12 lg:px-16">
         <Reveal>
-          <Label n="11">Flagship spotlight</Label>
+          <Label n="11">Largest project</Label>
         </Reveal>
         <Reveal delay={0.06}>
           <h2
@@ -328,10 +346,12 @@ export function Spotlight() {
 function Field({ label, error, children }) {
   return (
     <div>
-      <label className="mono mb-2 block text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">
-        {label}
+      <label className="block">
+        <span className="mono mb-2 block text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">
+          {label}
+        </span>
+        {children}
       </label>
-      {children}
       {error && <p className="mt-1 text-xs text-[#D43D6F]">{error}</p>}
     </div>
   );
@@ -380,8 +400,8 @@ export function Contact() {
             className="mt-4 max-w-3xl text-4xl font-light text-[#F1EEE7] md:text-6xl lg:text-7xl leading-[1.08]"
             style={{ letterSpacing: '-0.045em' }}
           >
-            Let's build<br />
-            <span className="font-semibold text-[#FF5A1F]">something lasting.</span>
+            Tell us about<br />
+            <span className="font-semibold text-[#FF5A1F]">your project.</span>
           </h2>
         </Reveal>
 
@@ -539,7 +559,7 @@ export function Footer() {
           <div>
             <p className="text-3xl font-semibold tracking-tight text-[#F1EEE7]">ALKA</p>
             <p className="mono mt-2 text-[11px] tracking-[0.25em] text-[#7A7F88] uppercase">
-              Enterprises · Est. 1994 · Mumbai
+              Enterprises · Est. 1992 · Mumbai
             </p>
           </div>
           <nav className="flex flex-wrap gap-6">
@@ -558,6 +578,8 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} Alka Enterprises. Civil &amp; structural contractors,
             Mumbai. All rights reserved.
+            <br />
+            Project photos come from our company brochure, professionally retouched for light and clarity. The buildings are unchanged.
           </p>
           <BackToTop />
         </div>
@@ -572,7 +594,7 @@ export function MobileBar() {
     <div className="fixed inset-x-0 bottom-0 z-50 flex gap-1.5 border-t border-white/10 bg-[#0B0D0E]/95 p-1 backdrop-blur md:hidden">
       <a
         href={`tel:+${CONTACT.phonesRaw[0]}`}
-        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/20 py-1.5 text-[13px] text-white"
+        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/20 py-3 text-sm text-white"
       >
         <Phone size={15} /> Call
       </a>
@@ -580,7 +602,7 @@ export function MobileBar() {
         href={waLink()}
         target="_blank"
         rel="noreferrer"
-        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FF5A1F] py-1.5 text-[13px] font-medium text-white"
+        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FF5A1F] py-3 text-sm font-medium text-white"
       >
         <MessageCircle size={15} /> WhatsApp
       </a>

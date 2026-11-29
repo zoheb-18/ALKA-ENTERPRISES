@@ -64,11 +64,11 @@ export function AnimatedHeading({
   let globalCharIndex = 0;
 
   return (
-    <Tag className={className} style={style}>
+    <Tag className={className} style={style} aria-label={lines.join(' ')}>
       {lines.map((line, li) => {
         const words = line.split(' ');
         return (
-          <span key={li} className="block">
+          <span key={li} className="block" aria-hidden="true">
             {words.map((word, wi) => (
               <span key={wi} className="inline-block whitespace-nowrap">
                 {Array.from(word).map((ch) => {

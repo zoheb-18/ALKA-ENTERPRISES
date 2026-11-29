@@ -29,6 +29,27 @@
    - Added a `Container` component in `src/components/ui.jsx` to replace the repeated `mx-auto max-w-7xl px-6 md:px-12 lg:px-16` wrapper (12 call sites).
    - Extracted a `Field` component for the contact form (label + control + error) and moved the `Chip` filter button out of the `ProjectIndex` render body.
 
+6. **Review Fixes & Trust Pass (2026-11-29)**:
+   - Spotlight section moved after Scope so section labels run 01–12 in order; empty Featured heading filled.
+   - Hero `h1` gets an `aria-label` (letters are `aria-hidden`); contact form labels wrap their inputs; mobile bar buttons enlarged to ~48px; hero debug `console.log`/`console.error` removed.
+   - New `StockTag` in `ui.jsx` labels every Pexels photo "Representative image"; it disappears automatically when an image URL is no longer from Pexels.
+   - Hero video re-encoded 1080p/12.4 MB to 720p/3.9 MB (original is in git history); poster now a frame from the video (`public/videos/hero-poster.jpg`).
+   - Added `public/favicon.svg`, `public/og-image.jpg` (1200×630) and og/twitter meta. `og:image` is relative until the domain is known.
+   - Open issue: the hero footage shows Cape Town (Table Mountain), not Mumbai. Needs real Mumbai or company footage.
+
+7. **Real Content from Company Brochure (2026-11-29)**:
+   - `src/data.js` rebuilt from the scanned company brochure: 35 real projects (28 completed, 7 in progress), real clients, city counts, service references. Previous project list was largely invented.
+   - 21 brochure photos were extracted, cleaned, then restored in Google Flow (Nano Banana 2.1, prompt: keep everything, fix quality only) and cropped back to their original framing. They are in `public/projects/`. The footer notes that the photos were retouched.
+   - All stock photos and the `StockTag` label are removed. The hero keeps the original video at the owner's request; it shows Cape Town.
+   - Years changed to the brochure's "34 years" and founding year to 1992 (2026 − 34). Confirm with the owner.
+   - Hasni Villa: owner sent a real 2026 photo of the finished villa (`public/projects/hasni-villa-now.webp`, unedited). The project is now marked Completed (29 completed / 6 in progress), with a "Then & now" pair below Featured.
+   - AI "before" photos were declined. Get real before/after pairs by photographing brochure restoration sites today.
+
+8. **Case-study popups & testimonials (2026-11-29)**:
+   - Researched Mace, Turner and Oberoi Realty: one-line achievement on cards; project page with key numbers, short story and a photo slider; honest photo labels.
+   - Featured cards show a `headline`. The project popup has a photo slider (`imgs`, arrow keys) and three big numbers (value, scale, year/status).
+   - Testimonials section (inside Clients) renders only when `testimonials` in `src/data.js` has entries. It is empty on purpose: real quotes with the client's permission only.
+
 ## Files Modified
 - `src/components/SectionsC.jsx`: URL-encoded WhatsApp message + `noopener,noreferrer` on `window.open`; `Container` + shared `NAV` usage; `Field` form component.
 - `src/App.jsx`: hardened anchor handler with `try/catch`.

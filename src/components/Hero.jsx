@@ -382,7 +382,12 @@ export default function Hero() {
 
       {/* darken behind the copy so small text stays readable over bright city lights */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/10 md:bg-gradient-to-tr md:from-black/80 md:via-black/35 md:to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent md:bg-gradient-to-tr md:from-black/70 md:via-black/20 md:to-transparent"
+        aria-hidden
+      />
+      {/* hides the soft cloud band at the top of the footage behind the navbar */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/80 to-transparent"
         aria-hidden
       />
 
@@ -475,7 +480,7 @@ export default function Hero() {
         <div className="flex flex-1 flex-col justify-end pb-14 md:pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-16">
           <div className="lg:col-span-7 xl:col-span-8">
             <FadeIn delay={100} duration={900}>
-              <div className="mono mb-4 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/70 uppercase sm:mb-5">
+              <div className="mono mb-4 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/80 uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] sm:mb-5">
                 <span className="breathe inline-block h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
                 Design &amp; Civil Construction · Mumbai
               </div>
@@ -486,7 +491,7 @@ export default function Hero() {
               style={{ letterSpacing: '-0.04em' }}
             />
             <FadeIn delay={800} duration={1000}>
-              <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-300 md:text-lg">
+              <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-200 [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] md:text-lg">
                 We design, build and restore buildings in Mumbai, Thane, Pune,
                 Bangalore and Chennai.
               </p>

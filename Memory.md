@@ -60,6 +60,12 @@
    - Dropped `vite-plugin-singlefile`. The build now outputs hashed files with `react` and `motion` vendor chunks; `vercel.json` adds cache headers. Page weight went from 3.4 MB to 1.5 MB.
    - `LogoMark` in `ui.jsx` is a vector redraw of the brochure's rainbow chevron icon, used in the header, footer, favicon and share image. Replace it if the original logo file is found.
 
+11. **Hero video quality (2026-11-29)**:
+   - Phones (portrait screens) load `hero-mobile-v2.mp4`, a 640x1080 crop of the 1080p source; wide screens load `hero-desktop-v2.mp4` at 1280x720. The choice is made once in `Hero.jsx` with `matchMedia('(max-aspect-ratio: 1/1)')`.
+   - Both are the first 16 s of the original clip, x264 veryslow CRF 26/27 with aq-mode=3 and no denoise (a denoise filter smeared the city lights). About 2.3 MB and 2.8 MB, with a short fade at each end so the loop is smooth.
+   - File names carry `-v2` because `vercel.json` caches `/videos/*` for a week; change the name again when replacing the video.
+   - Gradients in the hero: a light bottom shade for the copy and a top shade that hides the cloud band behind the navbar.
+
 ## Files Modified
 - `src/components/SectionsC.jsx`: URL-encoded WhatsApp message + `noopener,noreferrer` on `window.open`; `Container` + shared `NAV` usage; `Field` form component.
 - `src/App.jsx`: hardened anchor handler with `try/catch`.

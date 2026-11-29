@@ -19,7 +19,7 @@ export const IMG = {
   palmCourt: pic('palm-court-1-c'),
   palmCourt2: pic('palm-court-2-c'),
   anand: pic('anand-chs-c'),
-  seawoods: pic('seawoods-c'),
+  seawoods: pic('seawoods-p'),
   hasniVilla: pic('hasni-villa-1-c'),
   hasniVillaSite: pic('hasni-villa-2-c'),
   hasniVillaNow: pic('hasni-villa-now'),

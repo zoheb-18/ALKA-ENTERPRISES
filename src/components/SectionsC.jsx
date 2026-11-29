@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Check, X } from 'lucide-react';
 import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV } from '../data';
-import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet } from './ui';
+import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, LogoMark } from './ui';
 import BackToTop from './BackToTop';
 
 /* ============ Cities ============ */
@@ -559,7 +559,10 @@ export function Footer() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="text-3xl font-semibold tracking-tight text-[#F1EEE7]">ALKA</p>
+            <p className="flex items-center gap-3 text-3xl font-semibold tracking-tight text-[#F1EEE7]">
+              <LogoMark className="h-10 w-auto" />
+              ALKA
+            </p>
             <p className="mono mt-2 text-[11px] tracking-[0.25em] text-[#7A7F88] uppercase">
               Enterprises · Est. 1992 · Mumbai
             </p>

@@ -55,6 +55,11 @@
    - Lighthouse went from 66/96/100/92 to 73/100/100/100 (perf/a11y/best-practices/SEO). Changes: filled orange buttons use #CC4410 (white text contrast), fonts load non-blocking, robots.txt and sitemap.xml added, canonical and absolute og:image on https://alka-enterprises.vercel.app, 800px photo variants via `srcSet` in `ui.jsx`.
    - Performance is still capped by the single-file build (about 570 KB inline JS) and the 3.9 MB hero video.
 
+10. **Speed and logo (2026-11-29)**:
+   - Hero video re-encoded to 854px, 24 fps, about 170 kbps: 3.9 MB down to 659 KB. Poster is 66 KB.
+   - Dropped `vite-plugin-singlefile`. The build now outputs hashed files with `react` and `motion` vendor chunks; `vercel.json` adds cache headers. Page weight went from 3.4 MB to 1.5 MB.
+   - `LogoMark` in `ui.jsx` is a vector redraw of the brochure's rainbow chevron icon, used in the header, footer, favicon and share image. Replace it if the original logo file is found.
+
 ## Files Modified
 - `src/components/SectionsC.jsx`: URL-encoded WhatsApp message + `noopener,noreferrer` on `window.open`; `Container` + shared `NAV` usage; `Field` form component.
 - `src/App.jsx`: hardened anchor handler with `try/catch`.

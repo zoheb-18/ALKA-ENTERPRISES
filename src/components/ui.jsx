@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react';
@@ -42,6 +43,27 @@ export function FadeIn({
     >
       {children}
     </div>
+  );
+}
+
+/* Brand mark: rainbow chevron column from the company brochure cover */
+const MARK = ['#2B3A9E', '#252B6B', '#6E1A33', '#8C2420', '#C4501D', '#D08A1C', '#B9A922', '#86AE2D', '#3E8E3C', '#1E5E52', '#2B44A8'];
+export function LogoMark({ className = '' }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 100 278" className={className} aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id={id}>
+          <rect width="100" height="278" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id})`} fill="none" strokeWidth="11" strokeLinejoin="miter">
+        {MARK.map((c, i) => {
+          const y = 12 + i * 20;
+          return <path key={i} d={`M-4 ${y + 64.8}L50 ${y}L104 ${y + 64.8}`} stroke={c} />;
+        })}
+      </g>
+    </svg>
   );
 }
 

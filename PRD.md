@@ -93,7 +93,7 @@ Since this is a single-page website, the following are distinct sections:
 
 ## Non-Functional Requirements
 
-1. **Performance**: Single-file build output via `vite-plugin-singlefile` for easy deployment
+1. **Performance**: Standard Vite build with cacheable, split JS/CSS; hero video under 1 MB; responsive project photos
 2. **Accessibility**: Focus-visible outlines, semantic HTML, proper ARIA labels, reduced motion support
 3. **SEO**: Meta tags, Open Graph tags, structured data (JSON-LD), proper heading hierarchy
 4. **Browser Support**: Modern browsers (Chrome, Firefox, Safari, Edge)

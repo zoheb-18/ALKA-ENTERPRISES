@@ -12,7 +12,6 @@
 | **Scroll Animations** | GSAP + ScrollTrigger | 3.15.0 |
 | **Smooth Scroll** | Lenis | 1.3.26 |
 | **Icons** | Lucide React | 1.31.0 |
-| **Build Plugin** | vite-plugin-singlefile | 2.3.0 |
 
 ## Application Architecture
 
@@ -20,7 +19,7 @@ This is a **single-page React application** built with Vite. It follows a compon
 
 ### Key Architectural Decisions
 
-1. **Single-file output** — `vite-plugin-singlefile` bundles all assets (JS, CSS, images) into a single HTML file for simplified deployment
+1. **Standard Vite build** — hashed JS/CSS with separate `react` and `motion` vendor chunks (see `vite.config.js`) so browsers cache them; photos and video are served from `public/`
 2. **No SSR/SSG** — Pure client-side rendering; SEO handled via static meta tags and JSON-LD in `index.html`
 3. **Data-driven content** — All business data (projects, services, clients, contacts) lives in `data.js` as the single source of truth
 4. **Animation layering** — Three animation systems work together: CSS keyframes (ambient), GSAP ScrollTrigger (scroll-pinned), and Motion/Framer Motion (component-level)
@@ -33,7 +32,7 @@ This is a **single-page React application** built with Vite. It follows a compon
 alka-enterprises-website-mumbaividoe/
 ├── index.html                  # Entry HTML with meta tags, fonts, JSON-LD
 ├── package.json                # Dependencies and scripts
-├── vite.config.js              # Vite config with React, Tailwind, singlefile plugins
+├── vite.config.js              # Vite config: React, Tailwind, vendor chunks
 ├── PRD.md                      # Product Requirements Document
 ├── Architecture.md             # This file
 ├── Rules.md                    # Coding standards and rules
@@ -131,12 +130,11 @@ UI Primitives (stateless, receive children/props)
 - `@vitejs/plugin-react` — React Fast Refresh
 - `@tailwindcss/vite` — Tailwind CSS v4 Vite integration
 - `tailwindcss` — Utility-first CSS framework
-- `vite-plugin-singlefile` — Single HTML output
 
 ## Deployment Approach
 
-1. **Build**: `npm run build` → produces a single `index.html` file in `dist/`
-2. **Output**: All JS, CSS, and assets are inlined into the HTML file via `vite-plugin-singlefile`
+1. **Build**: `npm run build` → `dist/index.html` plus hashed files in `dist/assets/`, and everything from `public/`
+2. **Caching**: `vercel.json` marks `/assets/*` immutable and caches `/projects/*` and `/videos/*` for a week
 3. **Hosting**: Can be deployed to any static host (Netlify, Vercel, GitHub Pages, shared hosting, or simply served as a static HTML file)
-4. **No server required**: The output is a standalone HTML file
+4. **No server required**: The output is static files
 5. **Preview**: `npm run preview` for local production preview

@@ -584,7 +584,7 @@ export function Footer() {
             © {new Date().getFullYear()} Alka Enterprises. Civil &amp; structural contractors,
             Mumbai. All rights reserved.
             <br />
-            Project photos come from our company brochure, professionally retouched for light and clarity. The buildings are unchanged.
+            Project photos come from our company brochure, retouched with AI tools for light and clarity. The buildings are unchanged.
           </p>
           <BackToTop />
         </div>

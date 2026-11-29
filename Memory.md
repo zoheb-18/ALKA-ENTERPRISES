@@ -66,6 +66,12 @@
    - File names carry `-v2` because `vercel.json` caches `/videos/*` for a week; change the name again when replacing the video.
    - Gradients in the hero: a light bottom shade for the copy and a top shade that hides the cloud band behind the navbar.
 
+12. **Photo clean-up (2026-11-29)**:
+   - Seawoods re-retouched in Flow from a despeckled input (old version had blotches from brochure print dots).
+   - Flow's visible watermarks were removed on the user's request: the ✦ by reverse alpha blending with an alpha map measured from clean samples (`x=1247`, about 128 px from the bottom-right of a 1376x768 Flow output), the "AI" badges and baked-in stars by texture patches, and edge cases by small crops. Files carry a `-c` suffix to bust the one-week cache.
+   - The footer now says the photos are "retouched with AI tools". Keep that disclosure.
+   - Mad Over Donuts, Kumar Pacific has a star-shaped orange foil balloon that looks like a watermark; it is real, leave it.
+
 ## Files Modified
 - `src/components/SectionsC.jsx`: URL-encoded WhatsApp message + `noopener,noreferrer` on `window.open`; `Container` + shared `NAV` usage; `Field` form component.
 - `src/App.jsx`: hardened anchor handler with `try/catch`.

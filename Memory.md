@@ -50,6 +50,11 @@
    - Featured cards show a `headline`. The project popup has a photo slider (`imgs`, arrow keys) and three big numbers (value, scale, year/status).
    - Testimonials section (inside Clients) renders only when `testimonials` in `src/data.js` has entries. It is empty on purpose: real quotes with the client's permission only.
 
+9. **Audit pass (2026-11-29)**:
+   - All contract values (₹) removed from the site and from `src/data.js`: the JS bundle is public, so hiding them only in the UI was not enough.
+   - Lighthouse went from 66/96/100/92 to 73/100/100/100 (perf/a11y/best-practices/SEO). Changes: filled orange buttons use #CC4410 (white text contrast), fonts load non-blocking, robots.txt and sitemap.xml added, canonical and absolute og:image on https://alka-enterprises.vercel.app, 800px photo variants via `srcSet` in `ui.jsx`.
+   - Performance is still capped by the single-file build (about 570 KB inline JS) and the 3.9 MB hero video.
+
 ## Files Modified
 - `src/components/SectionsC.jsx`: URL-encoded WhatsApp message + `noopener,noreferrer` on `window.open`; `Container` + shared `NAV` usage; `Field` form component.
 - `src/App.jsx`: hardened anchor handler with `try/catch`.

@@ -484,7 +484,7 @@ export default function Hero() {
                   <span className="breathe absolute -inset-3 -z-10 rounded-2xl bg-[#FF5A1F] opacity-40 blur-2xl" />
                   <Magnetic
                     href="#contact"
-                    className="inline-block rounded-lg bg-[#FF5A1F] px-5 py-2.5 font-medium text-white md:px-8 md:py-3"
+                    className="inline-block rounded-lg bg-[#CC4410] px-5 py-2.5 font-medium text-white md:px-8 md:py-3"
                   >
                     Discuss a Project
                   </Magnetic>

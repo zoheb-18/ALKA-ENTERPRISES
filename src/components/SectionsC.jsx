@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Check, X } from 'lucide-react';
 import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV } from '../data';
-import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container } from './ui';
+import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet } from './ui';
 import BackToTop from './BackToTop';
 
 /* ============ Cities ============ */
@@ -163,6 +163,8 @@ export function DesignBuild() {
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#0B0D0E]/15 shadow-2xl">
                 <img
                   src={IMG.hasniVillaSite}
+                  srcSet={srcSet(IMG.hasniVillaSite)}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   alt="Hasni Villa in Sikar, Rajasthan, under construction by Alka Enterprises"
                   loading="lazy"
                   className="h-full w-full object-cover"
@@ -222,7 +224,7 @@ export function DesignBuild() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Magnetic
                   href="#contact"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF5A1F] px-7 py-3 text-sm font-medium text-white transition-all hover:bg-[#e04c15]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#CC4410] px-7 py-3 text-sm font-medium text-white transition-all hover:bg-[#B23A0C]"
                 >
                   Talk to us →
                 </Magnetic>
@@ -321,7 +323,7 @@ export function Spotlight() {
         <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/20 pt-8 md:grid-cols-4">
           {[
             ['Built-up area', '2,50,000', 'sq.ft'],
-            ['Contract value', '₹2.37', 'crore'],
+            ['Scope', 'Turnkey', 'civil + MEP'],
             ['Started', '2013', ''],
             ['Status', 'Completed', ''],
           ].map(([l, v, s]) => (
@@ -439,7 +441,7 @@ export function Contact() {
                 href={waLink()}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#FF5A1F] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-[#e04c15]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#CC4410] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-[#B23A0C]"
               >
                 <MessageCircle size={16} /> Chat on WhatsApp →
               </Magnetic>
@@ -514,7 +516,7 @@ export function Contact() {
                 <button
                   type="submit"
                   data-cursor="hover"
-                  className="w-full rounded-lg bg-[#FF5A1F] px-6 py-3.5 font-medium text-white transition-all duration-300 hover:bg-[#e04c15]"
+                  className="w-full rounded-lg bg-[#CC4410] px-6 py-3.5 font-medium text-white transition-all duration-300 hover:bg-[#B23A0C]"
                 >
                   Send Enquiry →
                 </button>
@@ -602,7 +604,7 @@ export function MobileBar() {
         href={waLink()}
         target="_blank"
         rel="noreferrer"
-        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#FF5A1F] py-3 text-sm font-medium text-white"
+        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#CC4410] py-3 text-sm font-medium text-white"
       >
         <MessageCircle size={15} /> WhatsApp
       </a>

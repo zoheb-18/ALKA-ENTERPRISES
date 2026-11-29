@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { IMG, featured, projects, services } from '../data';
-import { Label, Reveal, Tilt, Container } from './ui';
+import { Label, Reveal, Tilt, Container, srcSet } from './ui';
 
 /* ============ Services ============ */
 export function Services() {
@@ -102,6 +102,8 @@ export function Featured({ onOpen }) {
                   <div className="h-[40vh] min-h-[300px]">
                     <img
                       src={p.img}
+                      srcSet={srcSet(p.img)}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       alt={`${p.name}, ${p.location}`}
                       loading="lazy"
                       className="h-full w-full object-cover opacity-90 transition-transform duration-[1100ms] ease-out group-hover:scale-[1.05] group-hover:opacity-100"
@@ -125,11 +127,11 @@ export function Featured({ onOpen }) {
                             {p.location} · {p.scale}
                           </p>
                           <p className="mono absolute translate-y-12 text-xs text-[#FF5A1F] font-medium transition-transform duration-500 group-hover:translate-y-0 leading-relaxed">
-                            VALUE: {p.value} · {p.work}
+                            SCOPE: {p.work}
                           </p>
                         </div>
                       </div>
-                      <span className="rounded-full border border-white/25 p-3 text-white transition-colors group-hover:bg-[#FF5A1F] group-hover:border-[#FF5A1F]">
+                      <span className="rounded-full border border-white/25 p-3 text-white transition-colors group-hover:bg-[#CC4410] group-hover:border-[#FF5A1F]">
                         <ArrowUpRight size={20} />
                       </span>
                     </div>
@@ -143,7 +145,7 @@ export function Featured({ onOpen }) {
         <Reveal>
           <div className="mt-20 border-t border-[#0B0D0E]/15 pt-10">
             <p className="mono text-[11px] tracking-[0.28em] text-[#5A5F68] uppercase">
-              Then &amp; now · Hasni Villa, Sikar · ₹6.60 Cr
+              Then &amp; now · Hasni Villa, Sikar
             </p>
             <h3 className="mt-3 text-2xl font-light text-[#0B0D0E] md:text-4xl" style={{ letterSpacing: '-0.03em' }}>
               From bare structure <span className="font-semibold text-[#FF5A1F]">to finished villa.</span>
@@ -154,7 +156,7 @@ export function Featured({ onOpen }) {
                 [IMG.hasniVillaNow, 'Now', 'Completed: civil, structural, waterproofing, MEP and furniture by Alka'],
               ].map(([src, tag, cap]) => (
                 <figure key={tag} className="overflow-hidden rounded-2xl border border-[#0B0D0E]/15 bg-[#0B0D0E]">
-                  <img src={src} alt={`Hasni Villa, ${cap}`} loading="lazy" className="h-[52vh] min-h-[320px] w-full object-cover" />
+                  <img src={src} srcSet={srcSet(src)} sizes="(min-width: 768px) 50vw, 100vw" alt={`Hasni Villa, ${cap}`} loading="lazy" className="h-[52vh] min-h-[320px] w-full object-cover" />
                   <figcaption className="flex items-baseline gap-3 px-5 py-4">
                     <span className="mono text-[11px] font-semibold tracking-[0.25em] text-[#FF5A1F] uppercase">{tag}</span>
                     <span className="text-sm text-[#A9ADB4]">{cap}</span>
@@ -184,7 +186,7 @@ function Chip({
       data-cursor="hover"
       className={`mono rounded-full border px-4 py-1.5 text-[11px] tracking-[0.16em] uppercase transition-all duration-300 ${
         active
-          ? 'border-[#FF5A1F] bg-[#FF5A1F] text-white font-medium'
+          ? 'border-[#CC4410] bg-[#CC4410] text-white font-medium'
           : 'border-white/15 text-[#7A7F88] hover:border-white/40 hover:text-[#F1EEE7]'
       }`}
     >
@@ -270,8 +272,7 @@ export function ProjectIndex({ onOpen }) {
           <span className="col-span-3">Project</span>
           <span className="col-span-2">Location</span>
           <span className="col-span-2">Scale</span>
-          <span className="col-span-1">Value</span>
-          <span className="col-span-3">Scope</span>
+          <span className="col-span-4">Scope</span>
         </div>
 
         <ul className="divide-y divide-white/10 border-b border-white/10">
@@ -300,10 +301,7 @@ export function ProjectIndex({ onOpen }) {
                   <span className="mono col-span-1 text-xs text-[#7A7F88] lg:col-span-2">
                     {p.scale}
                   </span>
-                  <span className="mono col-span-1 text-xs text-[#E8A000] lg:col-span-1 font-medium">
-                    {p.value}
-                  </span>
-                  <span className="col-span-2 text-xs text-[#7A7F88] lg:col-span-3">
+                  <span className="col-span-2 text-xs text-[#7A7F88] lg:col-span-4">
                     {p.work}
                   </span>
                 </button>
@@ -351,7 +349,7 @@ export function Lightbox({ p, onClose }) {
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-10 rounded-full bg-black/70 p-2 text-white transition-colors hover:bg-[#FF5A1F]"
+          className="absolute top-4 right-4 z-10 rounded-full bg-black/70 p-2 text-white transition-colors hover:bg-[#CC4410]"
         >
           <X size={18} />
         </button>
@@ -364,10 +362,10 @@ export function Lightbox({ p, onClose }) {
             />
             {pics.length > 1 && (
               <>
-                <button onClick={() => step(-1)} aria-label="Previous photo" className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#FF5A1F]">
+                <button onClick={() => step(-1)} aria-label="Previous photo" className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#CC4410]">
                   <ChevronLeft size={20} />
                 </button>
-                <button onClick={() => step(1)} aria-label="Next photo" className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#FF5A1F]">
+                <button onClick={() => step(1)} aria-label="Next photo" className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#CC4410]">
                   <ChevronRight size={20} />
                 </button>
                 <span className="mono absolute bottom-3 right-3 rounded bg-black/60 px-2 py-1 text-[10px] tracking-widest text-white">
@@ -387,7 +385,7 @@ export function Lightbox({ p, onClose }) {
 
           <div className="mt-6 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
             {[
-              ['Contract value', p.value, 'text-[#FF5A1F]'],
+              ['Sector', p.type, 'text-[#FF5A1F]'],
               ['Scale', p.scale, 'text-[#F1EEE7]'],
               [p.year ? 'Year' : 'Status', p.year || p.status, 'text-[#F1EEE7]'],
             ].map(([l, v, c]) => (
@@ -421,7 +419,7 @@ export function Lightbox({ p, onClose }) {
           <a
             href="#contact"
             onClick={onClose}
-            className="mt-8 inline-block rounded-lg bg-[#FF5A1F] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-[#e04c15]"
+            className="mt-8 inline-block rounded-lg bg-[#CC4410] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-[#B23A0C]"
           >
             Enquire about similar work →
           </a>

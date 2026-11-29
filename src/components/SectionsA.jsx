@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { IMG, galleryShots, projects } from '../data';
-import { Counter, Container, Label, Reveal, Tilt, useReducedMotion, CornerCrosshairs, TechBadge } from './ui';
+import { Counter, Container, Label, Reveal, Tilt, useReducedMotion, CornerCrosshairs, TechBadge, srcSet } from './ui';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -130,6 +130,8 @@ export function Triple() {
                   <Tilt className="relative overflow-hidden rounded-xl border border-white/10">
                     <img
                       src={t.img}
+                      srcSet={srcSet(t.img)}
+                      sizes="(min-width: 768px) 25vw, 100vw"
                       alt={t.tag}
                       loading="lazy"
                       className="h-40 w-full scale-105 object-cover grayscale transition-all duration-700 group-hover:scale-100 group-hover:grayscale-0"
@@ -187,7 +189,7 @@ export function PinnedGallery() {
       <div ref={wrap} className="relative overflow-hidden">
         <div className="flex h-[100svh] min-h-[600px] flex-col justify-center">
           <Container className="mb-8">
-            <Label n="03">Selected work · 2013 to 2026</Label>
+            <Label n="03">Selected work · 2003 to 2026</Label>
             <h2
               className="mt-4 max-w-2xl text-3xl font-light text-[#F1EEE7] md:text-5xl"
               style={{ letterSpacing: '-0.04em' }}
@@ -208,6 +210,8 @@ export function PinnedGallery() {
                  >
                    <img
                      src={g.img}
+                     srcSet={srcSet(g.img)}
+                     sizes="(min-width: 1024px) 26vw, (min-width: 640px) 52vw, 78vw"
                      alt={g.title}
                      loading="lazy"
                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"

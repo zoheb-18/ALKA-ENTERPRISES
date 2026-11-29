@@ -45,6 +45,10 @@ export function FadeIn({
   );
 }
 
+/* Project photos ship in two widths; cards and grids pick the 800px one */
+export const srcSet = (src) =>
+  src?.startsWith('/projects/') ? `${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1400w` : undefined;
+
 /* ---------------- AnimatedHeading (char stagger) ---------------- */
 export function AnimatedHeading({
   text,

@@ -160,12 +160,13 @@ export const clients = [
 ];
 
 export const cities = [
-  { name: 'Mumbai', projects: 25, x: 26, y: 62 },
-  { name: 'Thane & Navi Mumbai', projects: 5, x: 30, y: 57 },
-  { name: 'Pune', projects: 2, x: 36, y: 66 },
-  { name: 'Bangalore', projects: 1, x: 44, y: 82 },
-  { name: 'Chennai', projects: 1, x: 55, y: 83 },
-  { name: 'Rajasthan', projects: 1, x: 27, y: 36 },
+  // `known` names the signature job in each place (from the brochure project list).
+  { name: 'Mumbai', known: 'Marine Drive, Nariman Point, Lower Parel, Andheri', x: 26, y: 62 },
+  { name: 'Thane & Navi Mumbai', known: 'Tasmeya Tower, Korum Mall, Inorbit Mall', x: 30, y: 57 },
+  { name: 'Pune', known: 'Amanora Town Centre, Kumar Pacific Mall', x: 36, y: 66 },
+  { name: 'Bangalore', known: 'Phoenix Marketcity, Whitefield', x: 44, y: 82 },
+  { name: 'Chennai', known: 'ITC Grand Chola, a 2,50,000 sq.ft luxury hotel', x: 55, y: 83 },
+  { name: 'Rajasthan', known: 'Hasni Villa, Sikar, built from the ground up', x: 27, y: 36 },
 ];
 
 export const galleryShots = [

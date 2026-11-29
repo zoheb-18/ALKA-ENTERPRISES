@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Check, X } from 'lucide-react';
 import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV } from '../data';
-import { Counter, Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, LogoMark } from './ui';
+import { Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, LogoMark } from './ui';
 import BackToTop from './BackToTop';
 
 /* ============ Cities ============ */
@@ -32,13 +32,11 @@ export function Cities() {
             <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
               {cities.map((c, i) => (
                 <Reveal key={c.name} delay={i * 0.05}>
-                  <div className="group flex items-center justify-between py-4">
+                  <div className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <span className="text-lg text-[#F1EEE7] transition-colors group-hover:text-[#FF5A1F]">
                       {c.name}
                     </span>
-                    <span className="mono text-xs tracking-[0.2em] text-[#7A7F88]">
-                      <Counter to={c.projects} /> {c.projects === 1 ? 'PROJECT' : 'PROJECTS'}
-                    </span>
+                    <span className="mono text-xs text-[#9A9FA8] sm:text-right">{c.known}</span>
                   </div>
                 </Reveal>
               ))}

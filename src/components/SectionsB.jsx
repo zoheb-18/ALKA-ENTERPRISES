@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { IMG, featured, projects, services } from '../data';
 import { Label, Reveal, Tilt, Container, srcSet } from './ui';
 
@@ -199,6 +200,8 @@ export function ProjectIndex({ onOpen }) {
   const [st, setSt] = useState('All');
   const [ty, setTy] = useState('All');
   const [q, setQ] = useState('');
+  const [all, setAll] = useState(false);
+  const FIRST = 8;
 
   const list = useMemo(
     () =>
@@ -213,6 +216,15 @@ export function ProjectIndex({ onOpen }) {
       ),
     [st, ty, q]
   );
+  // Newest first, so the recent Marine Drive and Nariman Point jobs lead; the rest sit behind a button.
+  const ordered = useMemo(() => [...list].reverse(), [list]);
+  const shown = all ? ordered : ordered.slice(0, FIRST);
+
+  // the list changes page height; let pinned scroll sections below re-measure
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [shown.length]);
 
   return (
     <section id="projects" className="relative bg-[#0B0D0E] py-24 md:py-32">
@@ -229,7 +241,7 @@ export function ProjectIndex({ onOpen }) {
               29 completed, <span className="font-semibold text-[#FF5A1F]">6 in progress.</span>
             </h2>
             <p className="mono text-[11px] tracking-[0.2em] text-[#7A7F88] uppercase">
-              SHOWING {list.length} OF {projects.length}
+              SHOWING {shown.length} OF {projects.length}
             </p>
           </div>
         </Reveal>
@@ -281,7 +293,7 @@ export function ProjectIndex({ onOpen }) {
               No projects match "{q}".
             </li>
           ) : (
-            list.map((p) => (
+            shown.map((p) => (
               <li key={p.no}>
                 <button
                   onClick={() => onOpen(p)}
@@ -309,6 +321,26 @@ export function ProjectIndex({ onOpen }) {
             ))
           )}
         </ul>
+
+        {ordered.length > FIRST && (
+          <div className="mt-8 flex justify-center">
+            <button
+              onClick={() => {
+                setAll(!all);
+                // after collapsing, jump back to the top of the list instead of leaving the reader far below it
+                if (all)
+                  requestAnimationFrame(() => {
+                    const el = document.getElementById('projects');
+                    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: 'instant' });
+                  });
+              }}
+              aria-expanded={all}
+              className="mono rounded-full border border-white/20 px-6 py-3 text-xs tracking-[0.2em] text-[#F1EEE7] uppercase transition-colors hover:border-[#FF5A1F] hover:text-[#FF5A1F]"
+            >
+              {all ? 'Show fewer' : `Show all ${ordered.length} projects`}
+            </button>
+          </div>
+        )}
       </Container>
     </section>
   );

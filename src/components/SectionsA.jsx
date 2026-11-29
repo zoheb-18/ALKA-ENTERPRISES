@@ -214,6 +214,7 @@ export function PinnedGallery() {
                      sizes="(min-width: 1024px) 26vw, (min-width: 640px) 52vw, 78vw"
                      alt={g.title}
                      loading="lazy"
+                     style={g.pos ? { objectPosition: g.pos } : undefined}
                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
                    />
                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />

@@ -170,15 +170,15 @@ export const cities = [
 
 export const galleryShots = [
   { img: IMG.kapurMahal, title: 'Kapur Mahal', meta: 'Marine Drive · waterproofing & restoration' },
-  { img: IMG.hasniVillaNow, title: 'Hasni Villa', meta: 'Sikar, Rajasthan · completed, built by Alka', pos: '50% 15%' },
-  { img: IMG.seawoods, title: 'Seawoods', meta: 'Borivali (W) · 6 wings, waterproofing' },
   { img: IMG.gangaVihar, title: 'Ganga Vihar', meta: 'Marine Drive · waterproofing & restoration' },
   { img: IMG.itcNight, title: 'ITC Grand Chola', meta: 'Chennai · 2,50,000 sq.ft' },
   { img: IMG.infiniti2, title: 'Infiniti Super Mall', meta: 'Andheri (W) · waterproofing' },
   { img: IMG.palmCourt, title: 'Palm Court', meta: 'Malad (W) · G+14, plastering & waterproofing' },
   { img: IMG.itcLobby, title: 'ITC Grand Chola, lobby', meta: 'Chennai · civil, MEP, furniture, FAS' },
+  { img: IMG.hasniVillaNow, title: 'Hasni Villa', meta: 'Sikar, Rajasthan · completed, built by Alka', pos: '50% 15%' },
   { img: IMG.modPhoenix2, title: 'Mad Over Donuts', meta: 'Phoenix Marketcity, Bengaluru · turnkey' },
   { img: IMG.itcCourtyard, title: 'ITC Grand Chola, courtyard', meta: 'Chennai · luxury hotel' },
+  { img: IMG.seawoods, title: 'Seawoods', meta: 'Borivali (W) · 6 wings, waterproofing' },
   { img: IMG.modAmanora, title: 'Mad Over Donuts', meta: 'Amanora Town Centre, Pune · turnkey' },
   { img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
 ];

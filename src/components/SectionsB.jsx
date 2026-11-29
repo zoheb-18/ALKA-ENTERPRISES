@@ -109,7 +109,7 @@ export function Featured({ onOpen }) {
                       className="h-full w-full object-cover opacity-90 transition-transform duration-[1100ms] ease-out group-hover:scale-[1.05] group-hover:opacity-100"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0E] via-[#0B0D0E]/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D0E] via-[#0B0D0E]/65 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                     <div className="flex items-start justify-between gap-4">
                       <div>

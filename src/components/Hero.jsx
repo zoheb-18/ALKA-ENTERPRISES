@@ -3,6 +3,11 @@ import { Menu, X, Phone } from 'lucide-react';
 import { IMG, waLink, CONTACT, NAV } from '../data';
 import { AnimatedHeading, FadeIn, LogoMark, Magnetic, useReducedMotion } from './ui';
 
+// Tall screens (phones) get a portrait cut of the footage, so it is not a stretched slice of the wide one.
+const PORTRAIT = typeof window !== 'undefined' && window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+const HERO_VIDEO = PORTRAIT ? IMG.heroVideoMobile : IMG.heroVideo;
+const HERO_POSTER = PORTRAIT ? IMG.heroPosterMobile : IMG.heroPoster;
+
 function Blueprint({ mx, my, animating }) {
   return (
     <div
@@ -331,7 +336,7 @@ export default function Hero() {
     >
       {/* raw video background — video stays mounted, only visibility changes */}
       <img
-        src={IMG.heroPoster}
+        src={HERO_POSTER}
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
@@ -356,9 +361,9 @@ export default function Hero() {
           }
         }}
         className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover max-md:object-[50%_35%]"
-        src={IMG.heroVideo}
+        src={HERO_VIDEO}
         type="video/mp4"
-        poster={IMG.heroPoster}
+        poster={HERO_POSTER}
         autoPlay
         loop
         muted
@@ -373,6 +378,12 @@ export default function Hero() {
           opacity: !rm && !animating ? 1 : 0,
           transition: 'opacity 1s ease-out 2.5s',
         }}
+      />
+
+      {/* darken behind the copy so small text stays readable over bright city lights */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/10 md:bg-gradient-to-tr md:from-black/80 md:via-black/35 md:to-transparent"
+        aria-hidden
       />
 
       {/* drifting blueprint grid + line-draw elevation */}

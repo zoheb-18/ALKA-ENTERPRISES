@@ -37,7 +37,7 @@ export function Cities() {
                       {c.name}
                     </span>
                     <span className="mono text-xs tracking-[0.2em] text-[#7A7F88]">
-                      <Counter to={c.projects} /> PROJECTS
+                      <Counter to={c.projects} /> {c.projects === 1 ? 'PROJECT' : 'PROJECTS'}
                     </span>
                   </div>
                 </Reveal>

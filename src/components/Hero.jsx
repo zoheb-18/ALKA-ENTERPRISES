@@ -194,6 +194,7 @@ export default function Hero() {
   const secRef = useRef(null);
   const menuRef = useRef(null);
   const videoRef = useRef(null);
+  const [videoFailed, setVideoFailed] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -210,8 +211,8 @@ export default function Hero() {
 
   /* fade out the intro blueprint, revealing the video */
   useEffect(() => {
-    if (rm) return;
-    const timer = setTimeout(() => setAnimating(false), 2200);
+    // always clear the intro, also when "Reduce motion" is on (rm); otherwise the video stays hidden
+    const timer = setTimeout(() => setAnimating(false), rm ? 0 : 2200);
     return () => clearTimeout(timer);
   }, [rm]);
 
@@ -223,7 +224,6 @@ export default function Hero() {
      once the media is ready (loadedmetadata/canplay/...), and on rejection
      the video is reloaded to re-arm the muted autoplay policy. */
   useEffect(() => {
-    if (rm) return;
     const v = videoRef.current;
     if (!v) return;
 
@@ -298,6 +298,13 @@ export default function Hero() {
     v.addEventListener('canplaythrough', onReady);
     v.addEventListener('pause', onPause);
     document.addEventListener('visibilitychange', onVisible);
+    // Fallback when the browser blocks autoplay (iOS Low Power Mode, data saver):
+    // the first touch, tap or scroll is a user gesture, so play() is allowed then.
+    const onGesture = () => {
+      if (v.paused && v.readyState >= 2) attemptPlay();
+    };
+    const gestureEvents = ['touchstart', 'pointerdown', 'scroll', 'keydown'];
+    gestureEvents.forEach((e) => document.addEventListener(e, onGesture, { passive: true }));
 
     // Only start playback from a media-lifecycle event — never synchronously
     // before the source is ready, and never from a touch/click/pointer event.
@@ -312,6 +319,7 @@ export default function Hero() {
       v.removeEventListener('canplaythrough', onReady);
       v.removeEventListener('pause', onPause);
       document.removeEventListener('visibilitychange', onVisible);
+      gestureEvents.forEach((e) => document.removeEventListener(e, onGesture));
     };
   }, [rm]);
 
@@ -340,7 +348,7 @@ export default function Hero() {
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
-          opacity: rm && !animating ? 1 : 0,
+          opacity: videoFailed && !animating ? 1 : 0,
           transition: 'opacity 1s ease-out 2.5s',
         }}
       />
@@ -373,9 +381,10 @@ export default function Hero() {
         onError={(e) => {
           const err = e.currentTarget?.error;
           console.error('[hero] video error:', err && err.code, err && err.message);
+          setVideoFailed(true);
         }}
         style={{
-          opacity: !rm && !animating ? 1 : 0,
+          opacity: !videoFailed && !animating ? 1 : 0,
           transition: 'opacity 1s ease-out 2.5s',
         }}
       />

@@ -38,6 +38,7 @@ export const CONTACT = {
   address:
     '256, Dinath Bldg, 4th Floor, Room No. 401, P B Marg, Grant Road (E), Mumbai 400004',
   mapQuery: 'Dinath+Building,+P+B+Marg,+Grant+Road+East,+Mumbai+400004',
+  hours: 'Open Mon–Sat 10 am – 7 pm, Sun 11 am – 4 pm',
 };
 
 export const NAV = [
@@ -182,4 +183,20 @@ export const galleryShots = [
   { img: IMG.seawoods, title: 'Seawoods', meta: 'Borivali (W) · 6 wings, waterproofing' },
   { img: IMG.modAmanora, title: 'Mad Over Donuts', meta: 'Amanora Town Centre, Pune · turnkey' },
   { img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
+];
+
+// One crawlable page per core service (built from services + projects above; see src/ServicePage.jsx).
+export const servicePages = [
+  { slug: 'waterproofing', service: 'Waterproofing & Restoration', match: /waterproof/i,
+    h1: 'Waterproofing contractor in Mumbai',
+    intro: 'Our waterproofing work runs from cinema and mall basements in Andheri to G+14 towers in Malad and old Marine Drive residences.' },
+  { slug: 'structural-repair', service: 'Structural Works (RCC)', match: /structural|rcc|civil work/i,
+    h1: 'Structural repair and RCC work in Mumbai',
+    intro: 'We build and strengthen RCC frames for commercial and residential buildings, from Kamla Mills in Lower Parel to towers in Mumbra.' },
+  { slug: 'building-restoration', service: 'Renovation & Restoration', match: /restoration|renovation/i,
+    h1: 'Building restoration for housing societies in Mumbai',
+    intro: 'Most of our restoration work is for occupied housing societies and heritage buildings in Mahim, Marine Drive, Bandra and Masjid Bunder.' },
+  { slug: 'turnkey-fit-outs', service: 'Turnkey Fit-Outs', match: /furniture/i,
+    h1: 'Turnkey fit-out contractor in Mumbai',
+    intro: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract: seven Mad Over Donuts outlets, the MRIDC office at Nariman Point and the ITC Grand Chola hotel.' },
 ];

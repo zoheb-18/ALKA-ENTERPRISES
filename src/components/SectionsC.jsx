@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Phone, Mail, MapPin, MessageCircle, Check, X } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, MessageCircle, Check, X } from 'lucide-react';
 import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV } from '../data';
 import { Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, LogoMark } from './ui';
 import BackToTop from './BackToTop';
@@ -431,6 +431,10 @@ export function Contact() {
               <div className="flex items-start gap-4 pt-1">
                 <MapPin size={18} className="mt-1 shrink-0 text-[#FF5A1F]" />
                 <p className="text-sm leading-relaxed text-[#7A7F88]">{CONTACT.address}</p>
+              </div>
+              <div className="flex items-start gap-4">
+                <Clock size={18} className="mt-0.5 shrink-0 text-[#FF5A1F]" />
+                <p className="text-sm leading-relaxed text-[#7A7F88]">{CONTACT.hours}</p>
               </div>
             </div>
 

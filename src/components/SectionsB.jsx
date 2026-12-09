@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { IMG, featured, projects, services } from '../data';
+import { IMG, featured, projects, services, servicePages } from '../data';
 import { Label, Reveal, Tilt, Container, srcSet } from './ui';
 
 /* ============ Services ============ */
@@ -48,6 +48,14 @@ export function Services() {
                       </li>
                     ))}
                   </ul>
+                  {servicePages.find((p) => p.service === s.title) && (
+                    <a
+                      href={`/services/${servicePages.find((p) => p.service === s.title).slug}/`}
+                      className="mono mt-5 inline-block text-[11px] tracking-widest text-[#FF5A1F] uppercase hover:underline"
+                    >
+                      More about {s.title.split(' ')[0].toLowerCase()} work →
+                    </a>
+                  )}
                 </div>
               </article>
             </Reveal>

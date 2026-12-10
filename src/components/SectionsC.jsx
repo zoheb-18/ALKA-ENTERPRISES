@@ -611,6 +611,8 @@ export function Footer() {
             Mumbai. All rights reserved.
             <br />
             Project photos come from our company brochure, retouched with AI tools for light and clarity. The buildings are unchanged.
+            <br />
+            Alka Enterprises at Dinath Building, Grant Road (E) is not connected with other businesses of the same name.
           </p>
           <BackToTop />
         </div>

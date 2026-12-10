@@ -202,6 +202,10 @@ export const faq = [
     a: "We don't publish fixed prices. We survey each site and give an estimate after the visit." },
   { q: 'How do I contact Alka Enterprises?',
     a: 'Call or WhatsApp +91 98924 14604 or +91 99677 37443, or visit Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004. Open Monday to Saturday 10 am to 7 pm, Sunday 11 am to 4 pm.' },
+  { q: 'Do you build new RCC frames or only repair old ones?',
+    a: 'Both. New frames include Tasmeya Tower in Mumbra (G+16, two wings) and Om Hill Crist in Parel (16 storeys, two wings), and we worked on six slabs at Kamla Mills in Lower Parel for Kamla Group. Our structural services also cover slab and column strengthening.' },
+  { q: 'Can one contractor handle civil, electrical, plumbing, furniture and fire alarm work?',
+    a: 'Yes. Our turnkey fit-outs put all of it under one contract, as at ITC Hotel Grand Chola in Chennai (2,50,000 sq.ft for ITC Hotels, completed 2013) and seven Mad Over Donuts outlets for Himesh Foods.' },
 ];
 
 // One crawlable page per core service (built from services + projects above; see src/ServicePage.jsx).
@@ -215,7 +219,7 @@ export const servicePages = [
     h1: 'RCC and structural works in Mumbai',
     intro: 'We build and strengthen RCC frames for commercial and residential buildings, from Kamla Mills in Lower Parel to towers in Mumbra.',
     summary: 'Our structural work includes Tasmeya Tower in Mumbra (G+16, two wings), Om Hill Crist in Parel (16 storeys, two wings), Royal Heritage in Gorai (14 storeys, for Kunal Builders), a 7-storey SRA building and a 14-storey sale building in Andheri for Shanti & Santosh Developers, and RCC work on six slabs of a commercial building at Kamla Mills, Lower Parel, for Kamla Group.',
-    faq: [5, 2, 6] },
+    faq: [7, 5, 2, 6] },
   { slug: 'building-restoration', service: 'Renovation & Restoration', match: /restoration|renovation/i,
     h1: 'Building restoration for housing societies in Mumbai',
     intro: 'Most of our restoration work is for occupied housing societies and heritage buildings in South Mumbai (Marine Drive, Mohammed Ali Road, Masjid Bunder), Mahim and Bandra.',
@@ -225,5 +229,5 @@ export const servicePages = [
     h1: 'Turnkey fit-out contractor in Mumbai',
     intro: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract: seven Mad Over Donuts outlets, the MRIDC office at Nariman Point and the ITC Grand Chola hotel.',
     summary: 'Our largest fit-out is ITC Hotel Grand Chola in Guindy, Chennai: civil, electrical, plumbing, furniture and fire alarm work across 2,50,000 sq.ft for ITC Hotels, completed in 2013. For Himesh Foods we fitted out seven Mad Over Donuts outlets in Mumbai, Thane, Navi Mumbai, Pune and Bengaluru, four of them in 2011.',
-    faq: [5, 2, 6] },
+    faq: [8, 5, 2, 6] },
 ];

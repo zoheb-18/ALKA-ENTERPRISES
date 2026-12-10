@@ -131,7 +131,9 @@ const serviceShell = (page) => {
 <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6"><div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">${logoSvg}ALKA</div><span class="rounded-lg bg-[#CC4410] px-4 py-2 text-sm font-medium text-white">Get a quote</span></div>
 <div class="mx-auto max-w-6xl px-6 pb-24"><span class="mono inline-flex items-center gap-2 text-xs tracking-widest text-[#7A7F88] uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All services</span>
 <div class="mt-6 max-w-3xl text-4xl font-light leading-tight md:text-6xl" style="letter-spacing:-0.04em">${esc(page.h1)}</div>
-${svc ? `<div class="mt-6 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">${esc(svc.body)}</div>` : ''}</div></div>`;
+${svc ? `<div class="mt-6 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">${esc(svc.body)}</div>` : ''}
+<div class="mt-4 max-w-2xl leading-relaxed text-[#7A7F88]">${esc(page.intro)}</div>
+${page.summary ? `<div class="mt-4 max-w-2xl leading-relaxed text-[#7A7F88]">${esc(page.summary)}</div>` : ''}</div></div>`;
 };
 const heroShell = () => `<div data-nosnippet class="hero-shell relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-hidden="true">
 <div class="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16"><div class="relative">
@@ -156,7 +158,8 @@ const contactHtml = () => `
 <p>Alka Enterprises, ${esc(CONTACT.address)}.</p>
 <p>Phone and WhatsApp: ${CONTACT.phones.map((p, i) => `<a href="tel:+${CONTACT.phonesRaw[i]}">${esc(p)}</a>`).join(', ')}. Email: <!--email_off--><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><!--/email_off-->.</p>
 <p>${esc(CONTACT.hours)}.</p>
-<p>Project photos come from our company brochure, retouched with AI tools for light and clarity.</p>`;
+<p>Project photos come from our company brochure, retouched with AI tools for light and clarity.</p>
+<p>Alka Enterprises at Dinath Building, Grant Road (E) is not connected with other businesses of the same name.</p>`;
 
 const serviceLinks = (skip) =>
   servicePages

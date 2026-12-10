@@ -366,11 +366,8 @@ export default function Hero() {
         src={HERO_POSTER}
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
-        fetchPriority="high"
         style={{
-          // faint during the blueprint intro instead of hidden: keeps the dark intro look but lets the
-          // poster paint early, so it counts as the page's largest image (LCP) without waiting 2.2 s
-          opacity: showVideo || showImgVideo ? 0 : animating ? 0.25 : 1,
+          opacity: !showVideo && !showImgVideo && !animating ? 1 : 0,
           transition: 'opacity 1s ease-out',
         }}
       />

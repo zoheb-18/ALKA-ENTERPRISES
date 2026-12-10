@@ -218,7 +218,7 @@ export const servicePages = [
     faq: [5, 2, 6] },
   { slug: 'building-restoration', service: 'Renovation & Restoration', match: /restoration|renovation/i,
     h1: 'Building restoration for housing societies in Mumbai',
-    intro: 'Most of our restoration work is for occupied housing societies and heritage buildings in Mahim, Marine Drive, Bandra and Masjid Bunder.',
+    intro: 'Most of our restoration work is for occupied housing societies and heritage buildings in South Mumbai (Marine Drive, Mohammed Ali Road, Masjid Bunder), Mahim and Bandra.',
     summary: 'Anand Co-op. Housing Society in Mahim (E), G+7 with two wings, was renovated and restored in 2003–05 for Forward Construction. Other completed restorations include Jai Bharat CHS in Bandra (W), Darvesh Mahal CHS on Mohammed Ali Road, Zakariya Manzil in Masjid Bunder (W) and Natalwala Building in Mahim (W).',
     faq: [3, 4, 5, 2, 6] },
   { slug: 'turnkey-fit-outs', service: 'Turnkey Fit-Outs', match: /furniture/i,

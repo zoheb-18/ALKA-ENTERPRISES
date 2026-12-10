@@ -18,7 +18,7 @@ const projectLine = (p) =>
 const contactHtml = () => `
 <h2>Contact</h2>
 <p>Alka Enterprises, ${esc(CONTACT.address)}.</p>
-<p>Phone and WhatsApp: ${CONTACT.phones.map((p, i) => `<a href="tel:+${CONTACT.phonesRaw[i]}">${esc(p)}</a>`).join(', ')}. Email: <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>.</p>
+<p>Phone and WhatsApp: ${CONTACT.phones.map((p, i) => `<a href="tel:+${CONTACT.phonesRaw[i]}">${esc(p)}</a>`).join(', ')}. Email: <!--email_off--><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><!--/email_off-->.</p>
 <p>${esc(CONTACT.hours)}.</p>`;
 
 const serviceLinks = (skip) =>
@@ -96,6 +96,8 @@ function llmsTxt() {
   return `# Alka Enterprises
 
 > Civil and structural contractor at Grant Road, Mumbai, working since 1992. Structural and RCC works, waterproofing, building restoration, plastering and painting, finishing and turnkey fit-outs in Mumbai, Thane and Navi Mumbai, with past projects in Pune, Bengaluru, Chennai and Rajasthan.
+
+Other, unrelated businesses also use the name "Alka Enterprises" (steel and industrial traders, electronics shops, packaging makers). This site is only the construction contractor at Dinath Building, Grant Road (E), Mumbai 400004.
 
 - Address: ${CONTACT.address}
 - Phone / WhatsApp: ${CONTACT.phones.join(', ')}

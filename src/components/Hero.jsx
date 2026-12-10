@@ -195,6 +195,10 @@ export default function Hero() {
   const menuRef = useRef(null);
   const videoRef = useRef(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  // iOS Low Power Mode blocks autoplay and draws its own play button on the video,
+  // so the video only becomes visible once it is really playing; until then the poster shows.
+  const [playing, setPlaying] = useState(false);
+  const showVideo = playing && !videoFailed && !animating;
 
   useEffect(() => {
     if (!open) return;
@@ -299,11 +303,14 @@ export default function Hero() {
     v.addEventListener('pause', onPause);
     document.addEventListener('visibilitychange', onVisible);
     // Fallback when the browser blocks autoplay (iOS Low Power Mode, data saver):
-    // the first touch, tap or scroll is a user gesture, so play() is allowed then.
+    // play() inside a tap is allowed. iOS only counts touchend/click as a gesture,
+    // and play() must be called synchronously in the handler, whatever the readyState.
     const onGesture = () => {
-      if (v.paused && v.readyState >= 2) attemptPlay();
+      if (disposed || !v.paused) return;
+      v.muted = true;
+      v.play().catch(() => {});
     };
-    const gestureEvents = ['touchstart', 'pointerdown', 'scroll', 'keydown'];
+    const gestureEvents = ['touchend', 'click', 'pointerup', 'keydown'];
     gestureEvents.forEach((e) => document.addEventListener(e, onGesture, { passive: true }));
 
     // Only start playback from a media-lifecycle event — never synchronously
@@ -348,8 +355,8 @@ export default function Hero() {
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
-          opacity: videoFailed && !animating ? 1 : 0,
-          transition: 'opacity 1s ease-out 2.5s',
+          opacity: !showVideo && !animating ? 1 : 0,
+          transition: 'opacity 1s ease-out',
         }}
       />
       <video
@@ -383,9 +390,11 @@ export default function Hero() {
           console.error('[hero] video error:', err && err.code, err && err.message);
           setVideoFailed(true);
         }}
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         style={{
-          opacity: !videoFailed && !animating ? 1 : 0,
-          transition: 'opacity 1s ease-out 2.5s',
+          opacity: showVideo ? 1 : 0,
+          transition: 'opacity 1s ease-out',
         }}
       />
 

@@ -185,6 +185,25 @@ export const galleryShots = [
   { img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
 ];
 
+// Questions people ask before hiring a contractor. Shown on the page and sent to Google as FAQPage schema
+// (vite.seo.js), so answers must stay factual and match what the rest of the site says.
+export const faq = [
+  { q: 'What does Alka Enterprises do?',
+    a: 'Alka Enterprises is a civil and structural contractor based at Grant Road, Mumbai. We do RCC and structural works, waterproofing, building restoration and renovation, plastering and painting, interior and exterior finishing, and turnkey fit-outs.' },
+  { q: 'How long has Alka Enterprises been working?',
+    a: 'Since 1992, so 34 years. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
+  { q: 'Which areas do you work in?',
+    a: 'Mostly Mumbai, Thane and Navi Mumbai. We have also completed projects in Pune, Bengaluru, Chennai and Sikar in Rajasthan.' },
+  { q: 'Do you waterproof and restore housing society buildings?',
+    a: 'Yes. Most of our restoration work is for housing societies and older buildings, such as Kapur Mahal and Ganga Vihar on Marine Drive, Anand CHS in Mahim and Jai Bharat CHS in Bandra.' },
+  { q: 'Can the work be done while residents live in the building?',
+    a: 'Yes. We phase the work, control dust and plan around residents, as we have done on occupied buildings in Mahim, Marine Drive and Masjid Bunder.' },
+  { q: 'How much does the work cost?',
+    a: "We don't publish fixed prices. We survey each site and give an estimate after the visit." },
+  { q: 'How do I contact Alka Enterprises?',
+    a: 'Call or WhatsApp +91 98924 14604 or +91 99677 37443, or visit Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004. Open Monday to Saturday 10 am to 7 pm, Sunday 11 am to 4 pm.' },
+];
+
 // One crawlable page per core service (built from services + projects above; see src/ServicePage.jsx).
 export const servicePages = [
   { slug: 'waterproofing', service: 'Waterproofing & Restoration', match: /waterproof/i,

@@ -12,6 +12,7 @@ import {
   DesignBuild,
   Scope,
   Spotlight,
+  Faq,
   Contact,
   Footer,
   MobileBar,
@@ -89,6 +90,7 @@ export default function App() {
         <DesignBuild />
         <Scope />
         <Spotlight />
+        <Faq />
         <Contact />
       </main>
       <Footer />

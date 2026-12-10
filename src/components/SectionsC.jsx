@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle, Check, X } from 'lucide-react';
-import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV } from '../data';
+import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV, faq } from '../data';
 import { Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, LogoMark } from './ui';
 import BackToTop from './BackToTop';
 
@@ -295,6 +295,30 @@ export function Scope() {
   );
 }
 
+/* ============ FAQ ============ */
+export function Faq() {
+  return (
+    <section id="faq" className="relative bg-[#0B0D0E] py-24 md:py-32">
+      <Container>
+        <Reveal>
+          <Label n="12">Common questions</Label>
+        </Reveal>
+        <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
+          {faq.map((f) => (
+            <details key={f.q} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-[#F1EEE7] md:text-xl">
+                <h3 className="font-normal">{f.q}</h3>
+                <span className="mono shrink-0 text-[#FF5A1F] transition-transform group-open:rotate-45" aria-hidden>+</span>
+              </summary>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#9AA0A8] md:text-base">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 /* ============ Spotlight ============ */
 export function Spotlight() {
   return (
@@ -393,7 +417,7 @@ export function Contact() {
       <MoltenMesh opacity={0.2} />
       <Container className="relative">
         <Reveal>
-          <Label n="12">Start a conversation</Label>
+          <Label n="13">Start a conversation</Label>
         </Reveal>
         <Reveal delay={0.05}>
           <h2

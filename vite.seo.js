@@ -8,6 +8,113 @@ import { CONTACT, projects, services, servicePages, cities, clients, faq } from 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
 
+// The full business record goes on every page: AI crawlers read one page at a time and do not
+// follow an @id to another URL. Facts here must match src/data.js and the brochure.
+const BUSINESS = {
+  ...{
+  "@type": "GeneralContractor",
+  "@id": "https://alkaenterprises.co.in/#business",
+  "name": "Alka Enterprises",
+  "description": "Civil and structural contractor at Grant Road, Mumbai, working since 1992: structural and RCC works, waterproofing, building restoration and turnkey fit-outs.",
+  "telephone": [
+    "+919892414604",
+    "+919967737443"
+  ],
+  "email": "alkaenterprisesint@yahoo.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "256, Dinath Bldg, 4th Floor, Room No. 401, P B Marg, Grant Road (E)",
+    "addressLocality": "Mumbai",
+    "postalCode": "400004",
+    "addressRegion": "Maharashtra",
+    "addressCountry": "IN"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Mumbai"
+    },
+    {
+      "@type": "City",
+      "name": "Thane"
+    },
+    {
+      "@type": "City",
+      "name": "Navi Mumbai"
+    },
+    {
+      "@type": "City",
+      "name": "Pune"
+    },
+    {
+      "@type": "City",
+      "name": "Bengaluru"
+    },
+    {
+      "@type": "City",
+      "name": "Chennai"
+    },
+    {
+      "@type": "State",
+      "name": "Rajasthan"
+    }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "11:00",
+      "closes": "16:00"
+    }
+  ],
+  "disambiguatingDescription": "Civil and structural construction contractor at Grant Road (E), Mumbai, founded 1992. Not a trader, retailer or manufacturer, and not related to other businesses named Alka Enterprises.",
+  "knowsAbout": [
+    "Structural repair",
+    "RCC construction",
+    "Waterproofing",
+    "Building restoration",
+    "Housing society repairs",
+    "Turnkey interior fit-outs",
+    "Plastering",
+    "Painting"
+  ],
+  "foundingDate": "1992",
+  "url": "https://alkaenterprises.co.in/",
+  "logo": "https://alkaenterprises.co.in/favicon.svg",
+  "image": "https://alkaenterprises.co.in/og-image.jpg",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+919892414604",
+    "email": "alkaenterprisesint@yahoo.com",
+    "areaServed": "IN"
+  }
+},
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: servicePages.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', '@id': `${SITE}/services/${s.slug}/#service`, name: s.h1, url: `${SITE}/services/${s.slug}/` },
+    })),
+  },
+};
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Alka Enterprises', publisher: { '@id': BUSINESS_ID } };
+const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });
+
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
@@ -70,26 +177,27 @@ const faqSchema = () => ({
 const serviceSchema = (page) => {
   const url = `${SITE}/services/${page.slug}/`;
   const svc = services.find((s) => s.title === page.service);
-  return [
+  return graph([
+    BUSINESS,
+    WEBSITE,
     {
-      '@context': 'https://schema.org',
       '@type': 'Service',
+      '@id': `${url}#service`,
       name: page.h1,
       serviceType: page.service,
       description: `${page.intro}${svc ? ` ${svc.body}` : ''}`,
       url,
-      provider: { '@type': 'GeneralContractor', '@id': BUSINESS_ID, name: 'Alka Enterprises', url: `${SITE}/` },
-      areaServed: ['Mumbai', 'Thane', 'Navi Mumbai'],
+      provider: { '@id': BUSINESS_ID },
+      areaServed: ['Mumbai', 'Thane', 'Navi Mumbai'].map((name) => ({ '@type': 'City', name })),
     },
     {
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Alka Enterprises', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: page.h1, item: url },
       ],
     },
-  ];
+  ]);
 };
 
 function llmsTxt() {
@@ -131,7 +239,7 @@ export default function seoSnapshot() {
       const slug = (html.match(/data-service="([^"]+)"/) || [])[1];
       const page = slug && servicePages.find((s) => s.slug === slug);
       const body = page ? serviceHtml(page) : homeHtml();
-      const schema = page ? serviceSchema(page).map(ld).join('\n') : ld(faqSchema());
+      const schema = page ? ld(serviceSchema(page)) : `${ld(graph([BUSINESS, WEBSITE]))}\n${ld(faqSchema())}`;
       return html
         .replace('<div id="root"></div>', `<div id="root"><div class="seo-snapshot">${body}</div></div>`)
         .replace(

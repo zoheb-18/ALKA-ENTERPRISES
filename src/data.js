@@ -191,7 +191,7 @@ export const faq = [
   { q: 'What does Alka Enterprises do?',
     a: 'Alka Enterprises is a civil and structural contractor based at Grant Road, Mumbai. We do RCC and structural works, waterproofing, building restoration and renovation, plastering and painting, interior and exterior finishing, and turnkey fit-outs.' },
   { q: 'How long has Alka Enterprises been working?',
-    a: 'Since 1992, so 34 years. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
+    a: 'Since 1992. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
   { q: 'Which areas do you work in?',
     a: 'Mostly Mumbai, Thane and Navi Mumbai. We have also completed projects in Pune, Bengaluru, Chennai and Sikar in Rajasthan.' },
   { q: 'Do you waterproof and restore housing society buildings?',

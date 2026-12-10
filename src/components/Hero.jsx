@@ -527,14 +527,14 @@ export default function Hero() {
               </div>
             </FadeIn>
             <AnimatedHeading
-              text={"Building Mumbai's\nskyline for 34 years."}
+              text={`Building Mumbai's\nskyline for ${new Date().getFullYear() - 1992} years.`}
               className="mb-3 text-[22px] leading-[1.15] font-normal text-white sm:text-3xl sm:leading-[1.2] md:leading-none md:text-5xl lg:text-5xl xl:text-6xl"
               style={{ letterSpacing: '-0.04em' }}
             />
             <FadeIn delay={800} duration={1000}>
               <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-200 [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] md:text-lg">
                 We design, build and restore buildings in Mumbai, Thane, Pune,
-                Bangalore and Chennai.
+                Bengaluru and Chennai.
               </p>
             </FadeIn>
             <FadeIn delay={1200} duration={1000}>

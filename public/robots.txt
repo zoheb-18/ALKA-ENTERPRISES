@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alka-enterprises.vercel.app/sitemap.xml
+Sitemap: https://alkaenterprises.co.in/sitemap.xml

@@ -194,11 +194,17 @@ export default function Hero() {
   const secRef = useRef(null);
   const menuRef = useRef(null);
   const videoRef = useRef(null);
+  const fallbackRef = useRef(false);
   const [videoFailed, setVideoFailed] = useState(false);
   // iOS Low Power Mode blocks autoplay and draws its own play button on the video,
   // so the video only becomes visible once it is really playing; until then the poster shows.
   const [playing, setPlaying] = useState(false);
-  const showVideo = playing && !videoFailed && !animating;
+  // When autoplay is refused, Safari/iOS still plays an MP4 inside <img> like a GIF:
+  // looping, silent, no play button, even in Low Power Mode. Other browsers fire onError and keep the poster.
+  const [imgFallback, setImgFallback] = useState(false);
+  const [imgPlaying, setImgPlaying] = useState(false);
+  const showVideo = playing && !videoFailed && !animating && !imgFallback;
+  const showImgVideo = imgFallback && imgPlaying && !animating;
 
   useEffect(() => {
     if (!open) return;
@@ -264,6 +270,12 @@ export default function Hero() {
         attempts = 0;
       } catch (err) {
         if (disposed) return;
+        // Autoplay refused by policy (iOS Low Power Mode etc.): switch to the <img> fallback.
+        if (err?.name === 'NotAllowedError') {
+          fallbackRef.current = true;
+          setImgFallback(true);
+          return;
+        }
         attempts += 1;
         if (attempts > MAX_ATTEMPTS) return;
 
@@ -306,7 +318,7 @@ export default function Hero() {
     // play() inside a tap is allowed. iOS only counts touchend/click as a gesture,
     // and play() must be called synchronously in the handler, whatever the readyState.
     const onGesture = () => {
-      if (disposed || !v.paused) return;
+      if (disposed || fallbackRef.current || !v.paused) return;
       v.muted = true;
       v.play().catch(() => {});
     };
@@ -355,10 +367,21 @@ export default function Hero() {
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
-          opacity: !showVideo && !animating ? 1 : 0,
+          opacity: !showVideo && !showImgVideo && !animating ? 1 : 0,
           transition: 'opacity 1s ease-out',
         }}
       />
+      {imgFallback && (
+        <img
+          src={HERO_VIDEO}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover max-md:object-[50%_35%]"
+          onLoad={() => setImgPlaying(true)}
+          onError={() => setImgPlaying(false)}
+          style={{ opacity: showImgVideo ? 1 : 0, transition: 'opacity 1s ease-out' }}
+        />
+      )}
       <video
         ref={(el) => {
           videoRef.current = el;

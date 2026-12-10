@@ -161,17 +161,19 @@ function serviceHtml(page) {
 <h1>${esc(page.h1)}</h1>
 <p>${esc(page.intro)}</p>
 ${svc ? `<p>${esc(svc.body)}</p>` : ''}
+${page.summary ? `<p>${esc(page.summary)}</p>` : ''}
 <h2>Projects</h2>
 <ul>${pageProjects(page).map((p) => `<li>${esc(projectLine(p))}</li>`).join('')}</ul>
+${page.faq ? `<h2>Common questions</h2>${page.faq.map((i) => `<h3>${esc(faq[i].q)}</h3><p>${esc(faq[i].a)}</p>`).join('')}` : ''}
 <h2>Other services</h2>
 <ul>${serviceLinks(page.slug)}</ul>
 ${contactHtml()}`;
 }
 
-const faqSchema = () => ({
+const faqSchema = (items = faq) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 
 const serviceSchema = (page) => {
@@ -185,7 +187,7 @@ const serviceSchema = (page) => {
       '@id': `${url}#service`,
       name: page.h1,
       serviceType: page.service,
-      description: `${page.intro}${svc ? ` ${svc.body}` : ''}`,
+      description: [page.intro, svc?.body, page.summary].filter(Boolean).join(' '),
       url,
       provider: { '@id': BUSINESS_ID },
       areaServed: ['Mumbai', 'Thane', 'Navi Mumbai'].map((name) => ({ '@type': 'City', name })),
@@ -197,6 +199,7 @@ const serviceSchema = (page) => {
         { '@type': 'ListItem', position: 2, name: page.h1, item: url },
       ],
     },
+    ...(page.faq ? [{ ...faqSchema(page.faq.map((i) => faq[i])), '@context': undefined }] : []),
   ]);
 };
 
@@ -216,7 +219,7 @@ Other, unrelated businesses also use the name "Alka Enterprises" (steel and indu
 ## Pages
 
 - [Home](${SITE}/): services, full project list, cities, FAQ and contact
-${servicePages.map((s) => `- [${s.h1}](${SITE}/services/${s.slug}/): ${s.intro}`).join('\n')}
+${servicePages.map((s) => `- [${s.h1}](${SITE}/services/${s.slug}/): ${s.intro}${s.summary ? ` ${s.summary}` : ''}`).join('\n')}
 
 ## Services
 

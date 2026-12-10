@@ -1,5 +1,5 @@
 import { ArrowLeft, MapPin, Phone, Clock } from 'lucide-react';
-import { CONTACT, projects, services, servicePages, waLink } from './data';
+import { CONTACT, projects, services, servicePages, faq, waLink } from './data';
 import { LogoMark, srcSet } from './components/ui';
 
 /* One crawlable page per core service. Content comes only from the brochure data in data.js. */
@@ -32,6 +32,7 @@ export default function ServicePage({ slug }) {
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">{service?.body}</p>
         <p className="mt-4 max-w-2xl leading-relaxed text-[#7A7F88]">{page.intro}</p>
+        {page.summary && <p className="mt-4 max-w-2xl leading-relaxed text-[#7A7F88]">{page.summary}</p>}
 
         <section className="mt-16">
           <h2 className="text-2xl font-medium">
@@ -68,6 +69,22 @@ export default function ServicePage({ slug }) {
             ))}
           </ul>
         </section>
+
+        {page.faq && (
+          <section className="mt-16">
+            <h2 className="text-2xl font-medium">Common questions</h2>
+            <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+              {page.faq.map((i) => (
+                <details key={i} className="group py-4">
+                  <summary className="cursor-pointer list-none font-medium hover:text-[#FF5A1F]">
+                    <h3 className="inline">{faq[i].q}</h3>
+                  </summary>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-[#B8BCC4]">{faq[i].a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="mt-16 grid gap-8 rounded-2xl border border-white/10 bg-[#12141A] p-8 md:grid-cols-2">
           <div>

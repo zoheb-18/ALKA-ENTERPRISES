@@ -212,7 +212,7 @@ export const servicePages = [
     summary: 'Past waterproofing jobs include the two basements and six cinemas of Infiniti Super Mall in Andheri (W) for K. Raheja (2003–04), the G+14, 65,000 sq.ft Palm Court tower in Malad (W) for K. Raheja (2004–05), Seawoods in Borivali (W), seven storeys and six wings, for Gorai Shiv Shambu CHS (2003), and the Kamla Mills basement in Lower Parel for Kamla Group.',
     faq: [3, 4, 5, 2, 6] },
   { slug: 'structural-repair', service: 'Structural Works (RCC)', match: /structural|rcc|civil work/i,
-    h1: 'Structural repair and RCC work in Mumbai',
+    h1: 'RCC and structural works in Mumbai',
     intro: 'We build and strengthen RCC frames for commercial and residential buildings, from Kamla Mills in Lower Parel to towers in Mumbra.',
     summary: 'Our structural work includes Tasmeya Tower in Mumbra (G+16, two wings), Om Hill Crist in Parel (16 storeys, two wings), Royal Heritage in Gorai (14 storeys, for Kunal Builders), a 7-storey SRA building and a 14-storey sale building in Andheri for Shanti & Santosh Developers, and RCC work on six slabs of a commercial building at Kamla Mills, Lower Parel, for Kamla Group.',
     faq: [5, 2, 6] },

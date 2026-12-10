@@ -98,11 +98,12 @@ const BUSINESS = {
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",
-    "telephone": "+919892414604",
+    "telephone": ["+919892414604", "+919967737443"],
     "email": "alkaenterprisesint@yahoo.com",
     "areaServed": "IN"
   }
 },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${CONTACT.mapQuery}`,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',
@@ -122,7 +123,17 @@ const MARK = ['#2B3A9E', '#252B6B', '#6E1A33', '#8C2420', '#C4501D', '#D08A1C', 
 const logoSvg = `<svg viewBox="0 0 100 278" class="h-8 w-auto" aria-hidden="true" focusable="false"><g fill="none" stroke-width="11" stroke-linejoin="miter">${MARK.map(
   (c, i) => `<path d="M-4 ${12 + i * 20 + 64.8}L50 ${12 + i * 20}L104 ${12 + i * 20 + 64.8}" stroke="${c}"/>`
 ).join('')}</g></svg>`;
-const heroShell = () => `<div class="hero-shell relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-hidden="true">
+// Same idea for service pages: header, title and first paragraph, with the classes from src/ServicePage.jsx.
+// Plain divs (no h1) so the raw HTML keeps one h1, the one in the snapshot.
+const serviceShell = (page) => {
+  const svc = services.find((s) => s.title === page.service);
+  return `<div class="page-shell min-h-screen bg-[#0B0D0E] text-[#F1EEE7]" aria-hidden="true" data-nosnippet>
+<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6"><div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">${logoSvg}ALKA</div><span class="rounded-lg bg-[#CC4410] px-4 py-2 text-sm font-medium text-white">Get a quote</span></div>
+<div class="mx-auto max-w-6xl px-6 pb-24"><span class="mono inline-flex items-center gap-2 text-xs tracking-widest text-[#7A7F88] uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All services</span>
+<div class="mt-6 max-w-3xl text-4xl font-light leading-tight md:text-6xl" style="letter-spacing:-0.04em">${esc(page.h1)}</div>
+${svc ? `<div class="mt-6 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">${esc(svc.body)}</div>` : ''}</div></div>`;
+};
+const heroShell = () => `<div data-nosnippet class="hero-shell relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-hidden="true">
 <div class="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16"><div class="relative">
 <div class="liquid-glass flex items-center justify-between rounded-xl px-4 py-2">
 <div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-white">${logoSvg}ALKA<span class="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">EST. 1992</span></div>
@@ -211,8 +222,10 @@ const serviceSchema = (page) => {
       provider: { '@id': BUSINESS_ID },
       areaServed: ['Mumbai', 'Thane', 'Navi Mumbai'].map((name) => ({ '@type': 'City', name })),
     },
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.h1, isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${url}#service` }, breadcrumb: { '@id': `${url}#breadcrumb` }, inLanguage: 'en-IN' },
     {
       '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Alka Enterprises', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: page.h1, item: url },
@@ -261,13 +274,13 @@ export default function seoSnapshot() {
       const slug = (html.match(/data-service="([^"]+)"/) || [])[1];
       const page = slug && servicePages.find((s) => s.slug === slug);
       const body = page ? serviceHtml(page) : homeHtml();
-      const schema = page ? ld(serviceSchema(page)) : `${ld(graph([BUSINESS, WEBSITE]))}\n${ld(faqSchema())}`;
+      const schema = page ? ld(serviceSchema(page)) : `${ld(graph([BUSINESS, WEBSITE, { '@type': 'WebPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: 'Alka Enterprises', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': BUSINESS_ID }, inLanguage: 'en-IN' }]))}\n${ld(faqSchema())}`;
       return html
-        .replace('<div id="root"></div>', `<div id="root">${page ? '' : heroShell()}<div class="seo-snapshot">${body}</div></div>`)
+        .replace('<div id="root"></div>', `<div id="root">${page ? serviceShell(page) : heroShell()}<div class="seo-snapshot">${body}</div></div>`)
         .replace(
           '</head>',
           // the snapshot is for crawlers without JavaScript; browsers hide it until React replaces it
-          `${schema}\n<script>document.documentElement.className+=' js'</script><style>.js .seo-snapshot{display:none}html:not(.js) .hero-shell{display:none}</style>\n</head>`
+          `${schema}\n<script>document.documentElement.className+=' js'</script><style>.js .seo-snapshot{display:none}html:not(.js) .hero-shell,html:not(.js) .page-shell{display:none}</style>\n</head>`
         );
     },
     generateBundle() {

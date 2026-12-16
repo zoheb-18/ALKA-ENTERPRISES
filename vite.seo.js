@@ -7,6 +7,7 @@ import { CONTACT, projects, services, servicePages, cities, clients, faq } from 
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
+const GBP_MAP = 'https://www.google.com/maps/search/?api=1&query=Alka+Enterprises&query_place_id=ChIJxRddYAXP5zsRLGdTWSXOeyI';
 
 // The full business record goes on every page: AI crawlers read one page at a time and do not
 // follow an @id to another URL. Facts here must match src/data.js and the brochure.
@@ -103,7 +104,9 @@ const BUSINESS = {
     "areaServed": "IN"
   }
 },
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${CONTACT.mapQuery}`,
+  // Verified Google Business Profile (place ID from the owner's GBP account, 2026-12-16).
+  hasMap: GBP_MAP,
+  sameAs: [GBP_MAP],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',

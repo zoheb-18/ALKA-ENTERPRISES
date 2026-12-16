@@ -24,7 +24,7 @@ const BUSINESS = {
   "email": "alkaenterprisesint@yahoo.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "256, Dinath Bldg, 4th Floor, Room No. 401, P B Marg, Grant Road (E)",
+    "streetAddress": "Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E)",
     "addressLocality": "Mumbai",
     "postalCode": "400004",
     "addressRegion": "Maharashtra",

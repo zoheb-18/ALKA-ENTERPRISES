@@ -36,7 +36,7 @@ export const CONTACT = {
   phonesRaw: ['919892414604', '919967737443'],
   email: 'alkaenterprisesint@yahoo.com',
   address:
-    '256, Dinath Bldg, 4th Floor, Room No. 401, P B Marg, Grant Road (E), Mumbai 400004',
+    'Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004',
   mapQuery: 'Dinath+Building,+P+B+Marg,+Grant+Road+East,+Mumbai+400004',
   hours: 'Open Mon–Sat 10 am – 7 pm, Sun 11 am – 4 pm',
 };

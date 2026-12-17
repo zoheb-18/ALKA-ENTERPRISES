@@ -4,6 +4,7 @@
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
 import { CONTACT, projects, services, servicePages, cities, clients, faq } from './src/data.js';
+import { logoSvg as logoSvgFor } from './src/logo.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -93,6 +94,9 @@ const BUSINESS = {
     "Painting"
   ],
   "foundingDate": "1992",
+  "founder": { "@type": "Person", "name": "Arif Khatri" },
+  "taxID": "27AMAPK4449B1ZD",
+  "slogan": "Engineers & Contractors",
   "url": "https://alkaenterprises.co.in/",
   "logo": "https://alkaenterprises.co.in/favicon.svg",
   "image": "https://alkaenterprises.co.in/og-image.jpg",
@@ -121,11 +125,8 @@ const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes })
 
 // Static copy of the hero navbar (same classes as src/components/Hero.jsx), painted as soon as the CSS
 // arrives so phones see the page before the ~180 KB of JS has run. React replaces #root on mount and
-// renders the identical navbar, so nothing jumps. Keep in step with Hero.jsx and MARK in ui.jsx.
-const MARK = ['#2B3A9E', '#252B6B', '#6E1A33', '#8C2420', '#C4501D', '#D08A1C', '#B9A922', '#86AE2D', '#3E8E3C', '#1E5E52', '#2B44A8'];
-const logoSvg = `<svg viewBox="0 0 100 278" class="h-8 w-auto" aria-hidden="true" focusable="false"><g fill="none" stroke-width="11" stroke-linejoin="miter">${MARK.map(
-  (c, i) => `<path d="M-4 ${12 + i * 20 + 64.8}L50 ${12 + i * 20}L104 ${12 + i * 20 + 64.8}" stroke="${c}"/>`
-).join('')}</g></svg>`;
+// renders the identical navbar, so nothing jumps. Keep in step with Hero.jsx; the logo comes from src/logo.js.
+const logoSvg = logoSvgFor('h-8 w-auto');
 // Same idea for service pages: header, title and first paragraph, with the classes from src/ServicePage.jsx.
 // Plain divs (no h1) so the raw HTML keeps one h1, the one in the snapshot.
 const serviceShell = (page) => {
@@ -173,7 +174,7 @@ const serviceLinks = (skip) =>
 function homeHtml() {
   return `
 <h1>Alka Enterprises: civil and structural contractor in Mumbai since 1992</h1>
-<p>Alka Enterprises is a civil and structural contractor at Grant Road, Mumbai, working since 1992. We do structural and RCC works, waterproofing, building restoration, plastering and painting, interior and exterior finishing, and turnkey fit-outs in Mumbai, Thane, Navi Mumbai, Pune, Bengaluru and Chennai.</p>
+<p>Alka Enterprises is a civil and structural contractor at Grant Road, Mumbai, founded by Arif Khatri in 1992 (GSTIN 27AMAPK4449B1ZD). We do structural and RCC works, waterproofing, building restoration, plastering and painting, interior and exterior finishing, and turnkey fit-outs in Mumbai, Thane, Navi Mumbai, Pune, Bengaluru and Chennai.</p>
 <h2>Services</h2>
 ${services.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.body)} Examples: ${esc(s.refs.join('; '))}.</p>`).join('')}
 <ul>${serviceLinks()}</ul>
@@ -244,7 +245,7 @@ const serviceSchema = (page) => {
 function llmsTxt() {
   return `# Alka Enterprises
 
-> Civil and structural contractor at Grant Road, Mumbai, working since 1992. Structural and RCC works, waterproofing, building restoration, plastering and painting, finishing and turnkey fit-outs in Mumbai, Thane and Navi Mumbai, with past projects in Pune, Bengaluru, Chennai and Rajasthan.
+> Civil and structural contractor at Grant Road, Mumbai, founded by Arif Khatri in 1992 (GSTIN 27AMAPK4449B1ZD). Structural and RCC works, waterproofing, building restoration, plastering and painting, finishing and turnkey fit-outs in Mumbai, Thane and Navi Mumbai, with past projects in Pune, Bengaluru, Chennai and Rajasthan.
 
 Other, unrelated businesses also use the name "Alka Enterprises" (steel and industrial traders, electronics shops, packaging makers). This site is only the construction contractor at Dinath Building, Grant Road (E), Mumbai 400004.
 

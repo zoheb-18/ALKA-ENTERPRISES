@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { IMG, galleryShots, projects } from '../data';
+import { IMG, galleryShots, projectByNo, projects } from '../data';
 import { Counter, Container, Label, Reveal, Tilt, useReducedMotion, CornerCrosshairs, TechBadge, srcSet } from './ui';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -85,29 +85,38 @@ export function Stats() {
   );
 }
 
+// Tells visitors the photo opens something: "3 photos" or "View photo".
+const photoCount = (no) => {
+  const n = projectByNo(no)?.imgs?.length || 1;
+  return n > 1 ? `View ${n} photos` : 'View project';
+};
+
 /* ============ Design. Build. Restore. ============ */
 const TRIPLE = [
   {
     word: 'Design.',
     body: 'We prepare drawings, detailing and BOQs in-house, so the people who price the job are the people who build it.',
     img: IMG.itcLobby,
+    no: '26',
     tag: 'ITC Grand Chola, Chennai',
   },
   {
     word: 'Build.',
     body: 'RCC framing, structural strengthening and turnkey civil work, done by our own labour under our own supervisors.',
     img: IMG.hasniVillaSite,
+    no: '35',
     tag: 'Hasni Villa, Sikar',
   },
   {
     word: 'Restore.',
     body: 'Waterproofing, façade repair and heritage restoration on occupied buildings, phased around the people living in them.',
     img: IMG.gangaVihar,
+    no: '29',
     tag: 'Ganga Vihar, Marine Drive',
   },
 ];
 
-export function Triple() {
+export function Triple({ onOpen }) {
   return (
     <section className="relative bg-[#0B0D0E] py-16 md:py-32" id="services-intro">
       <Container>
@@ -126,7 +135,13 @@ export function Triple() {
                   {t.word}
                 </h3>
                 <p className="col-span-5 max-w-md text-base text-[#7A7F88] leading-relaxed">{t.body}</p>
-                <div className="col-span-3">
+                <button
+                  type="button"
+                  onClick={() => onOpen(projectByNo(t.no), t.img)}
+                  data-cursor="view"
+                  aria-label={`View ${t.tag} project photos`}
+                  className="col-span-3 rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF5A1F]"
+                >
                   <Tilt className="relative overflow-hidden rounded-xl border border-white/10">
                     <img
                       src={t.img}
@@ -137,10 +152,11 @@ export function Triple() {
                       className="h-40 w-full scale-105 object-cover grayscale transition-all duration-700 group-hover:scale-100 group-hover:grayscale-0"
                     />
                   </Tilt>
-                  <p className="mono mt-2.5 text-[10px] tracking-[0.22em] text-[#FF5A1F] uppercase">
+                  <span className="mono mt-2.5 block text-[10px] tracking-[0.22em] text-[#FF5A1F] uppercase">
                     {t.tag}
-                  </p>
-                </div>
+                  </span>
+                  <span className="mt-1 block text-[13px] text-[#B9BDC4]">{photoCount(t.no)}</span>
+                </button>
               </div>
             </Reveal>
           ))}
@@ -151,7 +167,7 @@ export function Triple() {
 }
 
 /* ============ Pinned horizontal gallery ============ */
-export function PinnedGallery() {
+export function PinnedGallery({ onOpen }) {
   const wrap = useRef(null);
   const track = useRef(null);
   const rm = useReducedMotion();
@@ -203,10 +219,13 @@ export function PinnedGallery() {
                className="flex w-max gap-5 px-6 will-change-transform md:px-12 lg:px-16"
              >
                {galleryShots.map((g, i) => (
-                 <figure
+                 <button
+                   type="button"
                    key={i}
+                   onClick={() => onOpen(projectByNo(g.no), g.img)}
                    data-cursor="view"
-                   className="group relative h-[46vh] max-h-[420px] min-h-[280px] w-[78vw] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[52vw] md:w-[34vw] lg:w-[26vw]"
+                   aria-label={`View ${g.title} project photos`}
+                   className="group relative block text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#FF5A1F] h-[46vh] max-h-[420px] min-h-[280px] w-[78vw] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[52vw] md:w-[34vw] lg:w-[26vw]"
                  >
                    <img
                      src={g.img}
@@ -217,15 +236,16 @@ export function PinnedGallery() {
                      style={g.pos ? { objectPosition: g.pos } : undefined}
                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
                    />
-                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                   <figcaption className="absolute inset-x-0 bottom-0 p-5">
+                   <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                   <span className="absolute inset-x-0 bottom-0 block p-5">
                      <span className="mono text-[10px] tracking-[0.25em] text-[#FF5A1F]">
                        {String(i + 1).padStart(2, '0')}
                      </span>
-                     <h3 className="mt-1 text-lg font-medium text-white">{g.title}</h3>
-                     <p className="mono text-[11px] text-[#7A7F88]">{g.meta}</p>
-                   </figcaption>
-                 </figure>
+                     <span className="mt-1 block text-lg font-medium text-white">{g.title}</span>
+                     <span className="block text-[13px] text-[#B9BDC4]">{g.meta}</span>
+                     <span className="mt-2 block text-[13px] font-medium text-[#FF5A1F]">{photoCount(g.no)}</span>
+                   </span>
+                 </button>
                ))}
              </div>
            </div>

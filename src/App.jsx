@@ -23,7 +23,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const rm = useReducedMotion();
+  // { p: project, img: the photo that was clicked }
   const [active, setActive] = useState(null);
+  const open = (p, img) => p && setActive({ p, img });
 
   /* Lenis smooth scroll driving ScrollTrigger */
   useEffect(() => {
@@ -80,11 +82,11 @@ export default function App() {
         <Hero />
         <Ticker />
         <Stats />
-        <Triple />
-        <PinnedGallery />
+        <Triple onOpen={open} />
+        <PinnedGallery onOpen={open} />
         <Services />
-        <Featured onOpen={setActive} />
-        <ProjectIndex onOpen={setActive} />
+        <Featured onOpen={open} />
+        <ProjectIndex onOpen={open} />
         <Cities />
         <Clients />
         <DesignBuild />
@@ -96,7 +98,7 @@ export default function App() {
       <Footer />
       <div className="h-16 md:hidden" />
       <MobileBar />
-      <Lightbox p={active} onClose={() => setActive(null)} />
+      <Lightbox p={active?.p} start={active?.img} onClose={() => setActive(null)} />
     </div>
   );
 }

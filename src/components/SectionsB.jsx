@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -354,115 +354,141 @@ export function ProjectIndex({ onOpen }) {
   );
 }
 
-/* ============ Lightbox ============ */
-export function Lightbox({ p, onClose }) {
+/* ============ Lightbox: one project, every photo we have of it ============ */
+export function Lightbox({ p, start, onClose }) {
   const [shot, setShot] = useState(0);
+  const closeRef = useRef(null);
+  const swipe = useRef(null);
   const pics = p ? p.imgs || (p.img ? [p.img] : []) : [];
+  const many = pics.length > 1;
   const step = (d) => setShot((s) => (s + d + pics.length) % pics.length);
 
-  useEffect(() => setShot(0), [p]);
+  // open on the photo that was clicked
+  useEffect(() => setShot(Math.max(0, pics.indexOf(start))), [p, start]);
 
   useEffect(() => {
     if (!p) return;
+    const back = document.activeElement;
+    closeRef.current?.focus();
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
-      if (pics.length > 1 && e.key === 'ArrowRight') step(1);
-      if (pics.length > 1 && e.key === 'ArrowLeft') step(-1);
+      if (many && e.key === 'ArrowRight') step(1);
+      if (many && e.key === 'ArrowLeft') step(-1);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [p, onClose, pics.length]);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      back?.focus?.();
+    };
+  }, [p, onClose, many]);
 
   if (!p) return null;
+  const facts = [
+    ['Work', p.work],
+    ['Scale', p.scale],
+    p.client && ['Client', p.client],
+    ['Year', p.year || p.status],
+    ['Sector', p.type],
+  ].filter(Boolean);
+
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 md:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={p.name}
     >
       <div
-        className="relative max-h-[90svh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/15 bg-[#12141A]"
+        className="relative max-h-[94svh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-2xl bg-[#12141A]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={closeRef}
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-10 rounded-full bg-black/70 p-2 text-white transition-colors hover:bg-[#CC4410]"
+          className="absolute top-3 right-3 z-10 rounded-full bg-black/70 p-2.5 text-white transition-colors hover:bg-[#CC4410] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
         >
           <X size={18} />
         </button>
+
         {pics.length > 0 && (
-          <div className="relative">
+          <div
+            className="relative bg-[#0B0D0E]"
+            onPointerDown={(e) => (swipe.current = e.clientX)}
+            onPointerUp={(e) => {
+              const dx = e.clientX - (swipe.current ?? e.clientX);
+              if (many && Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+              swipe.current = null;
+            }}
+          >
             <img
+              key={pics[shot]}
               src={pics[shot] ?? pics[0]}
               alt={`${p.name}, ${p.location}, photo ${shot + 1} of ${pics.length}`}
-              className="h-64 w-full object-cover md:h-[26rem]"
+              className="lb-photo mx-auto h-[46svh] w-full select-none object-contain md:h-[60svh]"
+              draggable="false"
             />
-            {pics.length > 1 && (
+            {many && (
               <>
-                <button onClick={() => step(-1)} aria-label="Previous photo" className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#CC4410]">
+                <button onClick={() => step(-1)} aria-label="Previous photo" className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/60 p-3 text-white transition-colors hover:bg-[#CC4410] focus-visible:outline-2 focus-visible:outline-[#FF5A1F]">
                   <ChevronLeft size={20} />
                 </button>
-                <button onClick={() => step(1)} aria-label="Next photo" className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/60 p-2.5 text-white transition-colors hover:bg-[#CC4410]">
+                <button onClick={() => step(1)} aria-label="Next photo" className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/60 p-3 text-white transition-colors hover:bg-[#CC4410] focus-visible:outline-2 focus-visible:outline-[#FF5A1F]">
                   <ChevronRight size={20} />
                 </button>
-                <span className="mono absolute bottom-3 right-3 rounded bg-black/60 px-2 py-1 text-[10px] tracking-widest text-white">
-                  {shot + 1} / {pics.length}
+                <span className="absolute bottom-3 left-3 rounded bg-black/70 px-2.5 py-1 text-[13px] text-white tabular-nums">
+                  Photo {shot + 1} of {pics.length}
                 </span>
               </>
             )}
           </div>
         )}
-        <div className="p-6 md:p-8">
-          <div className="mono flex items-center justify-between text-[11px] tracking-[0.3em] text-[#FF5A1F] font-semibold">
-            <span>{p.no} · {p.status.toUpperCase()} · {p.type.toUpperCase()}</span>
-          </div>
-          <h3 className="mt-3 text-2xl font-medium text-[#F1EEE7] md:text-3xl">{p.name}</h3>
-          {p.headline && <p className="mt-2 text-[#C9CCD2]">{p.headline}</p>}
-          <p className="mono mt-1 text-sm text-[#7A7F88]">{p.location}</p>
 
-          <div className="mt-6 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
-            {[
-              ['Sector', p.type, 'text-[#FF5A1F]'],
-              ['Scale', p.scale, 'text-[#F1EEE7]'],
-              [p.year ? 'Year' : 'Status', p.year || p.status, 'text-[#F1EEE7]'],
-            ].map(([l, v, c]) => (
-              <div key={l}>
-                <p className="mono text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">{l}</p>
-                <p className={`mt-1 text-xl font-medium md:text-2xl ${c}`}>{v}</p>
-              </div>
+        {many && (
+          <div className="flex gap-2 overflow-x-auto px-6 pt-4 md:px-8">
+            {pics.map((src, i) => (
+              <button
+                key={src}
+                onClick={() => setShot(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-current={i === shot}
+                className={`h-16 w-24 shrink-0 overflow-hidden rounded-md transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F] ${
+                  i === shot ? 'opacity-100 ring-2 ring-[#FF5A1F]' : 'opacity-50 hover:opacity-90'
+                }`}
+              >
+                <img src={src} srcSet={srcSet(src)} sizes="96px" alt="" loading="lazy" className="h-full w-full object-cover" />
+              </button>
             ))}
           </div>
+        )}
 
-          <dl className="mono mt-6 grid grid-cols-2 gap-4 text-sm">
-            <div className="col-span-2">
-              <dt className="text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">Scope</dt>
-              <dd className="mt-1 text-[#F1EEE7]">{p.work}</dd>
-            </div>
-            {p.client && (
-              <div>
-                <dt className="text-[10px] tracking-[0.25em] text-[#7A7F88] uppercase">Client</dt>
-                <dd className="mt-1 text-[#F1EEE7]">{p.client}</dd>
-              </div>
-            )}
-          </dl>
-
-          {/* Technical Compliance Notes */}
-          <div className="mono mt-6 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-xs text-[#7A7F88]">
-            <span className="text-[#FF5A1F] font-semibold uppercase block mb-1">How we run our sites</span>
-            <p>• Our own site managers and supervisors run the work.</p>
-            <p>• Where the job involves RCC, materials are tested by third-party labs to IS code.</p>
+        <div className="grid gap-8 p-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:p-8">
+          <div>
+            <p className={`text-sm font-medium ${p.status === 'In Progress' ? 'text-[#FF5A1F]' : 'text-[#B9BDC4]'}`}>
+              {p.status === 'In Progress' ? 'Work in progress' : 'Completed'}
+            </p>
+            <h3 className="mt-2 text-2xl font-medium text-[#F1EEE7] md:text-4xl" style={{ letterSpacing: '-0.03em' }}>
+              {p.name}
+            </h3>
+            {p.headline && <p className="mt-3 text-base text-[#C9CCD2]">{p.headline}</p>}
+            <p className="mt-2 text-sm text-[#9A9FA8]">{p.location}</p>
+            <a
+              href="#contact"
+              onClick={onClose}
+              className="mt-8 inline-block rounded-lg bg-[#CC4410] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#B23A0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+            >
+              Ask about similar work
+            </a>
           </div>
-
-          <a
-            href="#contact"
-            onClick={onClose}
-            className="mt-8 inline-block rounded-lg bg-[#CC4410] px-6 py-3 text-sm font-medium text-white transition-all hover:bg-[#B23A0C]"
-          >
-            Enquire about similar work →
-          </a>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start rounded-xl bg-[#0B0D0E] p-5">
+            {facts.map(([l, v]) => (
+              <div key={l} className={l === 'Work' ? 'col-span-2' : ''}>
+                <dt className="text-[13px] text-[#9A9FA8]">{l}</dt>
+                <dd className="mt-1 text-[15px] text-[#F1EEE7]">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </div>

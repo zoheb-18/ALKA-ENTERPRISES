@@ -592,6 +592,9 @@ export function Footer() {
             <p className="mono mt-2 text-[11px] tracking-[0.25em] text-[#7A7F88] uppercase">
               Enterprises · Est. 1992 · Mumbai
             </p>
+            <p className="mt-3 text-[13px] text-[#9A9FA8]">
+              Engineers &amp; contractors, founded by {CONTACT.founder} in 1992. GSTIN {CONTACT.gstin}
+            </p>
           </div>
           <nav className="flex flex-wrap gap-6">
             {NAV.map(([l, h]) => (

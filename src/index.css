@@ -195,6 +195,10 @@ iframe {
   display: none !important;
 }
 
+/* project viewer: each photo eases in when it changes (reduced motion drops it below) */
+.lb-photo { animation: lb-in 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.985); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

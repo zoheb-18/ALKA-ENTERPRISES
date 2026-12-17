@@ -39,6 +39,9 @@ export const CONTACT = {
     'Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004',
   mapQuery: 'Dinath+Building,+P+B+Marg,+Grant+Road+East,+Mumbai+400004',
   hours: 'Open Mon–Sat 10 am – 7 pm, Sun 11 am – 4 pm',
+  // From the owner (2026-12-17): the GST registration board and the founder's name.
+  gstin: '27AMAPK4449B1ZD',
+  founder: 'Arif Khatri',
 };
 
 export const NAV = [
@@ -93,6 +96,8 @@ export const projects = [
   { no: '34', name: 'MRIDC Corporate Office', location: 'Hoechst House, Nariman Point, Mumbai', scale: 'Corporate office', work: FITOUT, status: 'In Progress', type: 'Commercial', img: null, client: 'MRIDC', year: '2019' },
   { no: '35', name: 'Hasni Villa', location: 'National Highway 11, Sikar, Rajasthan', scale: 'Private villa', work: 'Civil, structural, waterproofing, electrical, plumbing, furniture', status: 'Completed', type: 'Residential', img: IMG.hasniVillaNow, year: 'Started 2019', client: 'Mr. Mohammed Yusuf Imamuddin', headline: 'A private villa, built by Alka from foundation to finish', imgs: [IMG.hasniVillaNow, IMG.hasniVilla, IMG.hasniVillaSite] },
 ];
+
+export const projectByNo = (no) => projects.find((p) => p.no === no);
 
 // Marine Drive and Andheri first: premium Mumbai addresses with real photos.
 export const featured = ['33', '29', '26', '01', '02', '35'].map(
@@ -171,18 +176,18 @@ export const cities = [
 ];
 
 export const galleryShots = [
-  { img: IMG.kapurMahal, title: 'Kapur Mahal', meta: 'Marine Drive · waterproofing & restoration' },
-  { img: IMG.gangaVihar, title: 'Ganga Vihar', meta: 'Marine Drive · waterproofing & restoration' },
-  { img: IMG.itcNight, title: 'ITC Grand Chola', meta: 'Chennai · 2,50,000 sq.ft' },
-  { img: IMG.infiniti2, title: 'Infiniti Super Mall', meta: 'Andheri (W) · waterproofing' },
-  { img: IMG.palmCourt, title: 'Palm Court', meta: 'Malad (W) · G+14, plastering & waterproofing' },
-  { img: IMG.itcLobby, title: 'ITC Grand Chola, lobby', meta: 'Chennai · civil, MEP, furniture, FAS' },
-  { img: IMG.hasniVillaNow, title: 'Hasni Villa', meta: 'Sikar, Rajasthan · completed, built by Alka', pos: '50% 15%' },
-  { img: IMG.modPhoenix2, title: 'Mad Over Donuts', meta: 'Phoenix Marketcity, Bengaluru · turnkey' },
-  { img: IMG.itcCourtyard, title: 'ITC Grand Chola, courtyard', meta: 'Chennai · luxury hotel' },
-  { img: IMG.seawoods, title: 'Seawoods', meta: 'Borivali (W) · 6 wings, waterproofing' },
-  { img: IMG.modAmanora, title: 'Mad Over Donuts', meta: 'Amanora Town Centre, Pune · turnkey' },
-  { img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
+  { no: '33', img: IMG.kapurMahal, title: 'Kapur Mahal', meta: 'Marine Drive · waterproofing & restoration' },
+  { no: '29', img: IMG.gangaVihar, title: 'Ganga Vihar', meta: 'Marine Drive · waterproofing & restoration' },
+  { no: '26', img: IMG.itcNight, title: 'ITC Grand Chola', meta: 'Chennai · 2,50,000 sq.ft' },
+  { no: '01', img: IMG.infiniti2, title: 'Infiniti Super Mall', meta: 'Andheri (W) · waterproofing' },
+  { no: '02', img: IMG.palmCourt, title: 'Palm Court', meta: 'Malad (W) · G+14, plastering & waterproofing' },
+  { no: '26', img: IMG.itcLobby, title: 'ITC Grand Chola, lobby', meta: 'Chennai · civil, MEP, furniture, FAS' },
+  { no: '35', img: IMG.hasniVillaNow, title: 'Hasni Villa', meta: 'Sikar, Rajasthan · completed, built by Alka', pos: '50% 15%' },
+  { no: '19', img: IMG.modPhoenix2, title: 'Mad Over Donuts', meta: 'Phoenix Marketcity, Bengaluru · turnkey' },
+  { no: '26', img: IMG.itcCourtyard, title: 'ITC Grand Chola, courtyard', meta: 'Chennai · luxury hotel' },
+  { no: '04', img: IMG.seawoods, title: 'Seawoods', meta: 'Borivali (W) · 6 wings, waterproofing' },
+  { no: '17', img: IMG.modAmanora, title: 'Mad Over Donuts', meta: 'Amanora Town Centre, Pune · turnkey' },
+  { no: '27', img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
 ];
 
 // Questions people ask before hiring a contractor. Shown on the page and sent to Google as FAQPage schema
@@ -191,7 +196,7 @@ export const faq = [
   { q: 'What does Alka Enterprises do?',
     a: 'Alka Enterprises is a civil and structural contractor based at Grant Road, Mumbai. We do RCC and structural works, waterproofing, building restoration and renovation, plastering and painting, interior and exterior finishing, and turnkey fit-outs.' },
   { q: 'How long has Alka Enterprises been working?',
-    a: 'Since 1992. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
+    a: 'Since 1992, when Arif Khatri founded the firm. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
   { q: 'Which areas do you work in?',
     a: 'Mostly Mumbai, Thane and Navi Mumbai. We have also completed projects in Pune, Bengaluru, Chennai and Sikar in Rajasthan.' },
   { q: 'Do you waterproof and restore housing society buildings?',

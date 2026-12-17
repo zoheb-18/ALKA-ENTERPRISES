@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { IMG, featured, projects, services, servicePages } from '../data';
+import { IMG, featured, projects, services, servicePages, workUrl } from '../data';
 import { Label, Reveal, Tilt, Container, srcSet } from './ui';
 
 /* ============ Services ============ */
@@ -473,13 +473,23 @@ export function Lightbox({ p, start, onClose }) {
             </h3>
             {p.headline && <p className="mt-3 text-base text-[#C9CCD2]">{p.headline}</p>}
             <p className="mt-2 text-sm text-[#9A9FA8]">{p.location}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#contact"
               onClick={onClose}
-              className="mt-8 inline-block rounded-lg bg-[#CC4410] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#B23A0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+              className="inline-block rounded-lg bg-[#CC4410] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#B23A0C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
             >
               Ask about similar work
             </a>
+            {workUrl(p) && (
+              <a
+                href={workUrl(p)}
+                className="inline-block rounded-lg border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#FF5A1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+              >
+                Project page
+              </a>
+            )}
+            </div>
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start rounded-xl bg-[#0B0D0E] p-5">
             {facts.map(([l, v]) => (

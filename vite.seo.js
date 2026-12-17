@@ -3,7 +3,7 @@
 // empty <div id="root"> tells them nothing. This plugin writes a plain-HTML summary of the same facts
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
-import { CONTACT, projects, services, servicePages, cities, clients, faq } from './src/data.js';
+import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro } from './src/data.js';
 import { logoSvg as logoSvgFor } from './src/logo.js';
 
 const SITE = 'https://alkaenterprises.co.in';
@@ -127,18 +127,13 @@ const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes })
 // arrives so phones see the page before the ~180 KB of JS has run. React replaces #root on mount and
 // renders the identical navbar, so nothing jumps. Keep in step with Hero.jsx; the logo comes from src/logo.js.
 const logoSvg = logoSvgFor('h-8 w-auto');
-// Same idea for service pages: header, title and first paragraph, with the classes from src/ServicePage.jsx.
-// Plain divs (no h1) so the raw HTML keeps one h1, the one in the snapshot.
-const serviceShell = (page) => {
-  const svc = services.find((s) => s.title === page.service);
-  return `<div class="page-shell min-h-screen bg-[#0B0D0E] text-[#F1EEE7]" aria-hidden="true" data-nosnippet>
-<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6"><div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">${logoSvg}ALKA</div><span class="rounded-lg bg-[#CC4410] px-4 py-2 text-sm font-medium text-white">Get a quote</span></div>
-<div class="mx-auto max-w-6xl px-6 pb-24"><span class="mono inline-flex items-center gap-2 text-xs tracking-widest text-[#7A7F88] uppercase"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All services</span>
-<div class="mt-6 max-w-3xl text-4xl font-light leading-tight md:text-6xl" style="letter-spacing:-0.04em">${esc(page.h1)}</div>
-${svc ? `<div class="mt-6 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">${esc(svc.body)}</div>` : ''}
-<div class="mt-4 max-w-2xl leading-relaxed text-[#7A7F88]">${esc(page.intro)}</div>
-${page.summary ? `<div class="mt-4 max-w-2xl leading-relaxed text-[#7A7F88]">${esc(page.summary)}</div>` : ''}</div></div>`;
-};
+// Same idea for every other page: header, back link, title and first paragraphs, with the classes from
+// src/components/PageFrame.jsx and the pages. Plain divs (no h1) so the raw HTML keeps one h1, the one in the snapshot.
+const pageShell = ({ back, h1, paras }) => `<div class="page-shell min-h-screen bg-[#0B0D0E] text-[#F1EEE7]" aria-hidden="true" data-nosnippet>
+<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6"><div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">${logoSvg}ALKA</div><div class="flex items-center gap-5 text-sm"><span class="hidden text-[#B8BCC4] sm:inline">Projects</span><span class="hidden text-[#B8BCC4] sm:inline">About</span><span class="rounded-lg bg-[#CC4410] px-4 py-2 font-medium text-white">Get a quote</span></div></div>
+<div class="mx-auto max-w-6xl px-6 pb-24"><span class="inline-flex items-center gap-2 text-sm text-[#9A9FA8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> ${esc(back)}</span>
+<div class="mt-6 max-w-4xl text-4xl font-light leading-tight md:text-6xl" style="letter-spacing:-0.04em">${esc(h1)}</div>
+${paras.filter(Boolean).map((t, i) => `<div class="${i ? 'mt-4 max-w-2xl leading-relaxed text-[#9A9FA8]' : 'mt-5 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]'}">${esc(t)}</div>`).join('')}</div></div>`;
 const heroShell = () => `<div data-nosnippet class="hero-shell relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-hidden="true">
 <div class="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16"><div class="relative">
 <div class="liquid-glass flex items-center justify-between rounded-xl px-4 py-2">
@@ -156,6 +151,10 @@ const projectImg = (p) =>
 
 const projectLine = (p) =>
   `${p.name}, ${p.location}: ${p.work} (${p.scale}${p.client ? `, for ${p.client}` : ''}${p.year ? `, ${p.year}` : ''}; ${p.status.toLowerCase()})`;
+
+// A project list item that links to the project's page when it has one.
+const projectItem = (p) =>
+  `<li>${workUrl(p) ? `<a href="${workUrl(p)}">${esc(p.name)}</a>` : esc(p.name)}${esc(projectLine(p).slice(p.name.length))}${projectImg(p)}</li>`;
 
 const contactHtml = () => `
 <h2>Contact</h2>
@@ -179,7 +178,8 @@ function homeHtml() {
 ${services.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.body)} Examples: ${esc(s.refs.join('; '))}.</p>`).join('')}
 <ul>${serviceLinks()}</ul>
 <h2>Projects</h2>
-<ul>${projects.map((p) => `<li>${esc(projectLine(p))}${projectImg(p)}</li>`).join('')}</ul>
+<ul>${projects.map(projectItem).join('')}</ul>
+<p><a href="/work/">All projects with photos</a> · <a href="/about/">About Alka Enterprises</a></p>
 <h2>Where we work</h2>
 <ul>${cities.map((c) => `<li>${esc(c.name)}: ${esc(c.known)}</li>`).join('')}</ul>
 <h2>Clients</h2>
@@ -200,7 +200,7 @@ function serviceHtml(page) {
 ${svc ? `<p>${esc(svc.body)}</p>` : ''}
 ${page.summary ? `<p>${esc(page.summary)}</p>` : ''}
 <h2>Projects</h2>
-<ul>${pageProjects(page).map((p) => `<li>${esc(projectLine(p))}${projectImg(p)}</li>`).join('')}</ul>
+<ul>${pageProjects(page).map(projectItem).join('')}</ul>
 ${page.faq ? `<h2>Common questions</h2>${page.faq.map((i) => `<h3>${esc(faq[i].q)}</h3><p>${esc(faq[i].a)}</p>`).join('')}` : ''}
 <h2>Other services</h2>
 <ul>${serviceLinks(page.slug)}</ul>
@@ -242,6 +242,127 @@ const serviceSchema = (page) => {
   ]);
 };
 
+const servicesFor = (p) => servicePages.filter((s) => s.match.test(p.work));
+const picsOf = (p) => p.imgs || [p.img];
+
+function projectHtml(p) {
+  return `
+<p><a href="/">Alka Enterprises</a> / <a href="/work/">Projects</a></p>
+<h1>${esc(p.name)}</h1>
+${p.headline ? `<p>${esc(p.headline)}</p>` : ''}
+<p>${esc(projectSentence(p))}</p>
+<ul>
+<li>Status: ${p.status === 'In Progress' ? 'work in progress' : 'completed'}</li>
+<li>Work: ${esc(p.work)}</li>
+<li>Scale: ${esc(plain(p.scale))}</li>
+${p.client ? `<li>Client: ${esc(p.client)}</li>` : ''}
+${p.year ? `<li>Year: ${esc(p.year)}</li>` : ''}
+<li>Location: ${esc(p.location)}</li>
+</ul>
+${picsOf(p).map((src, i) => `<img src="${src}" alt="${esc(`${p.name}, ${p.location}, photo ${i + 1}`)}" loading="lazy" width="800" height="600">`).join('')}
+${servicesFor(p).length ? `<p>Related: ${servicesFor(p).map((s) => `<a href="/services/${s.slug}/">${esc(s.h1)}</a>`).join(', ')}</p>` : ''}
+<h2>More projects</h2>
+<ul>${projectPages.filter((x) => x !== p).map((x) => `<li><a href="${workUrl(x)}">${esc(x.name)}, ${esc(x.location)}</a></li>`).join('')}</ul>
+${contactHtml()}`;
+}
+
+function workHtml() {
+  return `
+<p><a href="/">Alka Enterprises</a> / Projects</p>
+<h1>Our projects since 1992</h1>
+<p>${esc(pageIntro.work)}</p>
+<ul>${projects.map(projectItem).join('')}</ul>
+<h2>Services</h2>
+<ul>${serviceLinks()}</ul>
+${contactHtml()}`;
+}
+
+function aboutHtml() {
+  return `
+<p><a href="/">Alka Enterprises</a> / About</p>
+<h1>Civil contractors at Grant Road since 1992</h1>
+<p>${esc(pageIntro.about)}</p>
+<h2>What we do</h2>
+${services.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>`).join('')}
+<ul>${serviceLinks()}</ul>
+<h2>Where we have worked</h2>
+<ul>${cities.map((c) => `<li>${esc(c.name)}: ${esc(c.known)}</li>`).join('')}</ul>
+<h2>Clients</h2>
+<p>${esc(clients.join(', '))}.</p>
+<h2>Company details</h2>
+<ul>
+<li>Founded: 1992, by ${esc(CONTACT.founder)}</li>
+<li>GSTIN: ${esc(CONTACT.gstin)}</li>
+</ul>
+<p><a href="/work/">See all projects</a></p>
+${contactHtml()}`;
+}
+
+const crumbs = (url, items) => ({
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+});
+const webPage = (url, name, extra = {}) => ({
+  '@type': 'WebPage', '@id': `${url}#webpage`, url, name, isPartOf: { '@id': `${SITE}/#website` },
+  breadcrumb: { '@id': `${url}#breadcrumb` }, inLanguage: 'en-IN', ...extra,
+});
+
+const projectSchema = (p) => {
+  const url = `${SITE}${workUrl(p)}`;
+  return graph([
+    BUSINESS,
+    WEBSITE,
+    webPage(url, p.name, {
+      description: p.headline || projectSentence(p),
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${p.img}` },
+      image: picsOf(p).map((src) => `${SITE}${src}`),
+      about: { '@id': BUSINESS_ID },
+    }),
+    crumbs(url, [['Alka Enterprises', `${SITE}/`], ['Projects', `${SITE}/work/`], [p.name, url]]),
+  ]);
+};
+
+const workSchema = () => {
+  const url = `${SITE}/work/`;
+  return graph([
+    BUSINESS,
+    WEBSITE,
+    webPage(url, 'Our projects since 1992', {
+      '@type': 'CollectionPage',
+      description: pageIntro.work,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: projectPages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${workUrl(p)}`, name: p.name })),
+      },
+    }),
+    crumbs(url, [['Alka Enterprises', `${SITE}/`], ['Projects', url]]),
+  ]);
+};
+
+const aboutSchema = () => {
+  const url = `${SITE}/about/`;
+  return graph([
+    BUSINESS,
+    WEBSITE,
+    webPage(url, 'About Alka Enterprises', { '@type': 'AboutPage', description: pageIntro.about, about: { '@id': BUSINESS_ID }, mainEntity: { '@id': BUSINESS_ID } }),
+    crumbs(url, [['Alka Enterprises', `${SITE}/`], ['About', url]]),
+  ]);
+};
+
+const allUrls = () => [
+  '/',
+  ...servicePages.map((s) => `/services/${s.slug}/`),
+  '/work/',
+  ...projectPages.map(workUrl),
+  '/about/',
+];
+const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allUrls().map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+
 function llmsTxt() {
   return `# Alka Enterprises
 
@@ -259,6 +380,9 @@ Other, unrelated businesses also use the name "Alka Enterprises" (steel and indu
 
 - [Home](${SITE}/): services, full project list, cities, FAQ and contact
 ${servicePages.map((s) => `- [${s.h1}](${SITE}/services/${s.slug}/): ${s.intro}${s.summary ? ` ${s.summary}` : ''}`).join('\n')}
+- [Projects](${SITE}/work/): ${pageIntro.work}
+${projectPages.map((p) => `- [${p.name}](${SITE}${workUrl(p)}): ${p.headline ? `${p.headline}. ` : ''}${projectSentence(p)}`).join('\n')}
+- [About](${SITE}/about/): ${pageIntro.about}
 
 ## Services
 
@@ -278,12 +402,22 @@ export default function seoSnapshot() {
   return {
     name: 'alka-seo-snapshot',
     transformIndexHtml(html) {
-      const slug = (html.match(/data-service="([^"]+)"/) || [])[1];
-      const page = slug && servicePages.find((s) => s.slug === slug);
-      const body = page ? serviceHtml(page) : homeHtml();
-      const schema = page ? ld(serviceSchema(page)) : `${ld(graph([BUSINESS, WEBSITE, { '@type': 'WebPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: 'Alka Enterprises', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': BUSINESS_ID }, inLanguage: 'en-IN' }]))}\n${ld(faqSchema())}`;
+      const attr = (name) => (html.match(new RegExp(`data-${name}="([^"]+)"`)) || [])[1];
+      const svc = servicePages.find((s) => s.slug === attr('service'));
+      const proj = projectPages.find((p) => slugOf(p) === attr('project'));
+      const kind = attr('page');
+      const homeSchema = `${ld(graph([BUSINESS, WEBSITE, { '@type': 'WebPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: 'Alka Enterprises', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': BUSINESS_ID }, inLanguage: 'en-IN' }]))}\n${ld(faqSchema())}`;
+      const [shell, body, schema] = svc
+        ? [pageShell({ back: 'All services', h1: svc.h1, paras: [services.find((s) => s.title === svc.service)?.body, svc.intro, svc.summary] }), serviceHtml(svc), ld(serviceSchema(svc))]
+        : proj
+          ? [pageShell({ back: 'All projects', h1: proj.name, paras: [proj.headline || projectSentence(proj)] }), projectHtml(proj), ld(projectSchema(proj))]
+          : kind === 'work'
+            ? [pageShell({ back: 'Home', h1: 'Our projects since 1992', paras: [pageIntro.work] }), workHtml(), ld(workSchema())]
+            : kind === 'about'
+              ? [pageShell({ back: 'Home', h1: 'Civil contractors at Grant Road since 1992', paras: [pageIntro.about] }), aboutHtml(), ld(aboutSchema())]
+              : [heroShell(), homeHtml(), homeSchema];
       return html
-        .replace('<div id="root"></div>', `<div id="root">${page ? serviceShell(page) : heroShell()}<div class="seo-snapshot">${body}</div></div>`)
+        .replace('<div id="root"></div>', `<div id="root">${shell}<div class="seo-snapshot">${body}</div></div>`)
         .replace(
           '</head>',
           // the snapshot is for crawlers without JavaScript; browsers hide it until React replaces it
@@ -292,6 +426,7 @@ export default function seoSnapshot() {
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt() });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() });
     },
   };
 }

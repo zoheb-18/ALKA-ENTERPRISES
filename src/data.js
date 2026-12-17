@@ -19,7 +19,6 @@ export const IMG = {
   palmCourt: pic('palm-court-1-c'),
   palmCourt2: pic('palm-court-2-c'),
   anand: pic('anand-chs-c'),
-  seawoods: pic('seawoods-p'),
   hasniVilla: pic('hasni-villa-1-c'),
   hasniVillaSite: pic('hasni-villa-2-c'),
   hasniVillaNow: pic('hasni-villa-now'),
@@ -56,13 +55,13 @@ export const waLink = (n = CONTACT.phonesRaw[0]) =>
     "Hello Alka Enterprises, I'd like to discuss a project."
   )}`;
 
-const FITOUT = 'Civil, electrical, plumbing, furniture, FAS';
+const FITOUT = 'Civil, electrical, plumbing, furniture, fire alarm';
 
 export const projects = [
   { no: '01', name: 'Infiniti Super Mall', location: 'Andheri Link Road, Andheri (W), Mumbai', scale: '2 basements, 6 cinemas, mall', work: 'Waterproofing', status: 'Completed', type: 'Commercial', img: IMG.infiniti, client: 'K. Raheja', year: '2003–04', headline: 'Waterproofing a cinema and shopping mall for K. Raheja', imgs: [IMG.infiniti, IMG.infiniti2] },
   { no: '02', name: 'Palm Court', location: 'Malad Link Road, Malad (W), Mumbai', scale: 'G+14 · 65,000 sq.ft', work: 'Plastering, waterproofing', status: 'Completed', type: 'Residential', img: IMG.palmCourt, client: 'K. Raheja', year: '2004–05', headline: 'Plastering and waterproofing a G+14 tower for K. Raheja', imgs: [IMG.palmCourt, IMG.palmCourt2] },
   { no: '03', name: 'Anand Co-op. Housing Society', location: 'Ambedkar Road, Mahim (E), Mumbai', scale: 'G+7 · 2 wings', work: 'Renovation, restoration', status: 'Completed', type: 'Restoration', img: IMG.anand, client: 'Forward Construction', year: '2003–05' },
-  { no: '04', name: 'Seawoods', location: 'Gorai Road, Borivali (W), Mumbai', scale: '7 storeys · 6 wings', work: 'Waterproofing', status: 'Completed', type: 'Residential', img: IMG.seawoods, client: 'Gorai Shiv Shambu CHS', year: '2003' },
+  { no: '04', name: 'Seawoods', location: 'Gorai Road, Borivali (W), Mumbai', scale: '7 storeys · 6 wings', work: 'Waterproofing', status: 'Completed', type: 'Residential', img: null, client: 'Gorai Shiv Shambu CHS', year: '2003' },
   { no: '05', name: 'Om Hill Crist', location: 'Ganesh Wadi, Parel Tank Road, Parel, Mumbai', scale: '16 storeys · 2 wings', work: 'Structural works', status: 'Completed', type: 'Residential', img: null },
   { no: '06', name: 'Mad Over Donuts, Oberoi Mall', location: 'Goregaon (E), Mumbai', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Commercial', img: null, client: 'Himesh Foods' },
   { no: '07', name: 'China House', location: 'Galleria, Hiranandani Business Park, Powai, Mumbai', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Hospitality', img: null },
@@ -94,10 +93,31 @@ export const projects = [
   { no: '32', name: 'Eby Castle', location: 'Mohammed Ali Road, Mumbai', scale: '7 storeys · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: null },
   { no: '33', name: 'Kapur Mahal', location: 'Netaji Subhash Road, Marine Drive, Mumbai', scale: 'G+5 · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: IMG.kapurMahal, year: '2019', headline: 'Waterproofing and restoration of a Marine Drive residence', imgs: [IMG.kapurMahal, IMG.kapurMahal2] },
   { no: '34', name: 'MRIDC Corporate Office', location: 'Hoechst House, Nariman Point, Mumbai', scale: 'Corporate office', work: FITOUT, status: 'In Progress', type: 'Commercial', img: null, client: 'MRIDC', year: '2019' },
-  { no: '35', name: 'Hasni Villa', location: 'National Highway 11, Sikar, Rajasthan', scale: 'Private villa', work: 'Civil, structural, waterproofing, electrical, plumbing, furniture', status: 'Completed', type: 'Residential', img: IMG.hasniVillaNow, year: 'Started 2019', client: 'Mr. Mohammed Yusuf Imamuddin', headline: 'A private villa, built by Alka from foundation to finish', imgs: [IMG.hasniVillaNow, IMG.hasniVilla, IMG.hasniVillaSite] },
+  { no: '35', name: 'Hasni Villa', location: 'National Highway 11, Sikar, Rajasthan', scale: 'Private villa', work: 'Civil, structural, waterproofing, electrical, plumbing, furniture', status: 'Completed', type: 'Residential', img: IMG.hasniVillaNow, year: 'Started 2019', client: 'Mr. Mohammed Yusuf Imamuddin', headline: 'A private villa, built by Alka from foundation to finish', short: 'Built from foundation to finish', imgs: [IMG.hasniVillaNow, IMG.hasniVilla, IMG.hasniVillaSite] },
 ];
 
 export const projectByNo = (no) => projects.find((p) => p.no === no);
+
+// Projects with photos get their own page at /work/<slug>/ (see scripts/pages.mjs).
+export const slugOf = (p) =>
+  p.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const projectPages = projects.filter((p) => p.img);
+export const workUrl = (p) => (p?.img ? `/work/${slugOf(p)}/` : null);
+
+// Opening lines of /work/ and /about/, shared with the crawler snapshot in vite.seo.js.
+export const pageIntro = {
+  work: `${projects.length} projects from our company brochure: housing societies, heritage buildings, towers, malls, restaurants and a luxury hotel, in Mumbai, Thane, Pune, Bengaluru, Chennai and Rajasthan.`,
+  about: `${CONTACT.founder} started Alka Enterprises in 1992. We work from the fourth floor of Dinath Building on P B Marg, Grant Road (E), and our brochure lists ${projects.length} projects, from Marine Drive housing societies to a luxury hotel in Chennai.`,
+};
+
+// Brochure scales use " · " as a separator; pages read better with commas.
+export const plain = (s = '') => s.replace(/ · /g, ', ');
+
+// One factual sentence built only from the project's data fields.
+export const projectSentence = (p) =>
+  `Alka Enterprises ${p.status === 'In Progress' ? 'is doing' : 'did'} the ${p.work.toLowerCase()} work at ${p.name}, ${p.location}${
+    p.client ? `, for ${p.client}` : ''
+  }${p.year ? ` (${p.year.replace(/^Started/, 'started')})` : ''}.`;
 
 // Marine Drive and Andheri first: premium Mumbai addresses with real photos.
 export const featured = ['33', '29', '26', '01', '02', '35'].map(
@@ -108,7 +128,7 @@ export const services = [
   {
     k: '01',
     title: 'Structural Works (RCC)',
-    body: 'Reinforced concrete framing, podium decks, and slab and column strengthening, built to IS code under our own supervisors with third-party testing.',
+    body: 'Reinforced concrete framing, podium decks, and slab and column strengthening.',
     refs: ['Kamla Mills, Lower Parel', 'Tasmeya Tower, Mumbra'],
     img: IMG.hasniVillaSite,
   },
@@ -185,7 +205,6 @@ export const galleryShots = [
   { no: '35', img: IMG.hasniVillaNow, title: 'Hasni Villa', meta: 'Sikar, Rajasthan · completed, built by Alka', pos: '50% 15%' },
   { no: '19', img: IMG.modPhoenix2, title: 'Mad Over Donuts', meta: 'Phoenix Marketcity, Bengaluru · turnkey' },
   { no: '26', img: IMG.itcCourtyard, title: 'ITC Grand Chola, courtyard', meta: 'Chennai · luxury hotel' },
-  { no: '04', img: IMG.seawoods, title: 'Seawoods', meta: 'Borivali (W) · 6 wings, waterproofing' },
   { no: '17', img: IMG.modAmanora, title: 'Mad Over Donuts', meta: 'Amanora Town Centre, Pune · turnkey' },
   { no: '27', img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
 ];
@@ -235,4 +254,9 @@ export const servicePages = [
     intro: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract: seven Mad Over Donuts outlets, the MRIDC office at Nariman Point and the ITC Grand Chola hotel.',
     summary: 'Our largest fit-out is ITC Hotel Grand Chola in Guindy, Chennai: civil, electrical, plumbing, furniture and fire alarm work across 2,50,000 sq.ft for ITC Hotels, completed in 2013. For Himesh Foods we fitted out seven Mad Over Donuts outlets in Mumbai, Thane, Navi Mumbai, Pune and Bengaluru, four of them in 2011.',
     faq: [8, 5, 2, 6] },
+  { slug: 'plastering-painting', service: 'Plastering & Painting', match: /plaster|paint/i,
+    h1: 'Plastering and painting contractor in Mumbai',
+    intro: 'Internal and external plaster on residential towers: plastering at a G+14 tower in Malad, and plastering and painting at two 15-storey towers in Mumbra.',
+    summary: 'Palm Court in Malad (W), G+14 and 65,000 sq.ft, was plastered and waterproofed for K. Raheja in 2004–05. At Malik Residency in Mumbra, two towers of 15 storeys each, we did the plastering and painting for United Construction.',
+    faq: [5, 2, 6] },
 ];

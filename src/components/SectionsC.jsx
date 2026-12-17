@@ -201,7 +201,7 @@ export function DesignBuild() {
                 Alka Enterprises is a civil contractor based at Grant Road, Mumbai.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#5A5F68]">
-                We use our own supervisors and our own skilled workers, and we build to IS code. On a high-rise RCC frame or an occupied heritage building, one team is responsible from foundation to finish.
+                We use our own supervisors and our own skilled workers. On a high-rise RCC frame or an occupied heritage building, one team is responsible from foundation to finish.
               </p>
             </Reveal>
 
@@ -212,8 +212,8 @@ export function DesignBuild() {
                   <span className="mt-1 block">In-house supervision and BOQ</span>
                 </div>
                 <div>
-                  <span className="block font-semibold text-[#0B0D0E] uppercase">QUALITY CONTROL</span>
-                  <span className="mt-1 block">Third-party lab testing</span>
+                  <span className="block font-semibold text-[#0B0D0E] uppercase">FOUNDED</span>
+                  <span className="mt-1 block">1992, by {CONTACT.founder}</span>
                 </div>
               </div>
             </Reveal>
@@ -597,7 +597,7 @@ export function Footer() {
             </p>
           </div>
           <nav className="flex flex-wrap gap-6">
-            {NAV.map(([l, h]) => (
+            {[...NAV, ['All projects', '/work/'], ['About us', '/about/']].map(([l, h]) => (
               <a
                 key={l}
                 href={h}
@@ -624,24 +624,4 @@ export function Footer() {
   );
 }
 
-/* ============ Sticky mobile CTA ============ */
-export function MobileBar() {
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex gap-1.5 border-t border-white/10 bg-[#0B0D0E]/95 p-1 backdrop-blur md:hidden">
-      <a
-        href={`tel:+${CONTACT.phonesRaw[0]}`}
-        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/20 py-3 text-sm text-white"
-      >
-        <Phone size={15} /> Call
-      </a>
-      <a
-        href={waLink()}
-        target="_blank"
-        rel="noreferrer"
-        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#CC4410] py-3 text-sm font-medium text-white"
-      >
-        <MessageCircle size={15} /> WhatsApp
-      </a>
-    </div>
-  );
-}
+export { default as MobileBar } from './MobileBar';

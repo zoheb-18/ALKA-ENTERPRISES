@@ -1,4 +1,5 @@
 import path from "path";
+import { readdirSync } from "fs";
 import { fileURLToPath } from "url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -13,14 +14,17 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), seoSnapshot()],
   build: {
     rollupOptions: {
-      // main page plus one page per core service (see src/ServicePage.jsx)
-      input: {
-        main: path.resolve(__dirname, "index.html"),
-        "waterproofing": path.resolve(__dirname, "services/waterproofing/index.html"),
-        "structural-repair": path.resolve(__dirname, "services/structural-repair/index.html"),
-        "building-restoration": path.resolve(__dirname, "services/building-restoration/index.html"),
-        "turnkey-fit-outs": path.resolve(__dirname, "services/turnkey-fit-outs/index.html"),
-      },
+      // home page plus every page folder that has an index.html (services/, work/ from scripts/pages.mjs, about/)
+      input: Object.fromEntries([
+        ["main", path.resolve(__dirname, "index.html")],
+        ...["services", "work"].flatMap((dir) =>
+          readdirSync(path.resolve(__dirname, dir), { withFileTypes: true })
+            .filter((d) => d.isDirectory())
+            .map((d) => [`${dir}-${d.name}`, path.resolve(__dirname, dir, d.name, "index.html")])
+        ),
+        ["work", path.resolve(__dirname, "work/index.html")],
+        ["about", path.resolve(__dirname, "about/index.html")],
+      ]),
       // separate vendor files so browsers cache them across site updates
       output: { manualChunks: { react: ["react", "react-dom"], motion: ["gsap", "motion", "lenis"] } },
     },

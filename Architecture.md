@@ -15,7 +15,7 @@
 
 ## Application Architecture
 
-This is a **single-page React application** built with Vite. It follows a component-driven architecture with a single entry point (`App.jsx`) that composes all sections sequentially. There is no client-side routing — all content is rendered on one page with anchor-based smooth scrolling for navigation.
+This is a **multi-page React site** built with Vite. The home page (`index.html` → `main.jsx` → `App.jsx`) composes all sections with anchor-based scrolling. Every other page (`services/<slug>/`, `work/<slug>/`, `work/`, `about/`) is its own HTML entry that loads `src/page.jsx`, which picks the page from the `<body>` data attributes. There is no client-side router.
 
 ### Key Architectural Decisions
 
@@ -32,7 +32,12 @@ This is a **single-page React application** built with Vite. It follows a compon
 alka-enterprises-website-mumbaividoe/
 ├── index.html                  # Entry HTML with meta tags, fonts, JSON-LD
 ├── package.json                # Dependencies and scripts
-├── vite.config.js              # Vite config: React, Tailwind, vendor chunks
+├── vite.config.js              # Vite config: React, Tailwind, vendor chunks, one input per page folder
+├── vite.seo.js                 # Build-time crawler snapshot, JSON-LD, first-paint shell, sitemap.xml, llms.txt
+├── scripts/pages.mjs           # Generates work/<slug>/, work/ and about/ index.html from data.js (runs before dev/build)
+├── services/<slug>/index.html  # One page per core service (hand-written meta)
+├── work/                       # Generated: project index and one page per project with a photo
+├── about/index.html            # Generated: about page
 ├── PRD.md                      # Product Requirements Document
 ├── Architecture.md             # This file
 ├── Rules.md                    # Coding standards and rules
@@ -42,13 +47,20 @@ alka-enterprises-website-mumbaividoe/
     ├── main.jsx                # React DOM entry point
     ├── App.jsx                 # Root component, scroll/animation setup, section composition
     ├── index.css               # Global styles, Tailwind theme, animations, utilities
-    ├── data.js                 # All business data: projects, services, contacts, images, NAV
+    ├── data.js                 # All business data: projects, services, contacts, images, NAV, page helpers
+    ├── page.jsx                # Entry for every page except home
+    ├── ServicePage.jsx         # /services/<slug>/
+    ├── ProjectPages.jsx        # /work/ index with filter, /work/<slug>/ project page, ProjectCard
+    ├── AboutPage.jsx           # /about/
     └── components/
         ├── Hero.jsx            # Hero section: video bg, blueprint overlay, navbar, CTAs
         ├── Cursor.jsx          # Custom cursor component (desktop only)
         ├── SectionsA.jsx       # Ticker, Stats, Triple, PinnedGallery
         ├── SectionsB.jsx       # Services, Featured, ProjectIndex, Lightbox
-        ├── SectionsC.jsx       # Cities, Clients, DesignBuild, Scope, Spotlight, Contact, Footer, MobileBar
+        ├── SectionsC.jsx       # Cities, Clients, DesignBuild, Scope, Spotlight, Contact, Footer
+        ├── PageFrame.jsx       # Shared header, contact block and footer for non-home pages
+        ├── MobileBar.jsx       # Sticky Call / WhatsApp bar on phones
+        ├── brand.jsx           # LogoMark and srcSet (kept free of the motion library)
         └── ui.jsx              # Shared UI primitives: FadeIn, Reveal, Counter, Magnetic, Tilt, MoltenMesh, Label, Container
 ```
 

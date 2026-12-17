@@ -3,14 +3,14 @@ import { projects, projectPages, servicePages, slugOf, workUrl, plain, projectSe
 import { srcSet } from './components/brand';
 import PageFrame from './components/PageFrame';
 
-const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]';
+const focus = 'active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
 const h1Class = 'mt-6 max-w-4xl text-4xl font-light leading-tight md:text-6xl';
 const h1Style = { letterSpacing: '-0.04em' };
 
 /* Photo card linking to the project's page. Used on service pages, the project index and "more projects". */
 export function ProjectCard({ p }) {
   return (
-    <a href={workUrl(p)} className={`group block overflow-hidden rounded-2xl border border-white/10 bg-[#12141A] transition-colors hover:border-[#FF5A1F]/60 ${focus}`}>
+    <a href={workUrl(p)} className={`group block overflow-hidden rounded-2xl border border-white/10 bg-site-2 transition-colors hover:border-ember/60 ${focus}`}>
       <img
         src={p.img}
         srcSet={srcSet(p.img)}
@@ -19,12 +19,12 @@ export function ProjectCard({ p }) {
         loading="lazy"
         width="800"
         height="600"
-        className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="h-56 w-full object-cover"
       />
       <span className="block p-5">
         <span className="block font-medium">{p.name}</span>
-        <span className="mt-1 block text-sm text-[#9A9FA8]">{p.location}</span>
-        <span className="mt-3 block text-sm text-[#FF5A1F]">{p.imgs?.length > 1 ? `${p.imgs.length} photos` : 'View project'}</span>
+        <span className="mt-1 block text-sm text-muted">{p.location}</span>
+        <span className="mt-3 block text-sm text-ember">{p.imgs?.length > 1 ? `${p.imgs.length} photos` : 'View project'}</span>
       </span>
     </a>
   );
@@ -52,7 +52,7 @@ export function ProjectPage({ slug }) {
   return (
     <PageFrame back={['/work/', 'All projects']} cta="Planning similar work?">
       <h1 className={h1Class} style={h1Style}>{p.name}</h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">{p.headline || projectSentence(p)}</p>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soft">{p.headline || projectSentence(p)}</p>
 
       <figure className="mt-10">
         <img
@@ -63,36 +63,36 @@ export function ProjectPage({ slug }) {
           width="1400"
           height="900"
           fetchPriority="high"
-          className="max-h-[78svh] w-full rounded-2xl bg-[#12141A] object-cover"
+          className="max-h-[78svh] w-full rounded-2xl bg-site-2 object-cover"
         />
       </figure>
 
       <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div>
           <h2 className="text-2xl font-medium">About the project</h2>
-          {p.headline && <p className="mt-4 max-w-xl leading-relaxed text-[#B8BCC4]">{projectSentence(p)}</p>}
+          {p.headline && <p className="mt-4 max-w-xl leading-relaxed text-soft">{projectSentence(p)}</p>}
           {p.type === 'Restoration' && (
-            <p className="mt-4 max-w-xl leading-relaxed text-[#B8BCC4]">
+            <p className="mt-4 max-w-xl leading-relaxed text-soft">
               On occupied buildings we phase the work, control dust and plan around the residents.
             </p>
           )}
           {services.length > 0 && (
-            <p className="mt-6 text-[#B8BCC4]">
+            <p className="mt-6 text-soft">
               Related {services.length > 1 ? 'services' : 'service'}:{' '}
               {services.map((s, i) => (
                 <span key={s.slug}>
                   {i > 0 && ', '}
-                  <a href={`/services/${s.slug}/`} className={`text-[#FF5A1F] underline-offset-4 hover:underline ${focus}`}>{s.h1}</a>
+                  <a href={`/services/${s.slug}/`} className={`text-ember underline-offset-4 hover:underline ${focus}`}>{s.h1}</a>
                 </span>
               ))}
             </p>
           )}
         </div>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start rounded-xl border border-white/10 bg-[#12141A] p-6">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 self-start rounded-xl border border-white/10 bg-site-2 p-6">
           {facts.map(([l, v]) => (
             <div key={l} className={l === 'Work' || l === 'Location' ? 'col-span-2' : ''}>
-              <dt className="text-sm text-[#9A9FA8]">{l}</dt>
-              <dd className="mt-1 text-[15px] text-[#F1EEE7]">{v}</dd>
+              <dt className="text-sm text-muted">{l}</dt>
+              <dd className="mt-1 text-[15px] text-concrete">{v}</dd>
             </div>
           ))}
         </dl>
@@ -112,7 +112,7 @@ export function ProjectPage({ slug }) {
                 loading="lazy"
                 width="800"
                 height="600"
-                className="aspect-[4/3] w-full rounded-2xl bg-[#12141A] object-cover"
+                className="aspect-[4/3] w-full rounded-2xl bg-site-2 object-cover"
               />
             ))}
           </div>
@@ -141,7 +141,7 @@ export function WorkIndex() {
   return (
     <PageFrame>
       <h1 className={h1Class} style={h1Style}>Our projects since 1992</h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]">
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soft">
         {pageIntro.work}
       </p>
 
@@ -155,7 +155,7 @@ export function WorkIndex() {
               onClick={() => setType(t)}
               aria-pressed={type === t}
               className={`rounded-full border px-4 py-2 text-sm transition-colors ${focus} ${
-                type === t ? 'border-[#FF5A1F] bg-[#FF5A1F] text-[#0B0D0E]' : 'border-white/15 text-[#B8BCC4] hover:border-[#FF5A1F]'
+                type === t ? 'border-ember bg-ember text-site' : 'border-white/15 text-soft hover:border-ember'
               }`}
             >
               {t} <span className="tabular-nums opacity-70">{n}</span>
@@ -178,11 +178,11 @@ export function WorkIndex() {
           {rows.map((p) => (
             <li key={p.no} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-4">
               <span className="font-medium sm:col-span-4">
-                {workUrl(p) ? <a href={workUrl(p)} className={`underline-offset-4 hover:text-[#FF5A1F] hover:underline ${focus}`}>{p.name}</a> : p.name}
+                {workUrl(p) ? <a href={workUrl(p)} className={`underline-offset-4 hover:text-ember hover:underline ${focus}`}>{p.name}</a> : p.name}
               </span>
-              <span className="text-sm text-[#9A9FA8] sm:col-span-3">{p.location}</span>
-              <span className="text-sm text-[#9A9FA8] sm:col-span-3">{p.work}</span>
-              <span className="text-sm text-[#9A9FA8] sm:col-span-2 sm:text-right">{p.status === 'In Progress' ? 'In progress' : p.year || 'Completed'}</span>
+              <span className="text-sm text-muted sm:col-span-3">{p.location}</span>
+              <span className="text-sm text-muted sm:col-span-3">{p.work}</span>
+              <span className="text-sm text-muted sm:col-span-2 sm:text-right">{p.status === 'In Progress' ? 'In progress' : p.year || 'Completed'}</span>
             </li>
           ))}
         </ul>

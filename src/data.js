@@ -115,7 +115,7 @@ export const plain = (s = '') => s.replace(/ · /g, ', ');
 
 // One factual sentence built only from the project's data fields.
 export const projectSentence = (p) =>
-  `Alka Enterprises ${p.status === 'In Progress' ? 'is doing' : 'did'} the ${p.work.toLowerCase()} work at ${p.name}, ${p.location}${
+  `Alka Enterprises ${p.status === 'In Progress' ? 'is doing' : 'did'} the ${p.work.toLowerCase().replace(/, ([^,]+)$/, ' and $1')} work at ${p.name}, ${p.location}${
     p.client ? `, for ${p.client}` : ''
   }${p.year ? ` (${p.year.replace(/^Started/, 'started')})` : ''}.`;
 

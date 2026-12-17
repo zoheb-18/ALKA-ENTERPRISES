@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { IMG, galleryShots, projectByNo, projects } from '../data';
@@ -171,6 +171,16 @@ export function PinnedGallery({ onOpen }) {
   const wrap = useRef(null);
   const track = useRef(null);
   const rm = useReducedMotion();
+  // Lazy photos arrive late on slow connections and show as dark cards mid-scroll.
+  // Start loading them once the page has loaded, so the hero video gets bandwidth first.
+  const [eager, setEager] = useState(false);
+  useEffect(() => {
+    let t;
+    const go = () => { t = setTimeout(() => setEager(true), 2000); };
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (rm) return;
@@ -232,7 +242,8 @@ export function PinnedGallery({ onOpen }) {
                      srcSet={srcSet(g.img)}
                      sizes="(min-width: 1024px) 26vw, (min-width: 640px) 52vw, 78vw"
                      alt={g.title}
-                     loading="lazy"
+                     loading={eager ? 'eager' : 'lazy'}
+                     decoding="async"
                      style={g.pos ? { objectPosition: g.pos } : undefined}
                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-105"
                    />

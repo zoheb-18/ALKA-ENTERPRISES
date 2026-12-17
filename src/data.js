@@ -3,9 +3,9 @@
 const pic = (name) => `/projects/${name}.webp`;
 
 export const IMG = {
-  heroVideo: '/videos/hero-desktop-v2.mp4',
+  heroVideo: '/videos/hero-desktop-v3.mp4',
   heroPoster: '/videos/hero-poster-desktop-v2.jpg',
-  heroVideoMobile: '/videos/hero-mobile-v2.mp4',
+  heroVideoMobile: '/videos/hero-mobile-v3.mp4',
   heroPosterMobile: '/videos/hero-poster-mobile-v2.jpg',
   gangaVihar: pic('ganga-vihar-1-c'),
   gangaVihar2: pic('ganga-vihar-2-c'),

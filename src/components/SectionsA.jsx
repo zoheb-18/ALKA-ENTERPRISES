@@ -189,14 +189,15 @@ export function PinnedGallery({ onOpen }) {
     if (!el || !w) return;
 
     const ctx = gsap.context(() => {
-      const dist = el.scrollWidth - window.innerWidth + 96;
+      // a function, so a resize or phone rotation re-measures (invalidateOnRefresh)
+      const dist = () => el.scrollWidth - window.innerWidth + 96;
       const tw = gsap.to(el, {
-        x: -dist,
+        x: () => -dist(),
         ease: 'none',
         scrollTrigger: {
           trigger: w,
           start: 'top top',
-          end: () => `+=${dist}`,
+          end: () => `+=${dist()}`,
           pin: true,
           scrub: 0.8,
           invalidateOnRefresh: true,

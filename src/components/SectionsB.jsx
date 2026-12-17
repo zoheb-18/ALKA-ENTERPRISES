@@ -395,6 +395,8 @@ export function Lightbox({ p, start, onClose }) {
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-3 md:p-6"
       onClick={onClose}
+      // Lenis smooth scroll would otherwise take the wheel and scroll the page behind
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label={p.name}

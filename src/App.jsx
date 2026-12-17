@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -70,9 +70,12 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', on);
   }, []);
 
-  /* lock scroll behind lightbox */
-  useEffect(() => {
-    document.body.style.overflow = active ? 'hidden' : '';
+  /* lock the page behind the lightbox: no scrolling (html, since html sets its own overflow)
+     and no keyboard focus (inert), so the dialog really is modal. Layout effect: inert must be
+     lifted before the lightbox's cleanup hands focus back to the photo that opened it. */
+  useLayoutEffect(() => {
+    document.documentElement.style.overflow = active ? 'hidden' : '';
+    for (const el of document.querySelectorAll('#root main, #root footer')) el.inert = !!active;
   }, [active]);
 
   return (

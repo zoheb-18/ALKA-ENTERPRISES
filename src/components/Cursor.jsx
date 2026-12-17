@@ -17,19 +17,21 @@ export default function Cursor() {
       cy = y,
       raf = 0;
 
+    // the loop runs only while the dot is catching up with the mouse, then stops
+    const loop = () => {
+      cx += (x - cx) * 0.18;
+      cy += (y - cy) * 0.18;
+      if (dot.current)
+        dot.current.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
     const move = (e) => {
       x = e.clientX;
       y = e.clientY;
       const t = e.target?.closest?.('[data-cursor]');
       const v = t?.dataset.cursor;
       setMode(v === 'view' ? 'view' : v === 'hover' ? 'hover' : 'default');
-    };
-    const loop = () => {
-      cx += (x - cx) * 0.18;
-      cy += (y - cy) * 0.18;
-      if (dot.current)
-        dot.current.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(loop);
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     window.addEventListener('mousemove', move);
     raf = requestAnimationFrame(loop);

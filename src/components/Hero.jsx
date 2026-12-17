@@ -368,7 +368,9 @@ export default function Hero() {
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
-          opacity: !showVideo && !showImgVideo && !animating ? 1 : 0,
+          // the poster stays underneath once the intro ends: if the video or its <img> fallback
+          // paints nothing (iOS Low Power Mode), visitors still see the photo, never a blank hero
+          opacity: animating ? 0 : 1,
           transition: 'opacity 1s ease-out',
         }}
       />
@@ -414,7 +416,8 @@ export default function Hero() {
           console.error('[hero] video error:', err && err.code, err && err.message);
           setVideoFailed(true);
         }}
-        onPlaying={() => setPlaying(true)}
+        // iOS can fire 'playing' before a frame is painted; reveal only once time advances
+        onTimeUpdate={(e) => e.currentTarget.currentTime > 0 && !playing && setPlaying(true)}
         onPause={() => setPlaying(false)}
         style={{
           opacity: showVideo ? 1 : 0,

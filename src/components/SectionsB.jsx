@@ -19,7 +19,7 @@ export function Services() {
             style={{ letterSpacing: '-0.04em' }}
           >
             Six kinds of work,<br />
-            <span className="font-semibold text-[#FF5A1F]">one contractor answerable for all of it.</span>
+            <span className="font-semibold text-[#FF5A1F]">one contractor for all of it.</span>
           </h2>
         </Reveal>
 

@@ -523,11 +523,11 @@ export default function Hero() {
             <FadeIn delay={100} duration={900}>
               <div className="mono mb-4 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/80 uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] sm:mb-5">
                 <span className="breathe inline-block h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
-                Design &amp; Civil Construction · Mumbai
+                Since 1992, Grant Road, Mumbai
               </div>
             </FadeIn>
             <AnimatedHeading
-              text={`Building Mumbai's\nskyline for ${new Date().getFullYear() - 1992} years.`}
+              text={`Civil and structural work\nin Mumbai for ${new Date().getFullYear() - 1992} years.`}
               className="mb-3 text-[22px] leading-[1.15] font-normal text-white sm:text-3xl sm:leading-[1.2] md:leading-none md:text-5xl lg:text-5xl xl:text-6xl"
               style={{ letterSpacing: '-0.04em' }}
             />

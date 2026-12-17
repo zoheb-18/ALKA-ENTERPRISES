@@ -115,21 +115,21 @@ export const services = [
   {
     k: '02',
     title: 'Waterproofing & Restoration',
-    body: 'Waterproofing for terraces, podiums, basements and façades, plus structural repair of ageing RCC. Most of our housing society and heritage work falls here.',
+    body: 'Waterproofing for terraces, podiums, basements and façades, plus structural repair of ageing RCC. Most of our housing society and heritage work is this kind.',
     refs: ['Kapur Mahal, Marine Drive', 'Ganga Vihar, Marine Drive', 'Infiniti Super Mall'],
     img: IMG.kapurMahal2,
   },
   {
     k: '03',
     title: 'Turnkey Fit-Outs',
-    body: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract and one schedule, with one team answerable for all of it.',
+    body: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract and one schedule, run by one team.',
     refs: ['Mad Over Donuts, 7 outlets', 'MRIDC office, Nariman Point'],
     img: IMG.modPhoenix2,
   },
   {
     k: '04',
     title: 'Plastering & Painting',
-    body: 'Internal and external plaster, texture and protective coating systems at high-rise scale, with full scaffold and safety management.',
+    body: 'Internal and external plaster, texture and protective coatings on high-rise buildings, with our own scaffolding and safety management.',
     refs: ['Palm Court, Malad', 'Malik Residency, Mumbra'],
     img: IMG.palmCourt2,
   },
@@ -143,7 +143,7 @@ export const services = [
   {
     k: '06',
     title: 'Interior & Exterior Finishing',
-    body: 'Joinery, stone, cladding, false ceilings and façade finishing to hotel-grade tolerances. This is the work visitors see and touch.',
+    body: 'Joinery, stone, cladding, false ceilings and façade finishing to hotel-grade tolerances, as at ITC Grand Chola.',
     refs: ['ITC Grand Chola, Chennai', 'Beaumonde, Prabhadevi'],
     img: IMG.itcLobby,
   },

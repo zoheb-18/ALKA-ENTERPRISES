@@ -29,7 +29,7 @@ export function Ticker() {
 
 /* ============ Trust / Stats strip (Light Section) ============ */
 const STATS = [
-  { n: 34, s: '', label: 'Years in operation', sub: 'Since 1992' },
+  { n: new Date().getFullYear() - 1992, s: '', label: 'Years in operation', sub: 'Since 1992' },
   { n: 29, s: '', label: 'Completed projects', sub: 'Across 7 cities' },
   { n: 6, s: '', label: 'Ongoing projects', sub: 'Incl. Marine Drive & Nariman Point' },
   { n: 250, s: 'K', label: 'Sq.ft largest build', sub: 'ITC Grand Chola' },
@@ -51,7 +51,7 @@ export function Stats() {
           <div className="lg:col-span-7">
             <Reveal delay={0.05}>
               <h2 className="text-4xl font-light tracking-tight text-[#0B0D0E] md:text-6xl lg:text-7xl leading-[1.08]" style={{ letterSpacing: '-0.04em' }}>
-                Thirty-four years<br />
+                {new Date().getFullYear() - 1992} years<br />
                 <span className="font-medium text-[#FF5A1F]">on Mumbai sites.</span>
               </h2>
             </Reveal>

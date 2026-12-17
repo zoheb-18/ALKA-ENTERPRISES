@@ -246,7 +246,7 @@ export function Scope() {
   const cards = [
     {
       t: 'Consultation and survey',
-      d: 'Site visit, structural condition survey and a written scope with indicative rates. Common first step for housing societies.',
+      d: 'Site visit, structural condition survey and a written scope with indicative rates. Most housing societies start here.',
       pts: ['Structural condition survey', 'Scope & method note', 'Indicative budget range'],
     },
     {
@@ -256,7 +256,7 @@ export function Scope() {
     },
     {
       t: 'Full turnkey fit-out',
-      d: 'Civil, electrical, plumbing, furniture and fire alarm work, run as one programme.',
+      d: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract, as at ITC Grand Chola.',
       pts: ['Single contract', 'Coordinated MEP + FAS', 'Handover with as-builts'],
     },
   ];
@@ -346,8 +346,8 @@ export function Spotlight() {
           {[
             ['Built-up area', '2,50,000', 'sq.ft'],
             ['Scope', 'Turnkey', 'civil + MEP'],
-            ['Started', '2013', ''],
-            ['Status', 'Completed', ''],
+            ['Completed', '2013', ''],
+            ['Client', 'ITC Hotels', ''],
           ].map(([l, v, s]) => (
             <Reveal key={l}>
               <div>

@@ -8,11 +8,189 @@ const PORTRAIT = typeof window !== 'undefined' && window.matchMedia('(max-aspect
 const HERO_VIDEO = PORTRAIT ? IMG.heroVideoMobile : IMG.heroVideo;
 const HERO_POSTER = PORTRAIT ? IMG.heroPosterMobile : IMG.heroPoster;
 
+/* Intro: a building elevation drawn in orange lines over a dark backdrop, then the whole layer
+   fades to reveal the hero photo and video. The headline and buttons do not wait for it. */
+function Blueprint({ animating }) {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      style={{
+        opacity: animating ? 1 : 0,
+        transition: animating ? 'none' : 'opacity 1s ease-out',
+      }}
+    >
+      <div className="absolute inset-0 bg-site" />
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden
+        style={{
+          transform: animating ? 'scale(1.08)' : 'scale(1)',
+          transition: 'transform 3s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+      >
+        <defs>
+          <style>{`
+            @keyframes revealSilhouette {
+              0% { clip-path: inset(50% 50% 50% 50%); opacity: 0; }
+              30% { opacity: 0.4; }
+              100% { clip-path: inset(0% 0% 0% 0%); opacity: 1; }
+            }
+            @keyframes revealStructure {
+              0% { opacity: 0; transform: translateY(20px); }
+              100% { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes revealFacade {
+              0% { opacity: 0; }
+              50% { opacity: 0; }
+              100% { opacity: 0.85; }
+            }
+            @keyframes revealDetails {
+              0% { opacity: 0; transform: scale(0.95); }
+              100% { opacity: 0.7; transform: scale(1); }
+            }
+            @keyframes revealGrid {
+              0% { stroke-dashoffset: 2000; opacity: 0; }
+              50% { opacity: 0.3; }
+              100% { stroke-dashoffset: 0; opacity: 0.5; }
+            }
+            
+            .layer-silhouette {
+              animation: revealSilhouette 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+            .layer-structure {
+              animation: revealStructure 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+              animation-delay: 0.5s;
+              opacity: 0;
+            }
+            .layer-facade {
+              animation: revealFacade 1.2s ease-out forwards;
+              animation-delay: 0.9s;
+              opacity: 0;
+            }
+            .layer-details {
+              animation: revealDetails 0.7s ease-out forwards;
+              animation-delay: 1.5s;
+              opacity: 0;
+            }
+            .layer-grid {
+              animation: revealGrid 1.5s ease-in-out forwards;
+              stroke-dasharray: 2000;
+              stroke-dashoffset: 2000;
+            }
+          `}</style>
+          
+          {/* Gradient for depth */}
+          <linearGradient id="buildingGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#FF5A1F" stopOpacity="0.5" />
+          </linearGradient>
+          
+          <linearGradient id="detailGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.4" />
+            <stop offset="50%" stopColor="#FF5A1F" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#FF5A1F" stopOpacity="0.4" />
+          </linearGradient>
+        </defs>
+
+        {/* Layer 1: Background Grid - Subtle Construction Reference */}
+        <g className="layer-grid" stroke="#FF5A1F" strokeWidth="0.5" fill="none" opacity="0.3">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <line key={`hgrid${i}`} x1="100" y1={150 + i * 60} x2="1340" y2={150 + i * 60} />
+          ))}
+          {Array.from({ length: 18 }).map((_, i) => (
+            <line key={`vgrid${i}`} x1={180 + i * 70} y1="100" x2={180 + i * 70} y2="850" />
+          ))}
+        </g>
+
+        {/* Layer 2: Primary Building Silhouette */}
+        <g className="layer-silhouette">
+          {/* Main tower mass */}
+          <rect x="520" y="180" width="400" height="620" 
+            stroke="url(#buildingGradient)" strokeWidth="2.5" fill="none" />
+          {/* Roof structure */}
+          <rect x="560" y="120" width="320" height="60" 
+            stroke="url(#buildingGradient)" strokeWidth="2" fill="none" />
+          {/* Side wings silhouettes */}
+          <rect x="300" y="380" width="220" height="420" 
+            stroke="url(#buildingGradient)" strokeWidth="2" fill="none" />
+          <rect x="920" y="330" width="230" height="470" 
+            stroke="url(#buildingGradient)" strokeWidth="2" fill="none" />
+        </g>
+
+        {/* Layer 3: Structural Grid - Floor Plates */}
+        <g className="layer-structure" stroke="#FF5A1F" strokeWidth="1.2" fill="none">
+          {/* Main tower floors */}
+          {Array.from({ length: 11 }).map((_, i) => (
+            <line key={`floor${i}`} x1="520" y1={230 + i * 52} x2="920" y2={230 + i * 52} />
+          ))}
+          {/* Left wing floors */}
+          {Array.from({ length: 7 }).map((_, i) => (
+            <line key={`lfloor${i}`} x1="300" y1={430 + i * 52} x2="520" y2={430 + i * 52} />
+          ))}
+          {/* Right wing floors */}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <line key={`rfloor${i}`} x1="920" y1={382 + i * 52} x2="1150" y2={382 + i * 52} />
+          ))}
+        </g>
+
+        {/* Layer 4: Façade Details - Vertical Elements */}
+        <g className="layer-facade" stroke="#FF5A1F" strokeWidth="1" fill="none">
+          {/* Main tower columns */}
+          {Array.from({ length: 5 }).map((_, i) => (
+            <line key={`col${i}`} x1={586 + i * 67} y1="180" x2={586 + i * 67} y2="800" />
+          ))}
+          {/* Window mullions - left wing */}
+          {Array.from({ length: 3 }).map((_, i) => (
+            <line key={`lmul${i}`} x1={350 + i * 70} y1="380" x2={350 + i * 70} y2="800" 
+              strokeOpacity="0.6" />
+          ))}
+          {/* Window mullions - right wing */}
+          {Array.from({ length: 3 }).map((_, i) => (
+            <line key={`rmul${i}`} x1={980 + i * 70} y1="330" x2={980 + i * 70} y2="800" 
+              strokeOpacity="0.6" />
+          ))}
+        </g>
+
+        {/* Layer 5: Technical Details & Annotations */}
+        <g className="layer-details" stroke="#FF5A1F" fill="none">
+          {/* Ground line */}
+          <line x1="120" y1="800" x2="1340" y2="800" strokeWidth="2.5" />
+          {/* Dimension reference line */}
+          <line x1="180" y1="840" x2="1280" y2="840" strokeWidth="1" strokeDasharray="8 6" opacity="0.6" />
+          {/* Dimension markers */}
+          <line x1="180" y1="826" x2="180" y2="854" strokeWidth="1.5" />
+          <line x1="1280" y1="826" x2="1280" y2="854" strokeWidth="1.5" />
+          
+          {/* Section markers */}
+          {Array.from({ length: 5 }).map((_, i) => (
+            <g key={`section${i}`}>
+              <line x1={450 + i * 140} y1="850" x2={450 + i * 140} y2="875" strokeWidth="1" />
+              <circle cx={450 + i * 140} cy="862" r="3" fill="#FF5A1F" opacity="0.8" />
+            </g>
+          ))}
+          
+          {/* Roof detail circle */}
+          <circle cx="720" cy="90" r="20" strokeWidth="1.5" opacity="0.7" />
+          <line x1="720" y1="70" x2="720" y2="110" strokeWidth="1" opacity="0.7" />
+          <line x1="700" y1="90" x2="740" y2="90" strokeWidth="1" opacity="0.7" />
+          
+          {/* Elevation markers */}
+          <text x="450" y="825" fontSize="11" fill="#FF5A1F" fontFamily="monospace" opacity="0.8">A</text>
+          <text x="1020" y="825" fontSize="11" fill="#FF5A1F" fontFamily="monospace" opacity="0.8">B</text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export default function Hero() {
   const rm = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const gridRef = useRef(null);
+  const [intro, setIntro] = useState(true);
   const secRef = useRef(null);
   const menuRef = useRef(null);
   const videoRef = useRef(null);
@@ -157,6 +335,12 @@ export default function Hero() {
     };
   }, [rm]);
 
+  // the line drawing finishes at 2.2 s; then the layer fades out (skipped with "Reduce motion")
+  useEffect(() => {
+    const t = setTimeout(() => setIntro(false), rm ? 0 : 2400);
+    return () => clearTimeout(t);
+  }, [rm]);
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', on, { passive: true });
@@ -256,6 +440,7 @@ export default function Hero() {
         className="blueprint-grid pointer-events-none absolute inset-0 opacity-40"
         aria-hidden
       />
+      {!rm && <Blueprint animating={intro} />}
 
       {/* content column */}
       <div className="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16">

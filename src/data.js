@@ -129,7 +129,7 @@ export const services = [
   {
     k: '04',
     title: 'Plastering & Painting',
-    body: 'Internal and external plaster, texture and protective coatings on high-rise buildings, with our own scaffolding and safety management.',
+    body: 'Internal and external plaster, texture and protective coatings on high-rise buildings.',
     refs: ['Palm Court, Malad', 'Malik Residency, Mumbra'],
     img: IMG.palmCourt2,
   },

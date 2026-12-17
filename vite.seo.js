@@ -22,7 +22,7 @@ const BUSINESS = {
     "+919892414604",
     "+919967737443"
   ],
-  "email": "alkaenterprisesint@yahoo.com",
+  "email": "hello@alkaenterprises.co.in",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E)",
@@ -104,7 +104,7 @@ const BUSINESS = {
     "@type": "ContactPoint",
     "contactType": "customer service",
     "telephone": ["+919892414604", "+919967737443"],
-    "email": "alkaenterprisesint@yahoo.com",
+    "email": "hello@alkaenterprises.co.in",
     "areaServed": "IN"
   }
 },

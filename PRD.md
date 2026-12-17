@@ -11,7 +11,7 @@ A premium, single-page marketing website for **Alka Enterprises**, a full-servic
 - **Founded**: 1994 (32+ years of operation)
 - **Location**: 256, Dinath Bldg, 4th Floor, Room No. 401, P B Marg, Grant Road (E), Mumbai 400004
 - **Contact**: +91 98924 14604, +91 99677 37443
-- **Email**: alkaenterprisesint@yahoo.com
+- **Email**: hello@alkaenterprises.co.in
 - **Service Areas**: Mumbai, Thane, Pune, Bangalore, Chennai
 
 ## Target Users

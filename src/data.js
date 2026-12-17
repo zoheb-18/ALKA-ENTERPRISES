@@ -34,7 +34,7 @@ export const IMG = {
 export const CONTACT = {
   phones: ['+91 98924 14604', '+91 99677 37443'],
   phonesRaw: ['919892414604', '919967737443'],
-  email: 'alkaenterprisesint@yahoo.com',
+  email: 'hello@alkaenterprises.co.in',
   address:
     'Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004',
   mapQuery: 'Dinath+Building,+P+B+Marg,+Grant+Road+East,+Mumbai+400004',

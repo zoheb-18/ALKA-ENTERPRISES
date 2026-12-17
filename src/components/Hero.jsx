@@ -368,7 +368,8 @@ export default function Hero() {
         src={HERO_POSTER}
         fetchPriority="high"
         alt="Aerial night view of a city skyline"
-        className="absolute inset-0 h-full w-full object-cover"
+        // autoplay blocked (iOS Low Power Mode): a slow drift gives the still photo some motion
+        className={`absolute inset-0 h-full w-full object-cover ${imgFallback || videoFailed ? 'hero-drift' : ''}`}
         // always visible underneath: if the video or its <img> fallback paints nothing
         // (iOS Low Power Mode), visitors still see the photo, never a blank hero
       />

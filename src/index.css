@@ -200,6 +200,14 @@ iframe {
   display: none !important;
 }
 
+/* hero photo when the video cannot autoplay: slow zoom and drift, transform only */
+.hero-drift { animation: hero-drift 18s ease-in-out infinite alternate; }
+@keyframes hero-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.14) translate(-2%, -1.5%); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-drift { animation: none; } }
+
 /* project viewer: each photo eases in when it changes (reduced motion drops it below) */
 .lb-photo { animation: lb-in 280ms cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes lb-in { from { opacity: 0; transform: scale(0.985); } }

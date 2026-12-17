@@ -1,10 +1,13 @@
 import { LOGO_BLUE, LOGO_PATHS, LOGO_RED, LOGO_VIEWBOX } from '../logo';
 
-/* Brand mark: the three-tower logo from the company visiting card (paths live in src/logo.js) */
-export function LogoMark({ className = '' }) {
+/* Brand mark: the three chevron-banded towers from the company card (paths live in src/logo.js).
+   `gap` is the colour behind the logo; the zig-zag bands are cut in that colour. */
+export function LogoMark({ className = '', gap = '#0B0D0E' }) {
   return (
     <svg viewBox={LOGO_VIEWBOX} className={className} aria-hidden="true" focusable="false">
-      <path d={LOGO_PATHS.stripes} stroke={LOGO_BLUE.screen} strokeWidth="3" fill="none" />
+      <path d={LOGO_PATHS.side} fill={LOGO_BLUE.card} />
+      <path d={LOGO_PATHS.towers} fill={LOGO_BLUE.screen} />
+      <path d={LOGO_PATHS.gaps} stroke={gap} strokeWidth="1.5" fill="none" strokeLinejoin="round" />
       <path d={LOGO_PATHS.base} fill={LOGO_RED} />
     </svg>
   );

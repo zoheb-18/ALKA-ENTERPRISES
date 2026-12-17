@@ -33,7 +33,7 @@ export function FadeIn({
   }, [delay]);
   return (
     <div
-      className={`transition-all ease-out ${className}`}
+      className={`transition-[opacity,transform] ease-out ${className}`}
       style={{
         opacity: on ? 1 : 0,
         transform: on ? 'translateY(0)' : `translateY(${y}px)`,
@@ -53,8 +53,8 @@ export function AnimatedHeading({
   text,
   className = '',
   style,
-  charDelay = 30,
-  initialDelay = 200,
+  charDelay = 12,
+  initialDelay = 150,
   as: Tag = 'h1',
 }) {
   const [on, setOn] = useState(false);
@@ -79,11 +79,11 @@ export function AnimatedHeading({
                   return (
                     <span
                       key={ci}
-                      className="inline-block transition-all ease-out"
+                      className="inline-block transition-[opacity,transform] ease-out"
                       style={{
                         opacity: on ? 1 : 0,
                         transform: on ? 'translateX(0)' : 'translateX(-18px)',
-                        transitionDuration: '500ms',
+                        transitionDuration: '350ms',
                         transitionDelay: `${ci * charDelay}ms`,
                       }}
                     >

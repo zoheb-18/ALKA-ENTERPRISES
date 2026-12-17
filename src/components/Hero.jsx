@@ -222,7 +222,7 @@ export default function Hero() {
   /* fade out the intro blueprint, revealing the video */
   useEffect(() => {
     // always clear the intro, also when "Reduce motion" is on (rm); otherwise the video stays hidden
-    const timer = setTimeout(() => setAnimating(false), rm ? 0 : 2200);
+    const timer = setTimeout(() => setAnimating(false), rm ? 0 : 700);
     return () => clearTimeout(timer);
   }, [rm]);
 
@@ -364,6 +364,7 @@ export default function Hero() {
       {/* raw video background — video stays mounted, only visibility changes */}
       <img
         src={HERO_POSTER}
+        fetchPriority="high"
         alt="Aerial night view of a city skyline"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
@@ -520,7 +521,7 @@ export default function Hero() {
         {/* hero content */}
         <div className="flex flex-1 flex-col justify-end pb-14 md:pb-12 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-16">
           <div className="lg:col-span-7 xl:col-span-8">
-            <FadeIn delay={100} duration={900}>
+            <FadeIn delay={100} duration={700}>
               <div className="mono mb-4 inline-flex items-center gap-2 text-[11px] tracking-[0.3em] text-white/80 uppercase [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] sm:mb-5">
                 <span className="breathe inline-block h-1.5 w-1.5 rounded-full bg-[#FF5A1F]" />
                 Since 1992, Grant Road, Mumbai
@@ -531,13 +532,13 @@ export default function Hero() {
               className="mb-3 text-[22px] leading-[1.15] font-normal text-white sm:text-3xl sm:leading-[1.2] md:leading-none md:text-5xl lg:text-5xl xl:text-6xl"
               style={{ letterSpacing: '-0.04em' }}
             />
-            <FadeIn delay={800} duration={1000}>
+            <FadeIn delay={300} duration={700}>
               <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-200 [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] md:text-lg">
                 We design, build and restore buildings in Mumbai, Thane, Pune,
                 Bengaluru and Chennai.
               </p>
             </FadeIn>
-            <FadeIn delay={1200} duration={1000}>
+            <FadeIn delay={450} duration={700}>
               <div className="flex flex-wrap gap-2.5 md:gap-4">
                 <div className="relative">
                   <span className="breathe absolute -inset-3 -z-10 rounded-2xl bg-[#FF5A1F] opacity-40 blur-2xl" />
@@ -567,7 +568,7 @@ export default function Hero() {
           </div>
 
           <div className="mt-6 flex items-end justify-start md:mt-10 lg:col-span-5 lg:mt-0 lg:justify-end xl:col-span-4">
-            <FadeIn delay={1400} duration={1000}>
+            <FadeIn delay={550} duration={700}>
               <div className="liquid-glass rounded-xl border border-white/20 px-6 py-3">
                 <p className="whitespace-nowrap text-lg font-light text-white md:text-xl lg:text-2xl">
                   Civil · Structural · Restoration

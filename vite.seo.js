@@ -98,7 +98,7 @@ const BUSINESS = {
   "slogan": "Engineers & Contractors",
   "url": "https://alkaenterprises.co.in/",
   "logo": "https://alkaenterprises.co.in/favicon.png",
-  "image": "https://alkaenterprises.co.in/og-image.jpg",
+  "image": "https://alkaenterprises.co.in/og-image-v2.jpg",
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle, Check, X } from 'lucide-react';
 import { CONTACT, IMG, cities, clients, testimonials, waLink, NAV, faq } from '../data';
-import { Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, LogoMark } from './ui';
+import { Label, Magnetic, MoltenMesh, Reveal, CornerCrosshairs, Container, srcSet, Logo } from './ui';
 import BackToTop from './BackToTop';
 
 /* ============ Cities ============ */
@@ -585,12 +585,9 @@ export function Footer() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="flex items-center gap-3 text-3xl font-semibold tracking-tight text-[#F1EEE7]">
-              <LogoMark className="h-10 w-auto" />
-              ALKA
-            </p>
-            <p className="mono mt-2 text-[11px] tracking-[0.25em] text-[#7A7F88] uppercase">
-              Enterprises · Est. 1992 · Mumbai
+            <Logo className="h-11 w-auto" />
+            <p className="mono mt-3 text-[11px] tracking-[0.25em] text-[#7A7F88] uppercase">
+              Est. 1992 · Mumbai
             </p>
             <p className="mt-3 text-[13px] text-[#9A9FA8]">
               Engineers &amp; contractors, founded by {CONTACT.founder} in 1992. GSTIN {CONTACT.gstin}

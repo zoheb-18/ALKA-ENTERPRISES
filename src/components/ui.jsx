@@ -46,7 +46,7 @@ export function FadeIn({
 }
 
 // Logo and photo srcset live in brand.jsx so pages without animation skip the motion library.
-export { LogoMark, srcSet } from './brand';
+export { Logo, LogoMark, srcSet } from './brand';
 
 /* ---------------- AnimatedHeading (char stagger) ---------------- */
 export function AnimatedHeading({

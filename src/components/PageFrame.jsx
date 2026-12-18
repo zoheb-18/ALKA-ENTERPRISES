@@ -1,6 +1,6 @@
 import { ArrowLeft, MapPin, Phone, Clock } from 'lucide-react';
 import { CONTACT, servicePages, waLink } from '../data';
-import { LogoMark } from './brand';
+import { Logo } from './brand';
 import MobileBar from './MobileBar';
 
 const link = 'transition-colors hover:text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
@@ -11,9 +11,8 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
   return (
     <div className="min-h-screen bg-site text-concrete">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="/" className={`flex items-center gap-2.5 text-2xl font-semibold tracking-tight ${link}`} aria-label="Alka Enterprises home">
-          <LogoMark className="h-8 w-auto" />
-          ALKA
+        <a href="/" className={`flex items-center ${link}`} aria-label="Alka Enterprises home">
+          <Logo className="h-8 w-auto sm:h-10" />
         </a>
         <nav className="flex items-center gap-5 text-sm" aria-label="Main">
           <a href="/work/" className={`hidden text-soft sm:inline ${link}`}>Projects</a>
@@ -54,7 +53,7 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
       <footer className="border-t border-white/10 pt-10 pb-24 text-sm text-muted md:pb-10">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-3">
           <div>
-            <p className="flex items-center gap-2.5 text-xl font-semibold text-concrete"><LogoMark className="h-7 w-auto" />ALKA</p>
+            <Logo className="h-9 w-auto" />
             <p className="mt-3 text-[13px]">Engineers &amp; contractors, founded by {CONTACT.founder} in 1992. GSTIN {CONTACT.gstin}</p>
           </div>
           <nav aria-label="Services">

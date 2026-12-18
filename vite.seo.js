@@ -4,7 +4,6 @@
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
 import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro } from './src/data.js';
-import { logoSvg as logoSvgFor } from './src/logo.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -126,18 +125,18 @@ const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes })
 // Static copy of the hero navbar (same classes as src/components/Hero.jsx), painted as soon as the CSS
 // arrives so phones see the page before the ~180 KB of JS has run. React replaces #root on mount and
 // renders the identical navbar, so nothing jumps. Keep in step with Hero.jsx; the logo comes from src/logo.js.
-const logoSvg = logoSvgFor('h-8 w-auto');
+const logoImg = '<img src="/logo.webp" alt="Alka Enterprises" width="800" height="168" class="h-8 w-auto sm:h-10">';
 // Same idea for every other page: header, back link, title and first paragraphs, with the classes from
 // src/components/PageFrame.jsx and the pages. Plain divs (no h1) so the raw HTML keeps one h1, the one in the snapshot.
 const pageShell = ({ back, h1, paras }) => `<div class="page-shell min-h-screen bg-[#0B0D0E] text-[#F1EEE7]" aria-hidden="true" data-nosnippet>
-<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6"><div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">${logoSvg}ALKA</div><div class="flex items-center gap-5 text-sm"><span class="hidden text-[#B8BCC4] sm:inline">Projects</span><span class="hidden text-[#B8BCC4] sm:inline">About</span><span class="rounded-lg bg-[#CC4410] px-4 py-2 font-medium text-white">Get a quote</span></div></div>
+<div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6"><div class="flex items-center">${logoImg}</div><div class="flex items-center gap-5 text-sm"><span class="hidden text-[#B8BCC4] sm:inline">Projects</span><span class="hidden text-[#B8BCC4] sm:inline">About</span><span class="rounded-lg bg-[#CC4410] px-4 py-2 font-medium text-white">Get a quote</span></div></div>
 <div class="mx-auto max-w-6xl px-6 pb-24"><span class="inline-flex items-center gap-2 text-sm text-[#9A9FA8]"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> ${esc(back)}</span>
 <div class="mt-6 max-w-4xl text-4xl font-light leading-tight md:text-6xl" style="letter-spacing:-0.04em">${esc(h1)}</div>
 ${paras.filter(Boolean).map((t, i) => `<div class="${i ? 'mt-4 max-w-2xl leading-relaxed text-[#9A9FA8]' : 'mt-5 max-w-2xl text-lg leading-relaxed text-[#B8BCC4]'}">${esc(t)}</div>`).join('')}</div></div>`;
 const heroShell = () => `<div data-nosnippet class="hero-shell relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-hidden="true">
 <div class="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16"><div class="relative">
 <div class="liquid-glass flex items-center justify-between rounded-xl px-4 py-2">
-<div class="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-white">${logoSvg}ALKA<span class="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">EST. 1992</span></div>
+<div class="flex items-center">${logoImg}<span class="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">EST. 1992</span></div>
 <div class="hidden gap-8 md:flex">${['Projects', 'Services', 'About', 'Contact'].map((l) => `<span class="text-sm text-white/90">${l}</span>`).join('')}</div>
 <div class="flex items-center gap-2"><span class="hidden rounded-lg bg-white px-6 py-2 text-sm font-medium text-black sm:block">Get a Quote</span><span class="rounded-lg p-2 text-white md:hidden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span></div>
 </div></div></div></div>`;

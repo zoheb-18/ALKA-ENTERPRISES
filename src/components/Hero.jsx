@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { IMG, waLink, CONTACT, NAV } from '../data';
-import { AnimatedHeading, FadeIn, LogoMark, Magnetic, useReducedMotion } from './ui';
+import { AnimatedHeading, FadeIn, Logo, Magnetic, useReducedMotion } from './ui';
 
 // Tall screens (phones) get a portrait cut of the footage, so it is not a stretched slice of the wide one.
 const PORTRAIT = typeof window !== 'undefined' && window.matchMedia('(max-aspect-ratio: 1/1)').matches;
@@ -454,12 +454,11 @@ export default function Hero() {
           >
             <a
               href="#top"
-              className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-white"
+              className="flex items-center gap-2.5"
               data-cursor="hover"
               aria-label="Alka Enterprises, back to top"
             >
-              <LogoMark className="h-8 w-auto" />
-              ALKA
+              <Logo className="h-8 w-auto sm:h-10" />
               <span className="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">
                 EST. 1992
               </span>

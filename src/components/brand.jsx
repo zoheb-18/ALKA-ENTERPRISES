@@ -13,6 +13,11 @@ export function LogoMark({ className = '', gap = '#0B0D0E' }) {
   );
 }
 
+/* Owner-supplied lockup (public/logo.webp, 800x168, transparent). Made for dark backgrounds: size it by height. */
+export function Logo({ className = '' }) {
+  return <img src="/logo.webp" alt="Alka Enterprises, Engineers & Contractors" width="800" height="168" className={className} />;
+}
+
 /* Project photos ship in two widths; cards and grids pick the 800px one */
 export const srcSet = (src) =>
   src?.startsWith('/projects/') ? `${src.replace(/\.webp$/, '-800.webp')} 800w, ${src} 1400w` : undefined;

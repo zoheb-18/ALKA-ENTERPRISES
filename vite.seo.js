@@ -97,7 +97,7 @@ const BUSINESS = {
   "taxID": "27AMAPK4449B1ZD",
   "slogan": "Engineers & Contractors",
   "url": "https://alkaenterprises.co.in/",
-  "logo": "https://alkaenterprises.co.in/favicon.svg",
+  "logo": "https://alkaenterprises.co.in/favicon.png",
   "image": "https://alkaenterprises.co.in/og-image.jpg",
   "contactPoint": {
     "@type": "ContactPoint",
@@ -136,7 +136,7 @@ ${paras.filter(Boolean).map((t, i) => `<div class="${i ? 'mt-4 max-w-2xl leading
 const heroShell = () => `<div data-nosnippet class="hero-shell relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-hidden="true">
 <div class="relative z-20 flex h-full flex-col px-6 pt-6 md:px-12 lg:px-16"><div class="relative">
 <div class="liquid-glass flex items-center justify-between rounded-xl px-4 py-2">
-<div class="flex items-center">${logoImg}<span class="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">EST. 1992</span></div>
+<div class="flex items-center">${logoImg}</div>
 <div class="hidden gap-8 md:flex">${['Projects', 'Services', 'About', 'Contact'].map((l) => `<span class="text-sm text-white/90">${l}</span>`).join('')}</div>
 <div class="flex items-center gap-2"><span class="hidden rounded-lg bg-white px-6 py-2 text-sm font-medium text-black sm:block">Get a Quote</span><span class="rounded-lg p-2 text-white md:hidden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span></div>
 </div></div></div></div>`;

@@ -29,7 +29,8 @@ const html = ({ path, title, description, image = '/og-image.jpg', attr }) => `<
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${SITE}${path}" />
     <meta property="og:image" content="${SITE}${image}" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   </head>
   <body ${attr}>

@@ -459,9 +459,6 @@ export default function Hero() {
               aria-label="Alka Enterprises, back to top"
             >
               <Logo className="h-8 w-auto sm:h-10" />
-              <span className="mono ml-2 hidden text-[10px] font-normal tracking-[0.25em] text-[#FF5A1F] sm:inline">
-                EST. 1992
-              </span>
             </a>
             <nav className="hidden gap-8 md:flex">
               {NAV.map(([l, h]) => (

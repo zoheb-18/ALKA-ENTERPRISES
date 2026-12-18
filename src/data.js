@@ -29,12 +29,19 @@ export const IMG = {
   mridc6: pic('mridc-6-c'),
   mridc7: pic('mridc-7-c'),
   hasniVillaNow: pic('hasni-villa-now'),
+  hasniVilla3: pic('hasni-villa-3-c'),
+  hasniVilla4: pic('hasni-villa-4-c'),
+  hasniVilla5: pic('hasni-villa-5-c'),
+  hasniVilla6: pic('hasni-villa-6-c'),
+  hasniVilla7: pic('hasni-villa-7-c'),
   modVashi: pic('mod-inorbit-vashi-1-c'),
   modAmanora: pic('mod-amanora-pune-1-c'),
   modKumar: pic('mod-kumar-pacific-pune-1'),
   modPhoenix: pic('mod-phoenix-bangalore-1-c'),
   modPhoenix2: pic('mod-phoenix-bangalore-2-c'),
   happyBirthday: pic('happy-birthday-thane-1-c'),
+  happyBirthday2: pic('happy-birthday-thane-2-c'),
+  happyBirthday3: pic('happy-birthday-thane-3-c'),
 };
 
 export const CONTACT = {
@@ -91,7 +98,7 @@ export const projects = [
   { no: '24', name: 'Royal Heritage', location: 'Gorai, Mumbai', scale: '14 storeys', work: 'Structural work', status: 'Completed', type: 'Residential', img: null, client: 'Kunal Builders' },
   { no: '25', name: 'Trupti CHS', location: 'Goregaon, Mumbai', scale: '13 storeys', work: 'Civil work', status: 'Completed', type: 'Residential', img: null, client: 'Anka Enterprises' },
   { no: '26', name: 'ITC Hotel Grand Chola', location: '63 Mount Road, Guindy, Chennai', scale: 'Luxury hotel · 2,50,000 sq.ft', work: FITOUT, status: 'Completed', type: 'Hospitality', img: IMG.itcNight, client: 'ITC Hotels', year: '2013', headline: 'Turnkey civil, MEP and furniture work for a 2,50,000 sq.ft luxury hotel', imgs: [IMG.itcNight, IMG.itcCourtyard, IMG.itcLobby] },
-  { no: '27', name: 'Happy Birthday cake shop', location: 'Ghodbunder Road, Thane (W)', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Commercial', img: IMG.happyBirthday, client: 'The Fabulous Cake Company', year: '2013' },
+  { no: '27', name: 'Happy Birthday cake shop', location: 'Ghodbunder Road, Thane (W)', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Commercial', img: IMG.happyBirthday, client: 'The Fabulous Cake Company', year: '2013', imgs: [IMG.happyBirthday, IMG.happyBirthday2, IMG.happyBirthday3] },
   { no: '28', name: 'Natalwala Building', location: 'Cadell Road, Mahim (W), Mumbai', scale: '3 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
 
   { no: '29', name: 'Ganga Vihar', location: 'Marine Drive, Mumbai', scale: '5 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: IMG.gangaVihar, client: 'Dana Bhai Jewelers', headline: 'Restoring an A & B wing residence on Marine Drive', imgs: [IMG.gangaVihar, IMG.gangaVihar2] },
@@ -100,7 +107,7 @@ export const projects = [
   { no: '32', name: 'Eby Castle', location: 'Mohammed Ali Road, Mumbai', scale: '7 storeys · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: null },
   { no: '33', name: 'Kapur Mahal', location: 'Netaji Subhash Road, Marine Drive, Mumbai', scale: 'G+5 · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: IMG.kapurMahal, year: '2019', headline: 'Waterproofing and restoration of a Marine Drive residence', imgs: [IMG.kapurMahal, IMG.kapurMahal2] },
   { no: '34', name: 'MRIDC Corporate Office', location: 'Hoechst House, Nariman Point, Mumbai', scale: 'Corporate office', work: FITOUT, status: 'In Progress', type: 'Commercial', img: IMG.mridc, client: 'MRIDC', year: '2019', headline: 'A turnkey fit-out of the MRIDC corporate office at Nariman Point', imgs: [IMG.mridc, IMG.mridc2, IMG.mridc3, IMG.mridc4, IMG.mridc5, IMG.mridc6, IMG.mridc7] },
-  { no: '35', name: 'Hasni Villa', location: 'National Highway 11, Sikar, Rajasthan', scale: 'Private villa', work: 'Civil, structural, waterproofing, electrical, plumbing, furniture', status: 'Completed', type: 'Residential', img: IMG.hasniVillaNow, year: 'Started 2019', client: 'Mr. Mohammed Yusuf Imamuddin', headline: 'A private villa, built by Alka from foundation to finish', short: 'Built from foundation to finish', imgs: [IMG.hasniVillaNow, IMG.hasniVilla, IMG.hasniVillaSite] },
+  { no: '35', name: 'Hasni Villa', location: 'National Highway 11, Sikar, Rajasthan', scale: 'Private villa', work: 'Civil, structural, waterproofing, electrical, plumbing, furniture', status: 'Completed', type: 'Residential', img: IMG.hasniVillaNow, year: 'Started 2019', client: 'Mr. Mohammed Yusuf Imamuddin', headline: 'A private villa, built by Alka from foundation to finish', short: 'Built from foundation to finish', imgs: [IMG.hasniVillaNow, IMG.hasniVilla3, IMG.hasniVilla4, IMG.hasniVilla5, IMG.hasniVilla6, IMG.hasniVilla7, IMG.hasniVilla, IMG.hasniVillaSite] },
 ];
 
 export const projectByNo = (no) => projects.find((p) => p.no === no);

@@ -221,7 +221,7 @@ export function PinnedGallery({ onOpen }) {
               className="mt-4 max-w-2xl text-3xl font-light text-[#F1EEE7] md:text-5xl"
               style={{ letterSpacing: '-0.04em' }}
             >
-              Twelve sites <span className="font-semibold text-[#FF5A1F]">from our project list.</span>
+              Ten sites <span className="font-semibold text-[#FF5A1F]">from our project list.</span>
             </h2>
           </Container>
            <div className="hide-scroll overflow-x-auto md:overflow-visible">

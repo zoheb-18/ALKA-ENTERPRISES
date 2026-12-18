@@ -209,6 +209,7 @@ export const cities = [
   { name: 'Rajasthan', known: 'Hasni Villa, Sikar, built from the ground up', x: 27, y: 36 },
 ];
 
+// One card per project: the same client twice reads as padding.
 export const galleryShots = [
   { no: '33', img: IMG.kapurMahal, title: 'Kapur Mahal', meta: 'Marine Drive · waterproofing & restoration' },
   { no: '29', img: IMG.gangaVihar, title: 'Ganga Vihar', meta: 'Marine Drive · waterproofing & restoration' },
@@ -216,12 +217,10 @@ export const galleryShots = [
   { no: '01', img: IMG.infiniti2, title: 'Infiniti Super Mall', meta: 'Andheri (W) · waterproofing' },
   { no: '34', img: IMG.mridc, title: 'MRIDC Corporate Office', meta: 'Nariman Point · turnkey fit-out' },
   { no: '02', img: IMG.palmCourt, title: 'Palm Court', meta: 'Malad (W) · G+14, plastering & waterproofing' },
-  { no: '26', img: IMG.itcLobby, title: 'ITC Grand Chola, lobby', meta: 'Chennai · civil, MEP, furniture, FAS' },
   { no: '35', img: IMG.hasniVillaNow, title: 'Hasni Villa', meta: 'Sikar, Rajasthan · completed, built by Alka', pos: '50% 15%' },
   { no: '19', img: IMG.modPhoenix2, title: 'Mad Over Donuts', meta: 'Phoenix Marketcity, Bengaluru · turnkey' },
-  { no: '26', img: IMG.itcCourtyard, title: 'ITC Grand Chola, courtyard', meta: 'Chennai · luxury hotel' },
-  { no: '17', img: IMG.modAmanora, title: 'Mad Over Donuts', meta: 'Amanora Town Centre, Pune · turnkey' },
   { no: '27', img: IMG.happyBirthday, title: 'Happy Birthday cake shop', meta: 'Thane (W) · turnkey fit-out' },
+  { no: '03', img: IMG.anand, title: 'Anand CHS', meta: 'Mahim (E) · renovation & restoration' },
 ];
 
 // Questions people ask before hiring a contractor. Shown on the page and sent to Google as FAQPage schema

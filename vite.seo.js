@@ -160,7 +160,6 @@ const contactHtml = () => `
 <p>Alka Enterprises, ${esc(CONTACT.address)}.</p>
 <p>Phone and WhatsApp: ${CONTACT.phones.map((p, i) => `<a href="tel:+${CONTACT.phonesRaw[i]}">${esc(p)}</a>`).join(', ')}. Email: <!--email_off--><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><!--/email_off-->.</p>
 <p>${esc(CONTACT.hours)}.</p>
-<p>Project photos come from our company brochure, retouched with AI tools for light and clarity.</p>
 <p>Alka Enterprises at Dinath Building, Grant Road (E) is not connected with other businesses of the same name.</p>`;
 
 const serviceLinks = (skip) =>

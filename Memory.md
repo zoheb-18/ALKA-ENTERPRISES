@@ -69,7 +69,7 @@
 12. **Photo clean-up (2026-11-29)**:
    - Seawoods re-retouched in Flow from a despeckled input (old version had blotches from brochure print dots).
    - Flow's visible watermarks were removed on the user's request: the ✦ by reverse alpha blending with an alpha map measured from clean samples (`x=1247`, about 128 px from the bottom-right of a 1376x768 Flow output), the "AI" badges and baked-in stars by texture patches, and edge cases by small crops. Files carry a `-c` suffix to bust the one-week cache.
-   - The footer now says the photos are "retouched with AI tools". Keep that disclosure.
+   - The footer photo note ("retouched with AI tools") was removed at the owner's request on 2026-12-18.
    - Mad Over Donuts, Kumar Pacific has a star-shaped orange foil balloon that looks like a watermark; it is real, leave it.
 
 ## Files Modified

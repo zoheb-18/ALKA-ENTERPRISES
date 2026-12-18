@@ -77,7 +77,7 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
           </nav>
         </div>
         <p className="mx-auto mt-10 max-w-6xl px-6 text-[13px]">
-          © {new Date().getFullYear()} Alka Enterprises, Grant Road, Mumbai. Project photos come from our company brochure, retouched with AI tools for light and clarity. The buildings are unchanged.
+          © {new Date().getFullYear()} Alka Enterprises, Grant Road, Mumbai.
         </p>
       </footer>
       <MobileBar />

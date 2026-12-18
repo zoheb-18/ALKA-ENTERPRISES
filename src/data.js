@@ -275,3 +275,53 @@ export const servicePages = [
     summary: 'Palm Court in Malad (W), G+14 and 65,000 sq.ft, was plastered and waterproofed for K. Raheja in 2004–05. At Malik Residency in Mumbra, two towers of 15 storeys each, we did the plastering and painting for United Construction.',
     faq: [5, 2, 6] },
 ];
+
+// /guides/: short, general advice for building owners and housing societies. Plain practice only:
+// no prices, no timelines, no promises, no claims about results. Shared with the crawler snapshot.
+export const guidesIntro = 'Short notes for housing societies and building owners in Mumbai, written before you call any contractor, including us.';
+export const guides = [
+  {
+    slug: 'waterproofing',
+    title: 'Waterproofing: fix it before the monsoon',
+    points: [
+      'Plan waterproofing in the dry months. Terrace and wall work done in the rain does not bond well, and Mumbai gets heavy rain from June to September.',
+      'Water usually gets in at the terrace, cracks in the outer plaster, joints around windows, and gaps around pipes that pass through walls.',
+      'Clear terrace drains and outlets before the rains. Standing water on a terrace finds every crack.',
+      'Painting over a damp wall hides the patch for a season. The water stays inside and the paint peels again.',
+      'Ask for a site visit first. The right treatment depends on where the water comes from, not on the patch you see.',
+    ],
+  },
+  {
+    slug: 'leaks',
+    title: 'Leaks and damp walls: find the source first',
+    points: [
+      'A damp patch is often far from the real leak. Water travels along slabs, pipes and plaster before it shows.',
+      'Damp under a bathroom or kitchen points to plumbing lines or tile joints above. Damp on an outer wall after rain points to the outside face of the building.',
+      'Watch when it gets worse. Worse after rain means outside water. Worse after use of a bathroom means plumbing.',
+      'Rust stains, cracks along a beam or column, or concrete that flakes off need a structural engineer, not only a leak repair.',
+      'Fix the cause, then repair the plaster, then paint. In that order.',
+    ],
+  },
+  {
+    slug: 'restoration',
+    title: 'Restoring an old society building',
+    points: [
+      'Start with a structural audit by a qualified structural engineer. Older buildings in Mumbai need periodic structural audits under BMC rules, and the audit tells you what the repair must cover.',
+      'Agree the full scope with the society committee before work starts: structural repair, plaster, waterproofing, drainage and painting.',
+      'The usual order is structural repair first, then plaster and waterproofing, then painting. Painting first wastes money.',
+      'Residents can usually stay in the building. Ask the contractor how they will phase the work, control dust and keep stairs and entrances safe.',
+      'Keep one person from the committee as the contact for the contractor, so decisions are quick and on record.',
+    ],
+  },
+  {
+    slug: 'hiring',
+    title: 'What to check before you hire a contractor',
+    points: [
+      'Ask for past work you can see: addresses, photos, and if possible a society or client you can speak to.',
+      'Check the firm is registered for GST and has a fixed office you can visit.',
+      'Get a written scope and estimate after a site visit. A price given on the phone, before anyone sees the building, is a guess.',
+      'Ask who will supervise the site every day, and whether the workers are the firm\'s own or brought in for the job.',
+      'Agree payments by stage of work, written down, instead of a large advance.',
+    ],
+  },
+];

@@ -594,7 +594,7 @@ export function Footer() {
             </p>
           </div>
           <nav className="flex flex-wrap gap-6">
-            {[...NAV, ['All projects', '/work/'], ['About us', '/about/']].map(([l, h]) => (
+            {[...NAV, ['All projects', '/work/'], ['About us', '/about/'], ['Guides', '/guides/']].map(([l, h]) => (
               <a
                 key={l}
                 href={h}

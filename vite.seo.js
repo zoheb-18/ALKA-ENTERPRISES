@@ -3,7 +3,7 @@
 // empty <div id="root"> tells them nothing. This plugin writes a plain-HTML summary of the same facts
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
-import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro } from './src/data.js';
+import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro } from './src/data.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -290,10 +290,20 @@ ${services.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>`).join('')}
 <p>${esc(clients.join(', '))}.</p>
 <h2>Company details</h2>
 <ul>
-<li>Founded: 1992, by ${esc(CONTACT.founder)}</li>
+<li>Founded: March 1992, by ${esc(CONTACT.founder)}</li>
 <li>GSTIN: ${esc(CONTACT.gstin)}</li>
 </ul>
 <p><a href="/work/">See all projects</a></p>
+${contactHtml()}`;
+}
+
+function guidesHtml() {
+  return `
+<p><a href="/">Alka Enterprises</a> / Guides</p>
+<h1>Guides for building owners</h1>
+<p>${esc(guidesIntro)}</p>
+${guides.map((g) => `<h2 id="${g.slug}">${esc(g.title)}</h2><ol>${g.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>`).join('')}
+<p>Every building is different. For your building, call us for a site visit before deciding on any repair.</p>
 ${contactHtml()}`;
 }
 
@@ -349,12 +359,23 @@ const aboutSchema = () => {
   ]);
 };
 
+const guidesSchema = () => {
+  const url = `${SITE}/guides/`;
+  return graph([
+    BUSINESS,
+    WEBSITE,
+    webPage(url, 'Guides for building owners', { description: guidesIntro, about: { '@id': BUSINESS_ID } }),
+    crumbs(url, [['Alka Enterprises', `${SITE}/`], ['Guides', url]]),
+  ]);
+};
+
 const allUrls = () => [
   '/',
   ...servicePages.map((s) => `/services/${s.slug}/`),
   '/work/',
   ...projectPages.map(workUrl),
   '/about/',
+  '/guides/',
 ];
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -382,6 +403,7 @@ ${servicePages.map((s) => `- [${s.h1}](${SITE}/services/${s.slug}/): ${s.intro}$
 - [Projects](${SITE}/work/): ${pageIntro.work}
 ${projectPages.map((p) => `- [${p.name}](${SITE}${workUrl(p)}): ${p.headline ? `${p.headline}. ` : ''}${projectSentence(p)}`).join('\n')}
 - [About](${SITE}/about/): ${pageIntro.about}
+- [Guides](${SITE}/guides/): ${guidesIntro}
 
 ## Services
 
@@ -414,6 +436,8 @@ export default function seoSnapshot() {
             ? [pageShell({ back: 'Home', h1: 'Our projects since 1992', paras: [pageIntro.work] }), workHtml(), ld(workSchema())]
             : kind === 'about'
               ? [pageShell({ back: 'Home', h1: 'Civil contractors at Grant Road since 1992', paras: [pageIntro.about] }), aboutHtml(), ld(aboutSchema())]
+              : kind === 'guides'
+                ? [pageShell({ back: 'Home', h1: 'Guides for building owners', paras: [guidesIntro] }), guidesHtml(), ld(guidesSchema())]
               : [heroShell(), homeHtml(), homeSchema];
       return html
         .replace('<div id="root"></div>', `<div id="root">${shell}<div class="seo-snapshot">${body}</div></div>`)

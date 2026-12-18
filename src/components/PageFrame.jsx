@@ -17,6 +17,7 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
         <nav className="flex items-center gap-5 text-sm" aria-label="Main">
           <a href="/work/" className={`hidden text-soft sm:inline ${link}`}>Projects</a>
           <a href="/about/" className={`hidden text-soft sm:inline ${link}`}>About</a>
+          <a href="/guides/" className={`hidden text-soft sm:inline ${link}`}>Guides</a>
           <a href="/#contact" className="rounded-lg bg-cta px-4 py-2 font-medium text-white hover:bg-cta-deep active:bg-cta-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember">
             Get a quote
           </a>
@@ -70,6 +71,7 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
               <li><a href="/" className={link}>Home</a></li>
               <li><a href="/work/" className={link}>All projects</a></li>
               <li><a href="/about/" className={link}>About Alka Enterprises</a></li>
+              <li><a href="/guides/" className={link}>Guides</a></li>
               <li><a href="/#contact" className={link}>Contact</a></li>
             </ul>
           </nav>

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import ServicePage from './ServicePage';
 import AboutPage from './AboutPage';
+import GuidesPage from './GuidesPage';
 import { ProjectPage, WorkIndex } from './ProjectPages';
 
 // Every page except home uses this entry; the <body> data attributes say which page it is.
@@ -13,7 +14,9 @@ const Page = service
     ? () => <ProjectPage slug={project} />
     : page === 'about'
       ? AboutPage
-      : WorkIndex;
+      : page === 'guides'
+        ? GuidesPage
+        : WorkIndex;
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

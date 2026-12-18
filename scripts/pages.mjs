@@ -78,4 +78,11 @@ write('about', {
   attr: 'data-page="about"',
 });
 
-console.log(`pages: ${projectPages.length} projects, /work/, /about/`);
+write('guides', {
+  path: '/guides/',
+  title: 'Guides: waterproofing, leaks, restoration, hiring a contractor | Alka Enterprises',
+  description: 'Short guides for Mumbai housing societies and building owners: waterproofing before the monsoon, finding leaks, restoring old buildings and what to check before hiring a contractor.',
+  attr: 'data-page="guides"',
+});
+
+console.log(`pages: ${projectPages.length} projects, /work/, /about/, /guides/`);

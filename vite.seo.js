@@ -92,7 +92,7 @@ const BUSINESS = {
     "Plastering",
     "Painting"
   ],
-  "foundingDate": "1992",
+  "foundingDate": "1992-03",
   "founder": { "@type": "Person", "name": "Arif Khatri" },
   "taxID": "27AMAPK4449B1ZD",
   "slogan": "Engineers & Contractors",

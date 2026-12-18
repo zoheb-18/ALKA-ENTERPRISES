@@ -10,7 +10,7 @@ const serviceUrl = (title) => {
 /* /about/: who we are, from facts the owner gave and the brochure. No invented team, numbers or quotes. */
 export default function AboutPage() {
   const details = [
-    ['Founded', `1992, by ${CONTACT.founder}`],
+    ['Founded', `March 1992, by ${CONTACT.founder}`],
     ['Office', CONTACT.address],
     ['Phone and WhatsApp', CONTACT.phones.join(', ')],
     ['Email', CONTACT.email],

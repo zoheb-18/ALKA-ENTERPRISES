@@ -121,7 +121,7 @@ export const workUrl = (p) => (p?.img ? `/work/${slugOf(p)}/` : null);
 // Opening lines of /work/ and /about/, shared with the crawler snapshot in vite.seo.js.
 export const pageIntro = {
   work: `${projects.length} projects from our company brochure: housing societies, heritage buildings, towers, malls, restaurants and a luxury hotel, in Mumbai, Thane, Pune, Bengaluru, Chennai and Rajasthan.`,
-  about: `${CONTACT.founder} started Alka Enterprises in 1992. We work from the fourth floor of Dinath Building on P B Marg, Grant Road (E), and our brochure lists ${projects.length} projects, from Marine Drive housing societies to a luxury hotel in Chennai.`,
+  about: `${CONTACT.founder} started Alka Enterprises in March 1992. We work from the fourth floor of Dinath Building on P B Marg, Grant Road (E), and our brochure lists ${projects.length} projects, from Marine Drive housing societies to a luxury hotel in Chennai.`,
 };
 
 // Brochure scales use " · " as a separator; pages read better with commas.
@@ -230,7 +230,7 @@ export const faq = [
   { q: 'What does Alka Enterprises do?',
     a: 'Alka Enterprises is a civil and structural contractor based at Grant Road, Mumbai. We do RCC and structural works, waterproofing, building restoration and renovation, plastering and painting, interior and exterior finishing, and turnkey fit-outs.' },
   { q: 'How long has Alka Enterprises been working?',
-    a: 'Since 1992, when Arif Khatri founded the firm. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
+    a: 'Since March 1992, when Arif Khatri founded the firm. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
   { q: 'Which areas do you work in?',
     a: 'Mostly Mumbai, Thane and Navi Mumbai. We have also completed projects in Pune, Bengaluru, Chennai and Sikar in Rajasthan.' },
   { q: 'Do you waterproof and restore housing society buildings?',

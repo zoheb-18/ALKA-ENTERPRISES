@@ -162,7 +162,8 @@ const contactHtml = () => `
 <p>Alka Enterprises, ${esc(CONTACT.address)}.</p>
 <p>Phone and WhatsApp: ${CONTACT.phones.map((p, i) => `<a href="tel:+${CONTACT.phonesRaw[i]}">${esc(p)}</a>`).join(', ')}. Email: <!--email_off--><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><!--/email_off-->.</p>
 <p>${esc(CONTACT.hours)}.</p>
-<p>Alka Enterprises at Dinath Building, Grant Road (E) is not connected with other businesses of the same name.</p>`;
+<p>Alka Enterprises at Dinath Building, Grant Road (E) is not connected with other businesses of the same name.</p>
+<p>More: <a href="/work/">projects</a>, <a href="/about/">about</a>, <a href="/guides/">guides</a>, <a href="/housing-societies/">housing societies</a>, <a href="/south-mumbai/">South Mumbai</a></p>`;
 
 const serviceLinks = (skip) =>
   servicePages
@@ -199,7 +200,7 @@ function serviceHtml(page) {
 <p>${esc(page.intro)}</p>
 ${svc ? `<p>${esc(svc.body)}</p>` : ''}
 ${page.summary ? `<p>${esc(page.summary)}</p>` : ''}
-${page.faq?.includes(3) ? '<p>On a society committee? See <a href="/housing-societies/">how we work with housing societies</a>.</p>' : ''}
+${page.faq?.includes(3) ? '<p>On a society committee? See <a href="/housing-societies/">how we work with housing societies</a>. See also our <a href="/south-mumbai/">projects in South Mumbai</a>.</p>' : ''}
 <h2>Projects</h2>
 <ul>${pageProjects(page).map(projectItem).join('')}</ul>
 ${page.faq ? `<h2>Common questions</h2>${page.faq.map((i) => `<h3>${esc(faq[i].q)}</h3><p>${esc(faq[i].a)}</p>`).join('')}` : ''}

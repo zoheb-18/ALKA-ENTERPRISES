@@ -22,7 +22,7 @@ export default function ServicePage({ slug }) {
 
       {page.faq?.includes(3) && (
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-          On a society committee? See <a href="/housing-societies/" className="text-ember underline-offset-4 hover:underline">how we work with housing societies</a>.
+          On a society committee? See <a href="/housing-societies/" className="text-ember underline-offset-4 hover:underline">how we work with housing societies</a>. See also our <a href="/south-mumbai/" className="text-ember underline-offset-4 hover:underline">projects in South Mumbai</a>.
         </p>
       )}
 

@@ -20,6 +20,12 @@ export default function ServicePage({ slug }) {
       <p className="mt-4 max-w-2xl leading-relaxed text-muted">{page.intro}</p>
       {page.summary && <p className="mt-4 max-w-2xl leading-relaxed text-muted">{page.summary}</p>}
 
+      {page.faq?.includes(3) && (
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+          On a society committee? See <a href="/housing-societies/" className="text-ember underline-offset-4 hover:underline">how we work with housing societies</a>.
+        </p>
+      )}
+
       <section className="mt-16">
         <h2 className="text-2xl font-medium">{work.length} projects from our list</h2>
         {shown.length > 0 && (

@@ -33,7 +33,7 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
         <section className="mt-20 grid gap-8 rounded-2xl border border-white/10 bg-site-2 p-8 md:grid-cols-2">
           <div>
             <h2 className="text-2xl font-medium">{cta}</h2>
-            <p className="mt-3 text-muted">We visit the site, check the structure and give a written scope and estimate.</p>
+            <p className="mt-3 text-muted">The site visit is free. We check the structure and give a written scope and estimate.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={`tel:+${CONTACT.phonesRaw[0]}`} className="inline-flex items-center gap-2 rounded-lg bg-cta px-5 py-3 text-sm font-medium text-white hover:bg-cta-deep active:bg-cta-deep active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember">
                 <Phone size={16} aria-hidden="true" /> {CONTACT.phones[0]}

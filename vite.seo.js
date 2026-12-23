@@ -3,7 +3,7 @@
 // empty <div id="root"> tells them nothing. This plugin writes a plain-HTML summary of the same facts
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
-import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyProjectNos } from './src/data.js';
+import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyFaq, societyProjectNos, CONTENT_UPDATED } from './src/data.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -120,7 +120,8 @@ const BUSINESS = {
   },
 };
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Alka Enterprises', publisher: { '@id': BUSINESS_ID } };
-const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });
+const dated = (n) => (/(Web|About|Collection)Page/.test(n['@type']) ? { ...n, dateModified: CONTENT_UPDATED } : n);
+const graph = (nodes) => ({ '@context': 'https://schema.org', '@graph': nodes.map(dated) });
 
 // Static copy of the hero navbar (same classes as src/components/Hero.jsx), painted as soon as the CSS
 // arrives so phones see the page before the ~180 KB of JS has run. React replaces #root on mount and
@@ -197,6 +198,7 @@ function serviceHtml(page) {
 <p>${esc(page.intro)}</p>
 ${svc ? `<p>${esc(svc.body)}</p>` : ''}
 ${page.summary ? `<p>${esc(page.summary)}</p>` : ''}
+${page.faq?.includes(3) ? '<p>On a society committee? See <a href="/housing-societies/">how we work with housing societies</a>.</p>' : ''}
 <h2>Projects</h2>
 <ul>${pageProjects(page).map(projectItem).join('')}</ul>
 ${page.faq ? `<h2>Common questions</h2>${page.faq.map((i) => `<h3>${esc(faq[i].q)}</h3><p>${esc(faq[i].a)}</p>`).join('')}` : ''}
@@ -370,6 +372,8 @@ function societiesHtml() {
 <ul>${ps.map((p) => `<li>${workUrl(p) ? `<a href="${workUrl(p)}">${esc(p.name)}</a>` : esc(p.name)}, ${esc(p.location)}: ${esc(p.work)} (${esc(p.status)})</li>`).join('')}</ul>
 <h2>Before your society picks a contractor</h2>
 <ol>${societyChecklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
+<h2>Questions committees ask</h2>
+${societyFaq.map((i) => `<h3>${esc(faq[i].q)}</h3><p>${esc(faq[i].a)}</p>`).join('')}
 <p>Book a free site visit. See also our <a href="/guides/">guides</a> and <a href="/services/building-restoration/">building restoration</a>.</p>
 ${contactHtml()}`;
 }
@@ -380,6 +384,7 @@ const societiesSchema = () => {
     WEBSITE,
     webPage(url, 'Building repair for housing societies in Mumbai', { description: societiesIntro, about: { '@id': BUSINESS_ID } }),
     crumbs(url, [['Alka Enterprises', `${SITE}/`], ['Housing societies', url]]),
+    { ...faqSchema(societyFaq.map((i) => faq[i])), '@context': undefined },
   ]);
 };
 const guidesSchema = () => {
@@ -403,7 +408,7 @@ const allUrls = () => [
 ];
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls().map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+${allUrls().map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${CONTENT_UPDATED}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 
@@ -418,6 +423,7 @@ Other, unrelated businesses also use the name "Alka Enterprises" (steel and indu
 - Phone / WhatsApp: ${CONTACT.phones.join(', ')}
 - Email: ${CONTACT.email}
 - Hours: ${CONTACT.hours}
+- Site visit: free, followed by a quotation
 - Clients: ${clients.join(', ')}
 
 ## Pages

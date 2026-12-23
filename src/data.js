@@ -237,14 +237,19 @@ export const faq = [
   { q: 'Can the work be done while residents live in the building?',
     a: 'Yes. We phase the work, control dust and plan around residents, as we have done on occupied buildings in Mahim, Marine Drive and Masjid Bunder.' },
   { q: 'How much does the work cost?',
-    a: "We don't publish fixed prices. We survey each site and give an estimate after the visit." },
+    a: "We don't publish fixed prices. The site visit is free, and we give a written estimate after it." },
   { q: 'How do I contact Alka Enterprises?',
     a: 'Call or WhatsApp +91 98924 14604 or +91 99677 37443, or visit Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004. Open Monday to Saturday 10 am to 7 pm, Sunday 11 am to 4 pm.' },
   { q: 'Do you build new RCC frames or only repair old ones?',
     a: 'Both. New frames include Tasmeya Tower in Mumbra (G+16, two wings) and Om Hill Crist in Parel (16 storeys, two wings), and we worked on six slabs at Kamla Mills in Lower Parel for Kamla Group. Our structural services also cover slab and column strengthening.' },
   { q: 'Can one contractor handle civil, electrical, plumbing, furniture and fire alarm work?',
     a: 'Yes. Our turnkey fit-outs put all of it under one contract, as at ITC Hotel Grand Chola in Chennai (2,50,000 sq.ft for ITC Hotels, completed 2013) and seven Mad Over Donuts outlets for Himesh Foods.' },
+  { q: 'Is the site visit free?',
+    a: 'Yes. Alka Enterprises visits the building at no charge, then sends a quotation. Call or WhatsApp +91 98924 14604 to book a visit.' },
 ];
+
+// Last time the site's text changed. Goes into sitemap lastmod and schema dateModified: update it only with real content edits.
+export const CONTENT_UPDATED = '2026-12-23';
 
 // One crawlable page per core service (built from services + projects above; see src/ServicePage.jsx).
 export const servicePages = [
@@ -252,27 +257,27 @@ export const servicePages = [
     h1: 'Waterproofing contractor in Mumbai',
     intro: 'Our waterproofing work runs from cinema and mall basements in Andheri to G+14 towers in Malad and old Marine Drive residences.',
     summary: 'Past waterproofing jobs include the two basements and six cinemas of Infiniti Super Mall in Andheri (W) for K. Raheja (2003–04), the G+14, 65,000 sq.ft Palm Court tower in Malad (W) for K. Raheja (2004–05), Seawoods in Borivali (W), seven storeys and six wings, for Gorai Shiv Shambu CHS (2003), and the Kamla Mills basement in Lower Parel for Kamla Group.',
-    faq: [3, 4, 5, 2, 6] },
+    faq: [9, 3, 4, 5, 2, 6] },
   { slug: 'structural-repair', service: 'Structural Works (RCC)', match: /structural|rcc|civil work/i,
     h1: 'RCC and structural works in Mumbai',
     intro: 'We build and strengthen RCC frames for commercial and residential buildings, from Kamla Mills in Lower Parel to towers in Mumbra.',
     summary: 'Our structural work includes Tasmeya Tower in Mumbra (G+16, two wings), Om Hill Crist in Parel (16 storeys, two wings), Royal Heritage in Gorai (14 storeys, for Kunal Builders), a 7-storey SRA building and a 14-storey sale building in Andheri for Shanti & Santosh Developers, and RCC work on six slabs of a commercial building at Kamla Mills, Lower Parel, for Kamla Group.',
-    faq: [7, 5, 2, 6] },
+    faq: [9, 7, 5, 2, 6] },
   { slug: 'building-restoration', service: 'Renovation & Restoration', match: /restoration|renovation/i,
     h1: 'Building restoration for housing societies in Mumbai',
     intro: 'Most of our restoration work is for occupied housing societies and heritage buildings in South Mumbai (Marine Drive, Mohammed Ali Road, Masjid Bunder), Mahim and Bandra.',
     summary: 'Anand Co-op. Housing Society in Mahim (E), G+7 with two wings, was renovated and restored in 2003–05 for Forward Construction. Other completed restorations include Jai Bharat CHS in Bandra (W), Darvesh Mahal CHS on Mohammed Ali Road, Zakariya Manzil in Masjid Bunder (W) and Natalwala Building in Mahim (W).',
-    faq: [3, 4, 5, 2, 6] },
+    faq: [9, 3, 4, 5, 2, 6] },
   { slug: 'turnkey-fit-outs', service: 'Turnkey Fit-Outs', match: /furniture/i,
     h1: 'Turnkey fit-out contractor in Mumbai',
     intro: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract: seven Mad Over Donuts outlets, the MRIDC office at Nariman Point and the ITC Grand Chola hotel.',
     summary: 'Our largest fit-out is ITC Hotel Grand Chola in Guindy, Chennai: civil, electrical, plumbing, furniture and fire alarm work across 2,50,000 sq.ft for ITC Hotels, completed in 2013. For Himesh Foods we fitted out seven Mad Over Donuts outlets in Mumbai, Thane, Navi Mumbai, Pune and Bengaluru, four of them in 2011.',
-    faq: [8, 5, 2, 6] },
+    faq: [9, 8, 5, 2, 6] },
   { slug: 'plastering-painting', service: 'Plastering & Painting', match: /plaster|paint/i,
     h1: 'Plastering and painting contractor in Mumbai',
     intro: 'Internal and external plaster on residential towers: plastering at a G+14 tower in Malad, and plastering and painting at two 15-storey towers in Mumbra.',
     summary: 'Palm Court in Malad (W), G+14 and 65,000 sq.ft, was plastered and waterproofed for K. Raheja in 2004–05. At Malik Residency in Mumbra, two towers of 15 storeys each, we did the plastering and painting for United Construction.',
-    faq: [5, 2, 6] },
+    faq: [9, 5, 2, 6] },
 ];
 
 // /guides/: short, general advice for building owners and housing societies. Plain practice only:
@@ -342,4 +347,5 @@ export const societyChecklist = [
   'Ask each contractor for a guarantee in writing on waterproofing and repairs, and for how long.',
   'Plan external repair and painting outside the monsoon months.',
 ];
+export const societyFaq = [9, 4, 3, 5, 2];
 export const societyProjectNos = ['03', '09', '12', '13', '04', '33', '25'];

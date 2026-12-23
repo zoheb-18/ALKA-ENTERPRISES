@@ -1,4 +1,4 @@
-import { projects, societiesIntro, societySteps, societyChecklist, societyProjectNos, workUrl, CONTACT } from './data';
+import { faq, projects, societiesIntro, societySteps, societyChecklist, societyFaq, societyProjectNos, workUrl, CONTACT } from './data';
 import PageFrame from './components/PageFrame';
 
 /* /housing-societies/: how a society works with us. Content lives in data.js (shared with the crawler snapshot). */
@@ -45,6 +45,15 @@ export default function SocietiesPage() {
         <ol className="divide-y divide-white/10 border-y border-white/10">
           {societyChecklist.map((c) => <li key={c} className="py-4 leading-relaxed text-soft">{c}</li>)}
         </ol>
+      </section>
+
+      <section className="mt-16 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <h2 className="text-3xl font-light" style={head}>Questions committees ask</h2>
+        <div className="divide-y divide-white/10 border-y border-white/10">
+          {societyFaq.map((i) => (
+            <div key={i} className="py-4"><h3 className="text-lg">{faq[i].q}</h3><p className="mt-1 leading-relaxed text-soft">{faq[i].a}</p></div>
+          ))}
+        </div>
       </section>
 
       <p className="mt-16 max-w-2xl text-soft">

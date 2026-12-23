@@ -66,7 +66,7 @@ for (const p of projectPages) {
 
 write('work', {
   path: '/work/',
-  title: 'Projects since 1992: restoration, waterproofing, RCC, fit-outs | Alka Enterprises',
+  title: 'Building Projects in Mumbai since 1992 | Alka Enterprises',
   description: `All ${projects.length} projects by Alka Enterprises, Mumbai: housing society restoration, waterproofing, RCC towers, malls, restaurants and ITC Grand Chola in Chennai.`,
   attr: 'data-page="work"',
 });
@@ -80,14 +80,14 @@ write('about', {
 
 write('guides', {
   path: '/guides/',
-  title: 'Guides: waterproofing, leaks, restoration, hiring a contractor | Alka Enterprises',
+  title: 'Waterproofing and Building Repair Guides | Alka Enterprises',
   description: 'Short guides for Mumbai housing societies and building owners: waterproofing before the monsoon, finding leaks, restoring old buildings and what to check before hiring a contractor.',
   attr: 'data-page="guides"',
 });
 
 write('housing-societies', {
   path: '/housing-societies/',
-  title: 'Housing Society Repair Contractor in Mumbai: free site visit | Alka Enterprises',
+  title: 'Housing Society Repair Contractor, Mumbai | Alka Enterprises',
   description: 'Repair, waterproofing, plastering and painting for Mumbai housing societies since 1992. Free site visit, then a quotation for the committee. Anand CHS, Jai Bharat CHS, Darvesh Mahal CHS.',
   attr: 'data-page="societies"',
 });

@@ -51,7 +51,7 @@ export const CONTACT = {
   address:
     'Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004',
   mapQuery: 'Dinath+Building,+P+B+Marg,+Grant+Road+East,+Mumbai+400004',
-  hours: 'Open Mon–Sat 10 am – 7 pm, Sun 11 am – 4 pm',
+  hours: 'Open 24 hours, 7 days a week',
   // From the owner (2026-12-17): the GST registration board and the founder's name.
   gstin: '27AMAPK4449B1ZD',
   founder: 'Arif Khatri',
@@ -101,12 +101,12 @@ export const projects = [
   { no: '27', name: 'Happy Birthday cake shop', location: 'Ghodbunder Road, Thane (W)', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Commercial', img: IMG.happyBirthday, client: 'The Fabulous Cake Company', year: '2013', imgs: [IMG.happyBirthday, IMG.happyBirthday2, IMG.happyBirthday3] },
   { no: '28', name: 'Natalwala Building', location: 'Cadell Road, Mahim (W), Mumbai', scale: '3 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
 
-  { no: '29', name: 'Ganga Vihar', location: 'Marine Drive, Mumbai', scale: '5 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: IMG.gangaVihar, client: 'Dana Bhai Jewelers', headline: 'Restoring an A & B wing residence on Marine Drive', imgs: [IMG.gangaVihar, IMG.gangaVihar2] },
-  { no: '30', name: 'Gustad Chamber', location: 'L.N. Jadhav Marg, Mumbai', scale: '4 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: null },
-  { no: '31', name: 'Sheryar Baugh, C wing', location: 'Babulla Tank Road, Mumbai', scale: '6 storeys · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: null },
-  { no: '32', name: 'Eby Castle', location: 'Mohammed Ali Road, Mumbai', scale: '7 storeys · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: null },
-  { no: '33', name: 'Kapur Mahal', location: 'Netaji Subhash Road, Marine Drive, Mumbai', scale: 'G+5 · residence', work: 'Waterproofing, restoration', status: 'In Progress', type: 'Restoration', img: IMG.kapurMahal, year: '2019', headline: 'Waterproofing and restoration of a Marine Drive residence', imgs: [IMG.kapurMahal, IMG.kapurMahal2] },
-  { no: '34', name: 'MRIDC Corporate Office', location: 'Hoechst House, Nariman Point, Mumbai', scale: 'Corporate office', work: FITOUT, status: 'In Progress', type: 'Commercial', img: IMG.mridc, client: 'MRIDC', year: '2019', headline: 'A turnkey fit-out of the MRIDC corporate office at Nariman Point', imgs: [IMG.mridc, IMG.mridc2, IMG.mridc3, IMG.mridc4, IMG.mridc5, IMG.mridc6, IMG.mridc7] },
+  { no: '29', name: 'Ganga Vihar', location: 'Marine Drive, Mumbai', scale: '5 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: IMG.gangaVihar, client: 'Dana Bhai Jewelers', headline: 'Restoring an A & B wing residence on Marine Drive', imgs: [IMG.gangaVihar, IMG.gangaVihar2] },
+  { no: '30', name: 'Gustad Chamber', location: 'L.N. Jadhav Marg, Mumbai', scale: '4 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
+  { no: '31', name: 'Sheryar Baugh, C wing', location: 'Babulla Tank Road, Mumbai', scale: '6 storeys · residence', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
+  { no: '32', name: 'Eby Castle', location: 'Mohammed Ali Road, Mumbai', scale: '7 storeys · residence', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
+  { no: '33', name: 'Kapur Mahal', location: 'Netaji Subhash Road, Marine Drive, Mumbai', scale: 'G+5 · residence', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: IMG.kapurMahal, year: '2019', headline: 'Waterproofing and restoration of a Marine Drive residence', imgs: [IMG.kapurMahal, IMG.kapurMahal2] },
+  { no: '34', name: 'MRIDC Corporate Office', location: 'Hoechst House, Nariman Point, Mumbai', scale: 'Corporate office', work: FITOUT, status: 'Completed', type: 'Commercial', img: IMG.mridc, client: 'MRIDC', year: '2019', headline: 'A turnkey fit-out of the MRIDC corporate office at Nariman Point', imgs: [IMG.mridc, IMG.mridc2, IMG.mridc3, IMG.mridc4, IMG.mridc5, IMG.mridc6, IMG.mridc7] },
   { no: '35', name: 'Hasni Villa', location: 'National Highway 11, Sikar, Rajasthan', scale: 'Private villa', work: 'Civil, structural, waterproofing, electrical, plumbing, furniture', status: 'Completed', type: 'Residential', img: IMG.hasniVillaNow, year: 'Started 2019', client: 'Mr. Mohammed Yusuf Imamuddin', headline: 'A private villa, built by Alka from foundation to finish', short: 'Built from foundation to finish', imgs: [IMG.hasniVillaNow, IMG.hasniVilla3, IMG.hasniVilla4, IMG.hasniVilla5, IMG.hasniVilla6, IMG.hasniVilla7, IMG.hasniVilla, IMG.hasniVillaSite] },
 ];
 
@@ -239,7 +239,7 @@ export const faq = [
   { q: 'How much does the work cost?',
     a: "We don't publish fixed prices. The site visit is free, and we send a quotation within one week. Payment is taken in stages." },
   { q: 'How do I contact Alka Enterprises?',
-    a: 'Call or WhatsApp +91 98924 14604 or +91 99677 37443, or visit Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004. Open Monday to Saturday 10 am to 7 pm, Sunday 11 am to 4 pm.' },
+    a: 'Call or WhatsApp +91 98924 14604 or +91 99677 37443, or visit Room No. 401, 4th Floor, Dinath Building, 256, P B Marg, Grant Road (E), Mumbai 400004. Open 24 hours, 7 days a week.' },
   { q: 'Do you build new RCC frames or only repair old ones?',
     a: 'Both. New frames include Tasmeya Tower in Mumbra (G+16, two wings) and Om Hill Crist in Parel (16 storeys, two wings), and we worked on six slabs at Kamla Mills in Lower Parel for Kamla Group. Our structural services also cover slab and column strengthening.' },
   { q: 'Can one contractor handle civil, electrical, plumbing, furniture and fire alarm work?',

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { IMG, galleryShots, projectByNo, projects } from '../data';
+import { IMG, clients, galleryShots, projectByNo, projects } from '../data';
 import { Counter, Container, Label, Reveal, Tilt, useReducedMotion, CornerCrosshairs, TechBadge, srcSet } from './ui';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,8 +30,8 @@ export function Ticker() {
 /* ============ Trust / Stats strip (Light Section) ============ */
 const STATS = [
   { n: new Date().getFullYear() - 1992, s: '', label: 'Years in operation', sub: 'Since 1992' },
-  { n: 29, s: '', label: 'Completed projects', sub: 'Across 7 cities' },
-  { n: 6, s: '', label: 'Ongoing projects', sub: 'Incl. Marine Drive & Nariman Point' },
+  { n: projects.length, s: '', label: 'Completed projects', sub: 'Across 7 cities' },
+  { n: clients.length, s: '', label: 'Named clients', sub: 'Incl. ITC Hotels & K. Raheja' },
   { n: 250, s: 'K', label: 'Sq.ft largest build', sub: 'ITC Grand Chola' },
 ];
 

@@ -181,7 +181,6 @@ export function Featured({ onOpen }) {
 }
 
 /* ============ Project index ============ */
-const STATUSES = ['All', 'Completed', 'In Progress'];
 const TYPES = ['All', 'Residential', 'Commercial', 'Hospitality', 'Restoration'];
 
 function Chip({
@@ -205,7 +204,6 @@ function Chip({
 }
 
 export function ProjectIndex({ onOpen }) {
-  const [st, setSt] = useState('All');
   const [ty, setTy] = useState('All');
   const [q, setQ] = useState('');
   const [all, setAll] = useState(false);
@@ -215,14 +213,13 @@ export function ProjectIndex({ onOpen }) {
     () =>
       projects.filter(
         (p) =>
-          (st === 'All' || p.status === st) &&
           (ty === 'All' || p.type === ty) &&
           (q === '' ||
             p.name.toLowerCase().includes(q.toLowerCase()) ||
             p.location.toLowerCase().includes(q.toLowerCase()) ||
             p.work.toLowerCase().includes(q.toLowerCase()))
       ),
-    [st, ty, q]
+    [ty, q]
   );
   // Newest first, so the recent Marine Drive and Nariman Point jobs lead; the rest sit behind a button.
   const ordered = useMemo(() => [...list].reverse(), [list]);
@@ -246,7 +243,7 @@ export function ProjectIndex({ onOpen }) {
               className="max-w-xl text-3xl font-light text-[#F1EEE7] md:text-5xl"
               style={{ letterSpacing: '-0.04em' }}
             >
-              29 completed, <span className="font-semibold text-[#FF5A1F]">6 in progress.</span>
+              {projects.length} projects, <span className="font-semibold text-[#FF5A1F]">all completed.</span>
             </h2>
             <p className="mono text-[11px] tracking-[0.2em] text-[#7A7F88] uppercase">
               SHOWING {shown.length} OF {projects.length}
@@ -257,14 +254,6 @@ export function ProjectIndex({ onOpen }) {
         {/* Filter bar + Search */}
         <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between border-y border-white/10 py-6">
           <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mono text-[10px] tracking-widest text-[#7A7F88] uppercase mr-2">STATUS:</span>
-              {STATUSES.map((s) => (
-                <Chip key={s} active={st === s} onClick={() => setSt(s)}>
-                  {s}
-                </Chip>
-              ))}
-            </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="mono text-[10px] tracking-widest text-[#7A7F88] uppercase mr-2">CATEGORY:</span>
               {TYPES.map((t) => (

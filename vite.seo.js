@@ -423,7 +423,9 @@ Other, unrelated businesses also use the name "Alka Enterprises" (steel and indu
 - Phone / WhatsApp: ${CONTACT.phones.join(', ')}
 - Email: ${CONTACT.email}
 - Hours: ${CONTACT.hours}
-- Site visit: free, followed by a quotation
+- Site visit: free
+- Quotation: within one week of the site visit; payment in stages
+- Waterproofing guarantee: 10 years
 - Clients: ${clients.join(', ')}
 
 ## Pages

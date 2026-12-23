@@ -29,7 +29,8 @@ const html = ({ path, title, description, image = '/og-image-v2.jpg', attr }) =>
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${SITE}${path}" />
     <meta property="og:image" content="${SITE}${image}" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   </head>
@@ -88,7 +89,7 @@ write('guides', {
 write('housing-societies', {
   path: '/housing-societies/',
   title: 'Housing Society Repair Contractor, Mumbai | Alka Enterprises',
-  description: 'Repair, waterproofing, plastering and painting for Mumbai housing societies since 1992. Free site visit, then a quotation for the committee. Anand CHS, Jai Bharat CHS, Darvesh Mahal CHS.',
+  description: 'Repair, waterproofing, plastering and painting for Mumbai housing societies since 1992. Free site visit, quotation in a week, 10-year waterproofing guarantee. Anand CHS, Jai Bharat CHS, Darvesh Mahal CHS.',
   attr: 'data-page="societies"',
 });
 console.log(`pages: ${projectPages.length} projects, /work/, /about/, /guides/, /housing-societies/`);

@@ -1,6 +1,6 @@
 // Alka Enterprises logo: three towers with chevron bands and a red wavy base, as on the company card.
 // Shared by the React header and footer (components/brand.jsx), the static first-paint shell
-// (vite.seo.js) and public/favicon.svg (scripts/favicon.mjs).
+// (vite.seo.js).
 //
 // Each tower is a solid blue shape. Zig-zag lines in the background colour cut it into bands,
 // which gives the stacked, shaded look of the card. Pass `gap` as the colour behind the logo.

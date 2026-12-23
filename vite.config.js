@@ -26,6 +26,7 @@ export default defineConfig({
         ["about", path.resolve(__dirname, "about/index.html")],
         ["guides", path.resolve(__dirname, "guides/index.html")],
         ["societies", path.resolve(__dirname, "housing-societies/index.html")],
+        ["south-mumbai", path.resolve(__dirname, "south-mumbai/index.html")],
       ]),
       // separate vendor files so browsers cache them across site updates
       output: { manualChunks: { react: ["react", "react-dom"], motion: ["gsap", "motion", "lenis"] } },

@@ -3,7 +3,7 @@
 // empty <div id="root"> tells them nothing. This plugin writes a plain-HTML summary of the same facts
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
-import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyFaq, societyProjectNos, CONTENT_UPDATED } from './src/data.js';
+import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyFaq, societyProjectNos, southMumbaiIntro, southMumbaiAreas, southMumbaiFaq, southMumbaiNote, projectByNo, CONTENT_UPDATED } from './src/data.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -388,6 +388,29 @@ const societiesSchema = () => {
     { ...faqSchema(societyFaq.map((i) => faq[i])), '@context': undefined },
   ]);
 };
+function southMumbaiHtml() {
+  return `
+<p><a href="/">Alka Enterprises</a> / South Mumbai</p>
+<h1>Building repair and waterproofing in South Mumbai</h1>
+<p>${esc(southMumbaiIntro)}</p>
+<h2>Our projects by area</h2>
+${southMumbaiAreas.map(([area, nos]) => `<h3>${esc(area)}</h3><ul>${nos.map(projectByNo).map(projectItem).join('')}</ul>`).join('')}
+<h2>Common questions</h2>
+${southMumbaiFaq.map((i) => `<h3>${esc(faq[i].q)}</h3><p>${esc(faq[i].a)}</p>`).join('')}
+<p>${esc(southMumbaiNote)} For societies, see <a href="/housing-societies/">how we work with committees</a>.</p>
+<ul>${serviceLinks()}</ul>
+${contactHtml()}`;
+}
+const southMumbaiSchema = () => {
+  const url = `${SITE}/south-mumbai/`;
+  return graph([
+    BUSINESS,
+    WEBSITE,
+    webPage(url, 'Building repair and waterproofing in South Mumbai', { description: southMumbaiIntro, about: { '@id': BUSINESS_ID } }),
+    crumbs(url, [['Alka Enterprises', `${SITE}/`], ['South Mumbai', url]]),
+    { ...faqSchema(southMumbaiFaq.map((i) => faq[i])), '@context': undefined },
+  ]);
+};
 const guidesSchema = () => {
   const url = `${SITE}/guides/`;
   return graph([
@@ -406,6 +429,7 @@ const allUrls = () => [
   '/about/',
   '/guides/',
   '/housing-societies/',
+  '/south-mumbai/',
 ];
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -438,6 +462,7 @@ ${projectPages.map((p) => `- [${p.name}](${SITE}${workUrl(p)}): ${p.headline ? `
 - [About](${SITE}/about/): ${pageIntro.about}
 - [Guides](${SITE}/guides/): ${guidesIntro}
 - [Housing societies](${SITE}/housing-societies/): ${societiesIntro} Free site visit, then a quotation for the committee.
+- [South Mumbai](${SITE}/south-mumbai/): ${southMumbaiIntro}
 
 ## Services
 
@@ -474,6 +499,8 @@ export default function seoSnapshot() {
                 ? [pageShell({ back: 'Home', h1: 'Guides for building owners', paras: [guidesIntro] }), guidesHtml(), ld(guidesSchema())]
               : kind === 'societies'
                 ? [pageShell({ back: 'Home', h1: 'Building repair for housing societies in Mumbai', paras: [societiesIntro] }), societiesHtml(), ld(societiesSchema())]
+              : kind === 'south-mumbai'
+                ? [pageShell({ back: 'Home', h1: 'Building repair and waterproofing in South Mumbai', paras: [southMumbaiIntro] }), southMumbaiHtml(), ld(southMumbaiSchema())]
               : [heroShell(), homeHtml(), homeSchema];
       return html
         .replace('<div id="root"></div>', `<div id="root">${shell}<div class="seo-snapshot">${body}</div></div>`)

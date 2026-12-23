@@ -367,3 +367,16 @@ export const societyChecklist = [
 ];
 export const societyFaq = [9, 11, 10, 4, 3, 2];
 export const societyProjectNos = ['03', '09', '12', '13', '04', '33', '25'];
+
+// /south-mumbai/: our listed projects in the island city, grouped by area. One page on purpose:
+// near-identical pages per area with no work behind them are doorway pages, which Google demotes.
+export const southMumbaiIntro = 'Alka Enterprises repairs, restores and waterproofs old and occupied buildings in South Mumbai. Our office is at Dinath Building on P B Marg, Grant Road (E), and we have worked from Mumbai since 1992.';
+export const southMumbaiAreas = [
+  ['Marine Drive', ['33', '29']],
+  ['Mohammed Ali Road and Masjid Bunder', ['12', '32', '13']],
+  ['Babulla Tank Road', ['31']],
+  ['Nariman Point', ['34']],
+  ['Further north: Lower Parel, Parel, Prabhadevi and Mahim', ['20', '21', '05', '08', '03', '28']],
+];
+export const southMumbaiFaq = [12, 9, 11, 10, 4];
+export const southMumbaiNote = 'We also take work in Grant Road, Girgaon and nearby areas. Call us with the address and we will tell you if we can visit.';

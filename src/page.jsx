@@ -5,6 +5,7 @@ import ServicePage from './ServicePage';
 import AboutPage from './AboutPage';
 import GuidesPage from './GuidesPage';
 import SocietiesPage from './SocietiesPage';
+import SouthMumbaiPage from './SouthMumbaiPage';
 import { ProjectPage, WorkIndex } from './ProjectPages';
 
 // Every page except home uses this entry; the <body> data attributes say which page it is.
@@ -19,7 +20,9 @@ const Page = service
         ? GuidesPage
         : page === 'societies'
           ? SocietiesPage
-          : WorkIndex;
+          : page === 'south-mumbai'
+            ? SouthMumbaiPage
+            : WorkIndex;
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

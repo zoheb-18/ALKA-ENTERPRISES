@@ -73,6 +73,7 @@ export default function PageFrame({ back = ['/', 'Home'], children, cta = 'Talk 
               <li><a href="/about/" className={link}>About Alka Enterprises</a></li>
               <li><a href="/guides/" className={link}>Guides</a></li>
               <li><a href="/housing-societies/" className={link}>Housing societies</a></li>
+              <li><a href="/south-mumbai/" className={link}>South Mumbai</a></li>
               <li><a href="/#contact" className={link}>Contact</a></li>
             </ul>
           </nav>

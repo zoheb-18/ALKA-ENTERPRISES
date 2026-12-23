@@ -16,7 +16,7 @@ const BUSINESS = {
   "@type": "GeneralContractor",
   "@id": "https://alkaenterprises.co.in/#business",
   "name": "Alka Enterprises",
-  "description": "Civil and structural contractor at Grant Road, Mumbai, working since 1992: structural and RCC works, waterproofing, building restoration and turnkey fit-outs.",
+  "description": "Building repair, civil and structural contractor at Grant Road, Mumbai, working since 1992: building repair and restoration, waterproofing, structural and RCC works and turnkey fit-outs.",
   "telephone": [
     "+919892414604",
     "+919967737443"
@@ -83,6 +83,7 @@ const BUSINESS = {
   ],
   "disambiguatingDescription": "Civil and structural construction contractor at Grant Road (E), Mumbai, founded 1992. Not a trader, retailer or manufacturer, and not related to other businesses named Alka Enterprises.",
   "knowsAbout": [
+    "Building repair",
     "Structural repair",
     "RCC construction",
     "Waterproofing",
@@ -171,8 +172,8 @@ const serviceLinks = (skip) =>
 
 function homeHtml() {
   return `
-<h1>Alka Enterprises: civil and structural contractor in Mumbai since 1992</h1>
-<p>Alka Enterprises is a civil and structural contractor at Grant Road, Mumbai, founded by Arif Khatri in 1992 (GSTIN 27AMAPK4449B1ZD). We do structural and RCC works, waterproofing, building restoration, plastering and painting, interior and exterior finishing, and turnkey fit-outs in Mumbai, Thane, Navi Mumbai, Pune, Bengaluru and Chennai.</p>
+<h1>Alka Enterprises: building repair and civil contractor in Mumbai since 1992</h1>
+<p>Alka Enterprises is a building repair, civil and structural contractor at Grant Road, Mumbai, founded by Arif Khatri in 1992 (GSTIN 27AMAPK4449B1ZD). We do building repair and restoration, waterproofing, structural and RCC works, plastering and painting, interior and exterior finishing, and turnkey fit-outs in Mumbai, Thane, Navi Mumbai, Pune, Bengaluru and Chennai.</p>
 <h2>Services</h2>
 ${services.map((s) => `<h3>${esc(s.title)}</h3><p>${esc(s.body)} Examples: ${esc(s.refs.join('; '))}.</p>`).join('')}
 <ul>${serviceLinks()}</ul>
@@ -415,7 +416,7 @@ ${allUrls().map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${CONTENT_UPDATED}
 function llmsTxt() {
   return `# Alka Enterprises
 
-> Civil and structural contractor at Grant Road, Mumbai, founded by Arif Khatri in 1992 (GSTIN 27AMAPK4449B1ZD). Structural and RCC works, waterproofing, building restoration, plastering and painting, finishing and turnkey fit-outs in Mumbai, Thane and Navi Mumbai, with past projects in Pune, Bengaluru, Chennai and Rajasthan.
+> Building repair, civil and structural contractor at Grant Road, Mumbai, founded by Arif Khatri in 1992 (GSTIN 27AMAPK4449B1ZD). Building repair and restoration, waterproofing, structural and RCC works, plastering and painting, finishing and turnkey fit-outs in Mumbai, Thane and Navi Mumbai, with past projects in Pune, Bengaluru, Chennai and Rajasthan.
 
 Other, unrelated businesses also use the name "Alka Enterprises" (steel and industrial traders, electronics shops, packaging makers). This site is only the construction contractor at Dinath Building, Grant Road (E), Mumbai 400004.
 

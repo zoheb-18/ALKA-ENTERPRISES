@@ -142,7 +142,7 @@ export const services = [
   {
     k: '01',
     title: 'Structural Works (RCC)',
-    body: 'Reinforced concrete framing, podium decks, and slab and column strengthening.',
+    body: 'Structural repair, slab and column strengthening, reinforced concrete framing and podium decks.',
     refs: ['Kamla Mills, Lower Parel', 'Tasmeya Tower, Mumbra'],
     img: IMG.hasniVillaSite,
   },
@@ -170,7 +170,7 @@ export const services = [
   {
     k: '05',
     title: 'Renovation & Restoration',
-    body: 'Renovation of heritage and residential buildings while people still live in them. We phase the work, control dust and plan around residents.',
+    body: 'Building repair and renovation of heritage and residential buildings while people still live in them. We phase the work, control dust and plan around residents.',
     refs: ['Anand CHS, Mahim', 'Natalwala Building, Mahim'],
     img: IMG.gangaVihar2,
   },
@@ -227,7 +227,7 @@ export const galleryShots = [
 // (vite.seo.js), so answers must stay factual and match what the rest of the site says.
 export const faq = [
   { q: 'What does Alka Enterprises do?',
-    a: 'Alka Enterprises is a civil and structural contractor based at Grant Road, Mumbai. We do RCC and structural works, waterproofing, building restoration and renovation, plastering and painting, interior and exterior finishing, and turnkey fit-outs.' },
+    a: 'Alka Enterprises is a building repair, civil and structural contractor based at Grant Road, Mumbai. We do building repair and restoration, waterproofing, RCC and structural works, plastering and painting, interior and exterior finishing, and turnkey fit-outs.' },
   { q: 'How long has Alka Enterprises been working?',
     a: 'Since March 1992, when Arif Khatri founded the firm. Past clients include K. Raheja, ITC Hotels, Kamla Group, MRIDC and Himesh Foods (Mad Over Donuts).' },
   { q: 'Which areas do you work in?',
@@ -250,6 +250,8 @@ export const faq = [
     a: 'Alka Enterprises gives a 10-year guarantee on its waterproofing work.' },
   { q: 'How soon do you send a quotation, and how is payment taken?',
     a: 'We send the quotation within one week of the site visit. Payment is taken in stages, not all at once.' },
+  { q: 'Do you repair old buildings in Mumbai?',
+    a: 'Yes. Alka Enterprises repairs old and occupied buildings: slab and column strengthening, waterproofing, plastering, painting and full restoration. Past repair and restoration work includes Anand CHS in Mahim, Jai Bharat CHS in Bandra, Darvesh Mahal CHS on Mohammed Ali Road and Zakariya Manzil in Masjid Bunder.' },
 ];
 
 // Last time the site's text changed. Goes into sitemap lastmod and schema dateModified: update it only with real content edits.
@@ -263,15 +265,15 @@ export const servicePages = [
     summary: 'Past waterproofing jobs include the two basements and six cinemas of Infiniti Super Mall in Andheri (W) for K. Raheja (2003–04), the G+14, 65,000 sq.ft Palm Court tower in Malad (W) for K. Raheja (2004–05), Seawoods in Borivali (W), seven storeys and six wings, for Gorai Shiv Shambu CHS (2003), and the Kamla Mills basement in Lower Parel for Kamla Group.',
     faq: [10, 9, 11, 3, 4, 2, 6] },
   { slug: 'structural-repair', service: 'Structural Works (RCC)', match: /structural|rcc|civil work/i,
-    h1: 'RCC and structural works in Mumbai',
-    intro: 'We build and strengthen RCC frames for commercial and residential buildings, from Kamla Mills in Lower Parel to towers in Mumbra.',
+    h1: 'Structural repair and RCC contractor in Mumbai',
+    intro: 'We repair, strengthen and build RCC frames for commercial and residential buildings, from Kamla Mills in Lower Parel to towers in Mumbra.',
     summary: 'Our structural work includes Tasmeya Tower in Mumbra (G+16, two wings), Om Hill Crist in Parel (16 storeys, two wings), Royal Heritage in Gorai (14 storeys, for Kunal Builders), a 7-storey SRA building and a 14-storey sale building in Andheri for Shanti & Santosh Developers, and RCC work on six slabs of a commercial building at Kamla Mills, Lower Parel, for Kamla Group.',
-    faq: [9, 11, 7, 5, 2, 6] },
+    faq: [12, 9, 11, 7, 5, 2, 6] },
   { slug: 'building-restoration', service: 'Renovation & Restoration', match: /restoration|renovation/i,
-    h1: 'Building restoration for housing societies in Mumbai',
-    intro: 'Most of our restoration work is for occupied housing societies and heritage buildings in South Mumbai (Marine Drive, Mohammed Ali Road, Masjid Bunder), Mahim and Bandra.',
+    h1: 'Building repair and restoration contractor in Mumbai',
+    intro: 'We repair and restore old and occupied buildings: cracked plaster, leaks, slabs, columns and painting. Most of this work is for occupied housing societies and heritage buildings in South Mumbai (Marine Drive, Mohammed Ali Road, Masjid Bunder), Mahim and Bandra.',
     summary: 'Anand Co-op. Housing Society in Mahim (E), G+7 with two wings, was renovated and restored in 2003–05 for Forward Construction. Other completed restorations include Jai Bharat CHS in Bandra (W), Darvesh Mahal CHS on Mohammed Ali Road, Zakariya Manzil in Masjid Bunder (W) and Natalwala Building in Mahim (W).',
-    faq: [9, 11, 10, 3, 4, 2, 6] },
+    faq: [12, 9, 11, 10, 3, 4, 2, 6] },
   { slug: 'turnkey-fit-outs', service: 'Turnkey Fit-Outs', match: /furniture/i,
     h1: 'Turnkey fit-out contractor in Mumbai',
     intro: 'Civil, electrical, plumbing, furniture and fire alarm work under one contract: seven Mad Over Donuts outlets, the MRIDC office at Nariman Point and the ITC Grand Chola hotel.',
@@ -330,6 +332,17 @@ export const guides = [
       'Get a written scope and estimate after a site visit. A price given on the phone, before anyone sees the building, is a guess.',
       'Ask who will supervise the site every day, and whether the workers are the firm\'s own or brought in for the job.',
       'Agree payments by stage of work, written down, instead of a large advance.',
+    ],
+  },
+  {
+    slug: 'repair-board',
+    title: 'Repair Board and cessed buildings: who repairs what',
+    points: [
+      'A cessed building is an old building in Mumbai\'s island city that pays a repair cess. The Mumbai Building Repairs and Reconstruction Board, a unit of MHADA, looks after structural repairs to these buildings.',
+      'People usually call it the Repair Board. It gives its repair work to contractors through public tenders.',
+      'If your building is cessed, tenants and landlords can report dangerous cracks, sagging slabs or loose plaster to the Board\'s ward office.',
+      'A housing society that owns its building arranges and pays for its own repairs, and picks its own contractor.',
+      'Not sure which one you are? Look for repair cess on the property tax bill, or ask the Board\'s ward office.',
     ],
   },
 ];

@@ -532,7 +532,7 @@ export default function Hero() {
             />
             <FadeIn delay={300} duration={700}>
               <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-gray-200 [text-shadow:0_1px_8px_rgba(0,0,0,0.9)] md:text-lg">
-                We design, build and restore buildings in Mumbai, Thane, Pune,
+                We repair, restore and build in Mumbai, Thane, Pune,
                 Bengaluru and Chennai.
               </p>
             </FadeIn>

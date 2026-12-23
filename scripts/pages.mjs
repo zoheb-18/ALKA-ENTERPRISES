@@ -82,7 +82,7 @@ write('about', {
 write('guides', {
   path: '/guides/',
   title: 'Waterproofing and Building Repair Guides | Alka Enterprises',
-  description: 'Short guides for Mumbai housing societies and building owners: waterproofing before the monsoon, finding leaks, restoring old buildings and what to check before hiring a contractor.',
+  description: 'Short guides for Mumbai housing societies and building owners: waterproofing before the monsoon, finding leaks, old building repair, the Repair Board and hiring a contractor.',
   attr: 'data-page="guides"',
 });
 

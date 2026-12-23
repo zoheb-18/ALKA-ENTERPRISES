@@ -85,4 +85,10 @@ write('guides', {
   attr: 'data-page="guides"',
 });
 
-console.log(`pages: ${projectPages.length} projects, /work/, /about/, /guides/`);
+write('housing-societies', {
+  path: '/housing-societies/',
+  title: 'Housing Society Repair Contractor in Mumbai: free site visit | Alka Enterprises',
+  description: 'Repair, waterproofing, plastering and painting for Mumbai housing societies since 1992. Free site visit, then a quotation for the committee. Anand CHS, Jai Bharat CHS, Darvesh Mahal CHS.',
+  attr: 'data-page="societies"',
+});
+console.log(`pages: ${projectPages.length} projects, /work/, /about/, /guides/, /housing-societies/`);

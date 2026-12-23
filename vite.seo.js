@@ -3,7 +3,7 @@
 // empty <div id="root"> tells them nothing. This plugin writes a plain-HTML summary of the same facts
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
-import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro } from './src/data.js';
+import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyProjectNos } from './src/data.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -358,6 +358,30 @@ const aboutSchema = () => {
   ]);
 };
 
+function societiesHtml() {
+  const ps = societyProjectNos.map((no) => projects.find((p) => p.no === no)).filter(Boolean);
+  return `
+<p><a href="/">Alka Enterprises</a> / Housing societies</p>
+<h1>Building repair for housing societies in Mumbai</h1>
+<p>${esc(societiesIntro)}</p>
+<h2>How we work with a society</h2>
+<ol>${societySteps.map(([t, d]) => `<li><strong>${esc(t)}</strong>: ${esc(d)}</li>`).join('')}</ol>
+<h2>Societies and residences we have worked on</h2>
+<ul>${ps.map((p) => `<li>${workUrl(p) ? `<a href="${workUrl(p)}">${esc(p.name)}</a>` : esc(p.name)}, ${esc(p.location)}: ${esc(p.work)} (${esc(p.status)})</li>`).join('')}</ul>
+<h2>Before your society picks a contractor</h2>
+<ol>${societyChecklist.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>
+<p>Book a free site visit. See also our <a href="/guides/">guides</a> and <a href="/services/building-restoration/">building restoration</a>.</p>
+${contactHtml()}`;
+}
+const societiesSchema = () => {
+  const url = `${SITE}/housing-societies/`;
+  return graph([
+    BUSINESS,
+    WEBSITE,
+    webPage(url, 'Building repair for housing societies in Mumbai', { description: societiesIntro, about: { '@id': BUSINESS_ID } }),
+    crumbs(url, [['Alka Enterprises', `${SITE}/`], ['Housing societies', url]]),
+  ]);
+};
 const guidesSchema = () => {
   const url = `${SITE}/guides/`;
   return graph([
@@ -375,6 +399,7 @@ const allUrls = () => [
   ...projectPages.map(workUrl),
   '/about/',
   '/guides/',
+  '/housing-societies/',
 ];
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -403,6 +428,7 @@ ${servicePages.map((s) => `- [${s.h1}](${SITE}/services/${s.slug}/): ${s.intro}$
 ${projectPages.map((p) => `- [${p.name}](${SITE}${workUrl(p)}): ${p.headline ? `${p.headline}. ` : ''}${projectSentence(p)}`).join('\n')}
 - [About](${SITE}/about/): ${pageIntro.about}
 - [Guides](${SITE}/guides/): ${guidesIntro}
+- [Housing societies](${SITE}/housing-societies/): ${societiesIntro} Free site visit, then a quotation for the committee.
 
 ## Services
 
@@ -437,6 +463,8 @@ export default function seoSnapshot() {
               ? [pageShell({ back: 'Home', h1: 'Civil contractors at Grant Road since 1992', paras: [pageIntro.about] }), aboutHtml(), ld(aboutSchema())]
               : kind === 'guides'
                 ? [pageShell({ back: 'Home', h1: 'Guides for building owners', paras: [guidesIntro] }), guidesHtml(), ld(guidesSchema())]
+              : kind === 'societies'
+                ? [pageShell({ back: 'Home', h1: 'Building repair for housing societies in Mumbai', paras: [societiesIntro] }), societiesHtml(), ld(societiesSchema())]
               : [heroShell(), homeHtml(), homeSchema];
       return html
         .replace('<div id="root"></div>', `<div id="root">${shell}<div class="seo-snapshot">${body}</div></div>`)

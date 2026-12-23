@@ -324,3 +324,22 @@ export const guides = [
     ],
   },
 ];
+
+// /housing-societies/: how a society works with us. Confirmed by the owner: free site visit, quotation.
+// Steps stay general on purpose: no promised timelines, payment terms or guarantee periods until the owner confirms them.
+export const societiesIntro = 'Most of our restoration work is for occupied housing societies and old residential buildings in Mumbai, from Marine Drive and Mohammed Ali Road to Mahim, Bandra and Borivali.';
+export const societySteps = [
+  ['Call or WhatsApp us', 'Tell us the building, the floors and the problem: leaks, cracks, falling plaster, a structural audit report, or a full repair and painting job.'],
+  ['Free site visit', 'We visit the building at no charge, see the terrace, walls and problem flats with the committee, and read any structural audit report you already have.'],
+  ['Quotation', 'We send our quotation to the society, based on what we saw on site and the repairs your engineer or audit has asked for.'],
+  ['Committee decision', 'The committee compares quotations and approves the work in the way the society’s own rules require.'],
+  ['Work on site', 'We carry out the agreed repair, waterproofing, plastering and painting.'],
+];
+export const societyChecklist = [
+  'Get a structural audit from a qualified structural engineer first, so every contractor quotes for the same repairs.',
+  'Compare at least three quotations for the same scope of work.',
+  'Put the scope, the materials and the payment stages in writing before work starts.',
+  'Ask each contractor for a guarantee in writing on waterproofing and repairs, and for how long.',
+  'Plan external repair and painting outside the monsoon months.',
+];
+export const societyProjectNos = ['03', '09', '12', '13', '04', '33', '25'];

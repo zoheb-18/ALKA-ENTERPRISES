@@ -249,6 +249,7 @@ ${p.year ? `<li>Year: ${esc(p.year)}</li>` : ''}
 <li>Location: ${esc(p.location)}</li>
 </ul>
 ${picsOf(p).map((src, i) => `<img src="${src}" alt="${esc(`${p.name}, ${p.location}, ${captionOf(src) || `photo ${i + 1}`}`)}" loading="lazy" width="800" height="600">`).join('')}
+${p.pairs ? `<h2>Before and after</h2>${p.pairs.map((x) => `<p>${esc(x.label)}</p>${['before', 'after'].map((k) => `<img src="${x[k]}" alt="${esc(`${p.name}, ${x.label.toLowerCase()} ${k}`)}" loading="lazy" width="800" height="600">`).join('')}${x.credit ? `<p>After photo: <a href="${x.credit.url}">${esc(x.credit.by)}</a>, <a href="${x.credit.licenseUrl}">${esc(x.credit.license)}</a>${esc(x.credit.changes)}</p>` : ''}`).join('')}` : ''}
 ${servicesFor(p).length ? `<p>Related: ${servicesFor(p).map((s) => `<a href="/services/${s.slug}/">${esc(s.h1)}</a>`).join(', ')}</p>` : ''}
 <h2>More projects</h2>
 <ul>${projectPages.filter((x) => x !== p).map((x) => `<li><a href="${workUrl(x)}">${esc(x.name)}, ${esc(x.location)}</a></li>`).join('')}</ul>

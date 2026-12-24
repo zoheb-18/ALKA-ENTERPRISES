@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { projects, projectPages, servicePages, slugOf, workUrl, plain, projectSentence, pageIntro, captionOf } from './data';
 import { srcSet } from './components/brand';
 import PageFrame from './components/PageFrame';
+import BeforeAfter from './components/BeforeAfter';
 
 const focus = 'active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember';
 const h1Class = 'mt-6 max-w-4xl text-4xl font-light leading-tight md:text-6xl';
@@ -35,6 +36,8 @@ export function ProjectPage({ slug }) {
   const p = projectPages.find((x) => slugOf(x) === slug);
   if (!p) return null;
   const pics = p.imgs || [p.img];
+  // photos already in the before/after frame are not repeated below it
+  const rest = pics.slice(1).filter((src) => !p.pairs?.some((x) => x.after === src));
   const services = servicePages.filter((s) => s.match.test(p.work));
   const more = projectPages
     .filter((x) => x !== p)
@@ -98,17 +101,24 @@ export function ProjectPage({ slug }) {
         </dl>
       </div>
 
-      {pics.length > 1 && (
+      {p.pairs && (
+        <section className="mt-16">
+          <h2 className="mb-6 text-2xl font-medium">Before and after</h2>
+          <BeforeAfter pairs={p.pairs} name={p.name} />
+        </section>
+      )}
+
+      {rest.length > 0 && (
         <section className="mt-16">
           <h2 className="text-2xl font-medium">More photos</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {pics.slice(1).map((src, i) => (
+            {rest.map((src) => (
               <figure key={src}>
                 <img
                   src={src}
                   srcSet={srcSet(src)}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  alt={`${p.name}, ${p.location}, ${captionOf(src) || `photo ${i + 2} of ${pics.length}`}`}
+                  alt={`${p.name}, ${p.location}, ${captionOf(src) || `photo ${pics.indexOf(src) + 1} of ${pics.length}`}`}
                   loading="lazy"
                   width="800"
                   height="600"

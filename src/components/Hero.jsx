@@ -401,7 +401,8 @@ export default function Hero() {
           }
         }}
         className="hero-video pointer-events-none absolute inset-0 h-full w-full object-cover max-md:object-[50%_35%]"
-        src={HERO_VIDEO}
+        // the drawing covers the video until the intro ends; decoding both at once stalls phones
+        src={intro ? undefined : HERO_VIDEO}
         type="video/mp4"
         poster={HERO_POSTER}
         autoPlay

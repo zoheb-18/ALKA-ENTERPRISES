@@ -172,14 +172,13 @@ export function PinnedGallery({ onOpen }) {
   const track = useRef(null);
   const rm = useReducedMotion();
   // Lazy photos arrive late on slow connections and show as dark cards mid-scroll.
-  // Start loading them once the page has loaded, so the hero video gets bandwidth first.
+  // Start loading them at the first scroll, several screens before the gallery: loading them
+  // with the page blocked phones for about two seconds.
   const [eager, setEager] = useState(false);
   useEffect(() => {
-    let t;
-    const go = () => { t = setTimeout(() => setEager(true), 2000); };
-    if (document.readyState === 'complete') go();
-    else window.addEventListener('load', go, { once: true });
-    return () => clearTimeout(t);
+    const go = () => setEager(true);
+    window.addEventListener('scroll', go, { once: true, passive: true });
+    return () => window.removeEventListener('scroll', go);
   }, []);
 
   useEffect(() => {

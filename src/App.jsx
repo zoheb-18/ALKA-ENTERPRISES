@@ -78,27 +78,45 @@ export default function App() {
     for (const el of document.querySelectorAll('#root main, #root footer')) el.inert = !!active;
   }, [active]);
 
+  const below = [
+    <Ticker key="ticker" />,
+    <Stats key="stats" />,
+    <Triple key="triple" onOpen={open} />,
+    <PinnedGallery key="gallery" onOpen={open} />,
+    <Services key="services" />,
+    <Featured key="featured" onOpen={open} />,
+    <ProjectIndex key="index" onOpen={open} />,
+    <Cities key="cities" />,
+    <Clients key="clients" />,
+    <DesignBuild key="design" />,
+    <Scope key="scope" />,
+    <Spotlight key="spotlight" />,
+    <Faq key="faq" />,
+    <Contact key="contact" />,
+  ];
+
+  /* Mount the sections one at a time after the hero: laying out the whole page in one go froze
+     phones for over a second. A link to a section (/#contact) needs the full page at once. */
+  const [shown, setShown] = useState(window.location.hash ? Infinity : 0);
+  useEffect(() => {
+    if (shown > below.length) return;
+    const t = setTimeout(() => setShown(shown + 1), 30);
+    return () => clearTimeout(t);
+  }, [shown, below.length]);
+  // the browser looked for the section before React drew it, so scroll there ourselves
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+  }, []);
+
   return (
     <div className="relative bg-[#0B0D0E]">
       <Cursor />
       <main>
         <Hero />
-        <Ticker />
-        <Stats />
-        <Triple onOpen={open} />
-        <PinnedGallery onOpen={open} />
-        <Services />
-        <Featured onOpen={open} />
-        <ProjectIndex onOpen={open} />
-        <Cities />
-        <Clients />
-        <DesignBuild />
-        <Scope />
-        <Spotlight />
-        <Faq />
-        <Contact />
+        {below.slice(0, shown)}
       </main>
-      <Footer />
+      {shown > below.length && <Footer />}
       <div className="h-16 md:hidden" />
       <MobileBar />
       <Lightbox p={active?.p} start={active?.img} onClose={() => setActive(null)} />

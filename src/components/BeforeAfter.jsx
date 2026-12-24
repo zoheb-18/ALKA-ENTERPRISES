@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MoveHorizontal, Pause, Play } from 'lucide-react';
+import { MoveHorizontal } from 'lucide-react';
 import { srcSet } from './brand';
 
 const HOLD_THEN = 1300;
@@ -14,7 +14,6 @@ const clamp = (v) => Math.min(100, Math.max(0, v));
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ring = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CC4410]';
-const btn = `min-h-11 rounded-lg border border-[#0B0D0E]/20 text-sm font-medium text-[#0B0D0E] transition-colors hover:border-[#CC4410] hover:text-[#CC4410] ${ring}`;
 const tag = 'pointer-events-none absolute top-3 rounded-md px-3 py-1.5 text-sm font-medium text-white md:top-5';
 
 // The dividing line leans: its top sits 10% of the width to the right of its foot.
@@ -22,10 +21,9 @@ const TOP = 'var(--cut) * 1.1%';
 const slice = (w) => `polygon(calc(${TOP}) 0, calc(${TOP} + ${w}) 0, calc(${TOP} - 10% + ${w}) 100%, calc(${TOP} - 10%) 100%)`;
 
 /* One frame, several then/now pairs. It wipes from then to now by itself and moves on to the next pair;
-   dragging, the arrow keys or the buttons take over, and it carries on when left alone. */
+   dragging, the arrow keys or the small photos take over, and it carries on when left alone. */
 export default function BeforeAfter({ pairs }) {
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(() => !calm());
   const [first] = useState(() => (calm() ? 50 : 100));
   const [inView, setInView] = useState(false);
   const root = useRef(null);
@@ -42,11 +40,11 @@ export default function BeforeAfter({ pairs }) {
     range.current.value = v;
   };
   const takeOver = () => (idleUntil.current = performance.now() + RESUME);
-  const show = (i, v) => {
+  const show = (i) => {
     takeOver();
     root.current.style.setProperty('--done', 0);
     setActive(i);
-    setCut(v);
+    setCut(100);
   };
 
   useEffect(() => {
@@ -56,7 +54,7 @@ export default function BeforeAfter({ pairs }) {
   }, []);
 
   useEffect(() => {
-    if (!playing || !inView) return;
+    if (!inView || calm()) return;
     let raf;
     let start = null;
     const tick = (now) => {
@@ -76,7 +74,7 @@ export default function BeforeAfter({ pairs }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, inView, pairs.length]);
+  }, [inView, pairs.length]);
 
   const follow = (e) => {
     const r = frame.current.getBoundingClientRect();
@@ -164,7 +162,7 @@ export default function BeforeAfter({ pairs }) {
             <button
               key={x.then}
               type="button"
-              onClick={() => show(i, 100)}
+              onClick={() => show(i)}
               aria-pressed={i === active}
               aria-label={`${x.name}, ${x.view.toLowerCase()}`}
               className={`relative overflow-hidden rounded-lg transition-opacity ${ring} ${i === active ? 'ring-2 ring-[#CC4410]' : 'opacity-60 hover:opacity-100'}`}
@@ -173,21 +171,6 @@ export default function BeforeAfter({ pairs }) {
               {i === active && <span className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#FF5A1F]" style={{ transform: 'scaleX(var(--done))' }} />}
             </button>
           ))}
-        </div>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => show(active, 100)} className={`${btn} flex-1`}>Then</button>
-          <button type="button" onClick={() => show(active, 0)} className={`${btn} flex-1`}>Now</button>
-          <button
-            type="button"
-            onClick={() => {
-              idleUntil.current = 0;
-              setPlaying(!playing);
-            }}
-            aria-label={playing ? 'Stop the automatic change' : 'Play the automatic change'}
-            className={`${btn} grid w-11 place-items-center`}
-          >
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          </button>
         </div>
         <div className="min-h-24 lg:min-h-0">
           <p className="text-lg font-medium text-[#0B0D0E]">{pair.name}</p>

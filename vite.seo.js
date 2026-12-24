@@ -240,6 +240,7 @@ function projectHtml(p) {
 <h1>${esc(p.name)}</h1>
 ${p.headline ? `<p>${esc(p.headline)}</p>` : ''}
 <p>${esc(projectSentence(p))}</p>
+${p.note ? `<p>${esc(p.note)}</p>` : ''}
 <ul>
 <li>Status: ${p.status === 'In Progress' ? 'work in progress' : 'completed'}</li>
 <li>Work: ${esc(p.work)}</li>

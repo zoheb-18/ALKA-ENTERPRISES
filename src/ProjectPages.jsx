@@ -74,6 +74,7 @@ export function ProjectPage({ slug }) {
         <div>
           <h2 className="text-2xl font-medium">About the project</h2>
           {p.headline && <p className="mt-4 max-w-xl leading-relaxed text-soft">{projectSentence(p)}</p>}
+          {p.note && <p className="mt-4 max-w-xl leading-relaxed text-soft">{p.note}</p>}
           {p.type === 'Restoration' && (
             <p className="mt-4 max-w-xl leading-relaxed text-soft">
               On occupied buildings we phase the work, control dust and plan around the residents.

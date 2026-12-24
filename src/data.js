@@ -46,14 +46,18 @@ export const IMG = {
 
 // Phone photos taken on site during the work. The owner confirmed (2026-12-24) that Alka did the lobby, staircase and ceiling.
 const itcCeiling = pic('itc-grand-chola-6');
-const CAPTIONS = { [itcCeiling]: 'Ornamental ceiling during the work' };
+const itcStairs = pic('itc-grand-chola-stairs-before');
+const CAPTIONS = { [itcCeiling]: 'Ornamental ceiling during the work', [itcStairs]: 'Grand staircase during the work' };
 
-// Finished photos marked `credit` are from Wikimedia Commons; their licences require the credit line.
-const itcPairs = [
+// Home page "Then & now". Each pair shows the same view and is cropped to line up.
+// The photo with a `credit` is from Wikimedia Commons; its licence requires the credit line.
+export const thenNow = [
+  { name: 'Hasni Villa, Sikar', view: 'Front of the villa', then: pic('hasni-villa-front-then'), now: pic('hasni-villa-front-now') },
   {
-    label: 'Lobby',
-    before: pic('itc-grand-chola-lobby-before'),
-    after: pic('itc-grand-chola-lobby-after'),
+    name: 'ITC Grand Chola, Chennai',
+    view: 'Hotel lobby',
+    then: pic('itc-grand-chola-lobby-before'),
+    now: pic('itc-grand-chola-lobby-after'),
     credit: {
       by: 'Soumendra Kumar Sahoo',
       url: 'https://commons.wikimedia.org/wiki/File:ITC_Chola_Main_Hall_002.jpg',
@@ -62,19 +66,8 @@ const itcPairs = [
       changes: ', cropped and brightened',
     },
   },
-  { label: 'Staircase', before: pic('itc-grand-chola-stairs-before'), after: IMG.itcLobby },
-  {
-    label: 'Outside',
-    before: pic('itc-grand-chola-outside-before'),
-    after: pic('itc-grand-chola-outside-after'),
-    credit: {
-      by: 'Rasnaboy',
-      url: 'https://commons.wikimedia.org/wiki/File:ITCGrandChola_Chennai_2026_1.jpg',
-      license: 'CC0',
-      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      changes: ', cropped',
-    },
-  },
+  { name: 'Hasni Villa, Sikar', view: 'Side of the villa', then: pic('hasni-villa-side-then'), now: pic('hasni-villa-side-now') },
+  { name: 'ITC Grand Chola, Chennai', view: 'Grand staircase', then: itcStairs, now: IMG.itcLobby },
 ];
 
 // What a photo shows: undefined for photos without a caption
@@ -133,7 +126,7 @@ export const projects = [
   { no: '23', name: 'Shanti & Santosh', location: 'Andheri, Mumbai', scale: '7-storey SRA + 14-storey sale building', work: 'Structural work', status: 'Completed', type: 'Residential', img: null, client: 'Shanti & Santosh Developers' },
   { no: '24', name: 'Royal Heritage', location: 'Gorai, Mumbai', scale: '14 storeys', work: 'Structural work', status: 'Completed', type: 'Residential', img: null, client: 'Kunal Builders' },
   { no: '25', name: 'Trupti CHS', location: 'Goregaon, Mumbai', scale: '13 storeys', work: 'Civil work', status: 'Completed', type: 'Residential', img: null, client: 'Alka Enterprises' },
-  { no: '26', name: 'ITC Hotel Grand Chola', location: '63 Mount Road, Guindy, Chennai', scale: 'Luxury hotel · 2,50,000 sq.ft', work: FITOUT, status: 'Completed', type: 'Hospitality', img: IMG.itcNight, client: 'ITC Hotels', year: '2013', headline: 'Turnkey civil, MEP and furniture work for a 2,50,000 sq.ft luxury hotel', imgs: [IMG.itcNight, IMG.itcCourtyard, IMG.itcLobby, itcCeiling], pairs: itcPairs, note: 'Our work here includes the lobby, the grand staircase and the ceilings.' },
+  { no: '26', name: 'ITC Hotel Grand Chola', location: '63 Mount Road, Guindy, Chennai', scale: 'Luxury hotel · 2,50,000 sq.ft', work: FITOUT, status: 'Completed', type: 'Hospitality', img: IMG.itcNight, client: 'ITC Hotels', year: '2013', headline: 'Turnkey civil, MEP and furniture work for a 2,50,000 sq.ft luxury hotel', imgs: [IMG.itcNight, IMG.itcCourtyard, IMG.itcLobby, itcStairs, itcCeiling], note: 'Our work here includes the lobby, the grand staircase and the ceilings.' },
   { no: '27', name: 'Happy Birthday cake shop', location: 'Ghodbunder Road, Thane (W)', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Commercial', img: IMG.happyBirthday, client: 'The Fabulous Cake Company', year: '2013', imgs: [IMG.happyBirthday, IMG.happyBirthday2, IMG.happyBirthday3] },
   { no: '28', name: 'Natalwala Building', location: 'Cadell Road, Mahim (W), Mumbai', scale: '3 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
 

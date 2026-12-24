@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { IMG, featured, projects, services, servicePages, workUrl, captionOf } from '../data';
+import { featured, thenNow, projects, services, servicePages, workUrl, captionOf } from '../data';
 import { Label, Reveal, Tilt, Container, srcSet } from './ui';
+import BeforeAfter from './BeforeAfter';
 
 /* ============ Services ============ */
 export function Services() {
@@ -154,24 +155,13 @@ export function Featured({ onOpen }) {
         <Reveal>
           <div className="mt-20 border-t border-[#0B0D0E]/15 pt-10">
             <p className="mono text-[11px] tracking-[0.28em] text-[#5A5F68] uppercase">
-              Then &amp; now · Hasni Villa, Sikar
+              Then &amp; now
             </p>
             <h3 className="mt-3 text-2xl font-light text-[#0B0D0E] md:text-4xl" style={{ letterSpacing: '-0.03em' }}>
-              From bare structure <span className="font-semibold text-[#FF5A1F]">to finished villa.</span>
+              From bare structure <span className="font-semibold text-[#FF5A1F]">to finished building.</span>
             </h3>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {[
-                [IMG.hasniVilla, 'Then', 'During construction, 2019 (company brochure)'],
-                [IMG.hasniVillaNow, 'Now', 'Completed: civil, structural, waterproofing, MEP and furniture by Alka'],
-              ].map(([src, tag, cap]) => (
-                <figure key={tag} className="overflow-hidden rounded-2xl border border-[#0B0D0E]/15 bg-[#0B0D0E]">
-                  <img src={src} srcSet={srcSet(src)} sizes="(min-width: 768px) 50vw, 100vw" alt={`Hasni Villa, ${cap}`} loading="lazy" className="h-[52vh] min-h-[320px] w-full object-cover" />
-                  <figcaption className="flex items-baseline gap-3 px-5 py-4">
-                    <span className="mono text-[11px] font-semibold tracking-[0.25em] text-[#FF5A1F] uppercase">{tag}</span>
-                    <span className="text-sm text-[#A9ADB4]">{cap}</span>
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="mt-8">
+              <BeforeAfter pairs={thenNow} />
             </div>
           </div>
         </Reveal>

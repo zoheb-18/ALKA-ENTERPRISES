@@ -44,6 +44,20 @@ export const IMG = {
   happyBirthday3: pic('happy-birthday-thane-3-c'),
 };
 
+// Phone photos taken on site during the work (from the owner, 2026-12-24). Shown after the finished photos.
+const itcSite = {
+  [pic('itc-grand-chola-4')]: 'Grand staircase during the work',
+  [pic('itc-grand-chola-5')]: 'Lobby columns and carved balcony during the work',
+  [pic('itc-grand-chola-6')]: 'Ornamental ceiling during the work',
+  [pic('itc-grand-chola-7')]: 'Patterned ceiling panels being finished',
+  [pic('itc-grand-chola-8')]: 'Carved floral ceiling band',
+  [pic('itc-grand-chola-9')]: 'Stone wall panels going up',
+  [pic('itc-grand-chola-10')]: 'The hotel under construction',
+};
+
+// What a photo shows: undefined for photos without a caption
+export const captionOf = (src) => itcSite[src];
+
 export const CONTACT = {
   phones: ['+91 98924 14604', '+91 99677 37443'],
   phonesRaw: ['919892414604', '919967737443'],
@@ -97,7 +111,7 @@ export const projects = [
   { no: '23', name: 'Shanti & Santosh', location: 'Andheri, Mumbai', scale: '7-storey SRA + 14-storey sale building', work: 'Structural work', status: 'Completed', type: 'Residential', img: null, client: 'Shanti & Santosh Developers' },
   { no: '24', name: 'Royal Heritage', location: 'Gorai, Mumbai', scale: '14 storeys', work: 'Structural work', status: 'Completed', type: 'Residential', img: null, client: 'Kunal Builders' },
   { no: '25', name: 'Trupti CHS', location: 'Goregaon, Mumbai', scale: '13 storeys', work: 'Civil work', status: 'Completed', type: 'Residential', img: null, client: 'Alka Enterprises' },
-  { no: '26', name: 'ITC Hotel Grand Chola', location: '63 Mount Road, Guindy, Chennai', scale: 'Luxury hotel · 2,50,000 sq.ft', work: FITOUT, status: 'Completed', type: 'Hospitality', img: IMG.itcNight, client: 'ITC Hotels', year: '2013', headline: 'Turnkey civil, MEP and furniture work for a 2,50,000 sq.ft luxury hotel', imgs: [IMG.itcNight, IMG.itcCourtyard, IMG.itcLobby] },
+  { no: '26', name: 'ITC Hotel Grand Chola', location: '63 Mount Road, Guindy, Chennai', scale: 'Luxury hotel · 2,50,000 sq.ft', work: FITOUT, status: 'Completed', type: 'Hospitality', img: IMG.itcNight, client: 'ITC Hotels', year: '2013', headline: 'Turnkey civil, MEP and furniture work for a 2,50,000 sq.ft luxury hotel', imgs: [IMG.itcNight, IMG.itcCourtyard, IMG.itcLobby, ...Object.keys(itcSite)] },
   { no: '27', name: 'Happy Birthday cake shop', location: 'Ghodbunder Road, Thane (W)', scale: 'Restaurant', work: FITOUT, status: 'Completed', type: 'Commercial', img: IMG.happyBirthday, client: 'The Fabulous Cake Company', year: '2013', imgs: [IMG.happyBirthday, IMG.happyBirthday2, IMG.happyBirthday3] },
   { no: '28', name: 'Natalwala Building', location: 'Cadell Road, Mahim (W), Mumbai', scale: '3 storeys · A & B wings', work: 'Waterproofing, restoration', status: 'Completed', type: 'Restoration', img: null },
 
@@ -255,7 +269,7 @@ export const faq = [
 ];
 
 // Last time the site's text changed. Goes into sitemap lastmod and schema dateModified: update it only with real content edits.
-export const CONTENT_UPDATED = '2026-12-23';
+export const CONTENT_UPDATED = '2026-12-24';
 
 // One crawlable page per core service (built from services + projects above; see src/ServicePage.jsx).
 export const servicePages = [

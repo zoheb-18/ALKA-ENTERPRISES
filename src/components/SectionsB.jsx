@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { IMG, featured, projects, services, servicePages, workUrl } from '../data';
+import { IMG, featured, projects, services, servicePages, workUrl, captionOf } from '../data';
 import { Label, Reveal, Tilt, Container, srcSet } from './ui';
 
 /* ============ Services ============ */
@@ -416,7 +416,7 @@ export function Lightbox({ p, start, onClose }) {
             <img
               key={pics[shot]}
               src={pics[shot] ?? pics[0]}
-              alt={`${p.name}, ${p.location}, photo ${shot + 1} of ${pics.length}`}
+              alt={`${p.name}, ${p.location}, ${captionOf(pics[shot]) || `photo ${shot + 1} of ${pics.length}`}`}
               className="lb-photo mx-auto h-[46svh] w-full select-none object-contain md:h-[60svh]"
               draggable="false"
             />
@@ -429,7 +429,7 @@ export function Lightbox({ p, start, onClose }) {
                   <ChevronRight size={20} />
                 </button>
                 <span className="absolute bottom-3 left-3 rounded bg-black/70 px-2.5 py-1 text-[13px] text-white tabular-nums">
-                  Photo {shot + 1} of {pics.length}
+                  Photo {shot + 1} of {pics.length}{captionOf(pics[shot]) && `: ${captionOf(pics[shot])}`}
                 </span>
               </>
             )}

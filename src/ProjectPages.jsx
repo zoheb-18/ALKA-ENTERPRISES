@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { projects, projectPages, servicePages, slugOf, workUrl, plain, projectSentence, pageIntro } from './data';
+import { projects, projectPages, servicePages, slugOf, workUrl, plain, projectSentence, pageIntro, captionOf } from './data';
 import { srcSet } from './components/brand';
 import PageFrame from './components/PageFrame';
 
@@ -103,17 +103,19 @@ export function ProjectPage({ slug }) {
           <h2 className="text-2xl font-medium">More photos</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             {pics.slice(1).map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                srcSet={srcSet(src)}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                alt={`${p.name}, ${p.location}, photo ${i + 2} of ${pics.length}`}
-                loading="lazy"
-                width="800"
-                height="600"
-                className="aspect-[4/3] w-full rounded-2xl bg-site-2 object-cover"
-              />
+              <figure key={src}>
+                <img
+                  src={src}
+                  srcSet={srcSet(src)}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={`${p.name}, ${p.location}, ${captionOf(src) || `photo ${i + 2} of ${pics.length}`}`}
+                  loading="lazy"
+                  width="800"
+                  height="600"
+                  className="aspect-[4/3] w-full rounded-2xl bg-site-2 object-cover"
+                />
+                {captionOf(src) && <figcaption className="mt-2 text-sm text-muted">{captionOf(src)}</figcaption>}
+              </figure>
             ))}
           </div>
         </section>

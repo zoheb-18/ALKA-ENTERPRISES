@@ -3,7 +3,7 @@
 // empty <div id="root"> tells them nothing. This plugin writes a plain-HTML summary of the same facts
 // into #root (React replaces it on load), adds FAQ / Service schema, and emits /llms.txt.
 // Everything comes from src/data.js, so the snapshot cannot drift from the visible site.
-import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyFaq, societyProjectNos, southMumbaiIntro, southMumbaiAreas, southMumbaiFaq, southMumbaiNote, projectByNo, CONTENT_UPDATED } from './src/data.js';
+import { CONTACT, projects, projectPages, services, servicePages, cities, clients, faq, slugOf, workUrl, plain, projectSentence, pageIntro, guides, guidesIntro, societiesIntro, societySteps, societyChecklist, societyFaq, societyProjectNos, southMumbaiIntro, southMumbaiAreas, southMumbaiFaq, southMumbaiNote, projectByNo, CONTENT_UPDATED, captionOf } from './src/data.js';
 
 const SITE = 'https://alkaenterprises.co.in';
 const BUSINESS_ID = `${SITE}/#business`;
@@ -248,7 +248,7 @@ ${p.client ? `<li>Client: ${esc(p.client)}</li>` : ''}
 ${p.year ? `<li>Year: ${esc(p.year)}</li>` : ''}
 <li>Location: ${esc(p.location)}</li>
 </ul>
-${picsOf(p).map((src, i) => `<img src="${src}" alt="${esc(`${p.name}, ${p.location}, photo ${i + 1}`)}" loading="lazy" width="800" height="600">`).join('')}
+${picsOf(p).map((src, i) => `<img src="${src}" alt="${esc(`${p.name}, ${p.location}, ${captionOf(src) || `photo ${i + 1}`}`)}" loading="lazy" width="800" height="600">`).join('')}
 ${servicesFor(p).length ? `<p>Related: ${servicesFor(p).map((s) => `<a href="/services/${s.slug}/">${esc(s.h1)}</a>`).join(', ')}</p>` : ''}
 <h2>More projects</h2>
 <ul>${projectPages.filter((x) => x !== p).map((x) => `<li><a href="${workUrl(x)}">${esc(x.name)}, ${esc(x.location)}</a></li>`).join('')}</ul>
